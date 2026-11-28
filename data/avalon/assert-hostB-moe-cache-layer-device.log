@@ -1,0 +1,163 @@
+0.00.000.996 I srv  llama_server: initializing ...
+0.00.024.019 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.024.324 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.026.469 I srv    load_model: loading model '<models>/avalon/Qwen3.8-Flash-Next-Avalon-IQ3KS-00001-of-00033.gguf'
+0.00.026.485 I common_init_result: MoE expert cache preloaded from <models>/avalon/moe-cache-ranking.bin
+0.00.642.889 I common_params_fit_impl: MoE expert cache: all 49 layers on the devices, the experts in system memory
+0.00.642.901 I common_params_fit_impl: MoE expert cache on 2 GPUs: the dense weights and the KV on the first (22749 MiB), the others cache experts
+0.00.732.966 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.01.335.045 I cmn          init: llama threadpool init, n_threads = 16
+0.01.335.098 I common_speculative_init_result: loading draft model '<models>/avalon/MTP/mtp-Qwen3.8-Flash-Next-shared-IQ3K-IQ4NL-FR65k.gguf'
+0.21.488.888 I srv    load_model: MoE expert cache shared with the draft context
+0.21.840.117 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 262144, kv_unified = 'false'
+0.21.840.158 I common_speculative_impl_draft_mtp: variable draft length, up to 4 drafts
+0.22.258.701 I srv    load_model: model (88.3 GiB) is larger than RAM (60.9 GiB): prompt cache disabled, use `--cache-ram N` to force it
+0.22.258.712 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+0.22.262.239 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.22.262.261 I srv  llama_server: model loaded
+0.22.262.264 I srv  llama_server: listening on http://127.0.0.1:8090
+0.23.197.976 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+0.23.198.075 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.24.007.493 W spec        begin: ctx_dft pos_max=50 < N-1=54 - process() hook may not have run on every prefill ubatch (need_embd / output flag on every prompt position?). Drafts may degrade.
+0.24.228.607 I slot print_timing: id  0 | task 0 | prompt eval time =     809.41 ms /    55 tokens (   14.72 ms per token,    67.95 tokens per second)
+0.24.228.610 I slot print_timing: id  0 | task 0 |        eval time =     221.09 ms /    12 tokens (   20.10 ms per token,    49.75 tokens per second)
+0.24.228.610 I slot print_timing: id  0 | task 0 |       total time =    1030.51 ms /    67 tokens
+0.24.228.612 I slot print_timing: id  0 | task 0 |    graphs reused =          1
+0.24.228.621 I slot print_timing: id  0 | task 0 | draft acceptance = 0.72727 (    8 accepted /    11 generated), mean len =  3.67
+0.24.228.875 I [mem] host avail 10147 MiB | model 90442 MiB (dense 41836, experts 48606)
+0.24.228.886 I [mem] gpu ROCm0: free 515 MiB, kv 3454 MiB, pool 6203/9672 experts (18232 MiB), arena 18241/18241 MiB, hit 87.1% of 14320 probes, fill 416 avg 150 max 301 us, wait avg 4963 max 23685 us, disk 9702 reads avg 2355 max 12486 us
+0.24.228.889 I [mem] gpu ROCm0: fill-fail 0, dispatch-fail 0, collect-fail 0, evictions 0, skips 0/1134, arena fail/refused/zone-full 0/0/0
+0.24.228.893 I [mem] gpu ROCm1: free 596 MiB, kv 0 MiB, pool 10074/11578 experts (23808 MiB), arena 28115/28115 MiB, hit 95.7% of 19870 probes, fill 569 avg 161 max 229 us, wait avg 948 max 14678 us, disk 13619 reads avg 2563 max 11112 us
+0.24.228.893 I [mem] gpu ROCm1: fill-fail 0, dispatch-fail 0, collect-fail 0, evictions 0, skips 0/401, arena fail/refused/zone-full 0/0/0
+0.24.228.895 I slot      release: id  0 | task 0 | stop processing: n_tokens = 66, truncated = 0
+0.24.230.237 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.763 (> 0.100 thold), f_keep = 0.682
+0.24.230.300 I slot launch_slot_: id  0 | task 7 | processing task, is_child = 0
+0.24.432.509 W spec        begin: ctx_dft pos_max=54 < N-1=58 - process() hook may not have run on every prefill ubatch (need_embd / output flag on every prompt position?). Drafts may degrade.
+0.24.506.704 I slot print_timing: id  0 | task 7 | prompt eval time =     202.21 ms /    17 tokens (   11.89 ms per token,    84.07 tokens per second)
+0.24.506.706 I slot print_timing: id  0 | task 7 |        eval time =      74.18 ms /     4 tokens (   24.73 ms per token,    40.44 tokens per second)
+0.24.506.707 I slot print_timing: id  0 | task 7 |       total time =     276.38 ms /    21 tokens
+0.24.506.707 I slot print_timing: id  0 | task 7 |    graphs reused =          2
+0.24.506.716 I slot print_timing: id  0 | task 7 | draft acceptance = 0.50000 (    2 accepted /     4 generated), mean len =  3.00
+0.24.506.974 I [mem] host avail 9996 MiB | model 90442 MiB (dense 41836, experts 48606)
+0.24.506.982 I [mem] gpu ROCm0: free 573 MiB, kv 3454 MiB, pool 6310/9672 experts (18232 MiB), arena 18241/18241 MiB, hit 88.2% of 18760 probes, fill 523 avg 150 max 301 us, wait avg 4189 max 23685 us, disk 9728 reads avg 2350 max 12486 us
+0.24.506.983 I [mem] gpu ROCm0: fill-fail 0, dispatch-fail 0, collect-fail 0, evictions 0, skips 0/1353, arena fail/refused/zone-full 0/0/0
+0.24.506.987 I [mem] gpu ROCm1: free 652 MiB, kv 0 MiB, pool 10159/11578 experts (23808 MiB), arena 28115/28115 MiB, hit 96.1% of 26030 probes, fill 654 avg 161 max 229 us, wait avg 851 max 14678 us, disk 13622 reads avg 2563 max 11112 us
+0.24.506.988 I [mem] gpu ROCm1: fill-fail 0, dispatch-fail 0, collect-fail 0, evictions 0, skips 0/476, arena fail/refused/zone-full 0/0/0
+0.24.506.988 I slot      release: id  0 | task 7 | stop processing: n_tokens = 62, truncated = 0
+0.24.508.353 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.592 (> 0.100 thold), f_keep = 0.726
+0.24.508.414 I slot launch_slot_: id  0 | task 11 | processing task, is_child = 0
+0.24.843.248 W spec        begin: ctx_dft pos_max=71 < N-1=75 - process() hook may not have run on every prefill ubatch (need_embd / output flag on every prompt position?). Drafts may degrade.
+0.28.761.199 I slot print_timing: id  0 | task 11 | n_gen =    362, tg =  92.14 t/s, tg_3s =  92.40 t/s
+0.30.161.979 I slot print_timing: id  0 | task 11 | prompt eval time =     334.83 ms /    34 tokens (    9.85 ms per token,   101.54 tokens per second)
+0.30.161.981 I slot print_timing: id  0 | task 11 |        eval time =    5318.72 ms /   512 tokens (   10.41 ms per token,    96.08 tokens per second)
+0.30.161.982 I slot print_timing: id  0 | task 11 |       total time =    5653.55 ms /   546 tokens
+0.30.161.982 I slot print_timing: id  0 | task 11 |    graphs reused =        116
+0.30.161.990 I slot print_timing: id  0 | task 11 | draft acceptance = 0.80903 (  394 accepted /   487 generated), mean len =  4.40
+0.30.162.221 I [mem] host avail 9606 MiB | model 90442 MiB (dense 41836, experts 48606)
+0.30.162.230 I [mem] gpu ROCm0: free 505 MiB, kv 3454 MiB, pool 8118/9672 experts (18232 MiB), arena 18241/18241 MiB, hit 93.4% of 151230 probes, fill 2386 avg 151 max 345 us, wait avg 1816 max 23685 us, disk 10359 reads avg 2262 max 12486 us
+0.30.162.231 I [mem] gpu ROCm0: fill-fail 0, dispatch-fail 0, collect-fail 0, evictions 0, skips 0/6433, arena fail/refused/zone-full 0/0/0
+0.30.162.235 I [mem] gpu ROCm1: free 596 MiB, kv 0 MiB, pool 11365/11578 experts (23808 MiB), arena 28115/28115 MiB, hit 98.0% of 205230 probes, fill 1909 avg 163 max 272 us, wait avg 499 max 14678 us, disk 13802 reads avg 2540 max 11112 us
+0.30.162.235 I [mem] gpu ROCm1: fill-fail 0, dispatch-fail 0, collect-fail 0, evictions 49, skips 0/2096, arena fail/refused/zone-full 0/0/0
+0.30.162.236 I slot      release: id  0 | task 11 | stop processing: n_tokens = 587, truncated = 0
+0.30.163.837 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.625 (> 0.100 thold), f_keep = 0.077
+0.30.163.896 I slot launch_slot_: id  0 | task 131 | processing task, is_child = 0
+0.30.475.834 W spec        begin: ctx_dft pos_max=67 < N-1=71 - process() hook may not have run on every prefill ubatch (need_embd / output flag on every prompt position?). Drafts may degrade.
+0.33.495.055 I slot print_timing: id  0 | task 131 | n_gen =    246, tg =  81.15 t/s, tg_3s =  81.48 t/s
+0.36.518.641 I slot print_timing: id  0 | task 131 | n_gen =    498, tg =  82.25 t/s, tg_3s =  83.34 t/s
+0.36.684.319 I slot print_timing: id  0 | task 131 | prompt eval time =     311.94 ms /    30 tokens (   10.40 ms per token,    96.17 tokens per second)
+0.36.684.321 I slot print_timing: id  0 | task 131 |        eval time =    6208.47 ms /   512 tokens (   12.15 ms per token,    82.31 tokens per second)
+0.36.684.321 I slot print_timing: id  0 | task 131 |       total time =    6520.41 ms /   542 tokens
+0.36.684.322 I slot print_timing: id  0 | task 131 |    graphs reused =        292
+0.36.684.330 I slot print_timing: id  0 | task 131 | draft acceptance = 0.64368 (  336 accepted /   522 generated), mean len =  2.92
+0.36.684.562 I [mem] host avail 9663 MiB | model 90442 MiB (dense 41836, experts 48606)
+0.36.684.569 I [mem] gpu ROCm0: free 563 MiB, kv 3454 MiB, pool 8519/9672 experts (18232 MiB), arena 18241/18241 MiB, hit 95.8% of 302520 probes, fill 2917 avg 151 max 345 us, wait avg 1490 max 23685 us, disk 10601 reads avg 2223 max 12486 us
+0.36.684.569 I [mem] gpu ROCm0: fill-fail 0, dispatch-fail 0, collect-fail 0, evictions 0, skips 0/8391, arena fail/refused/zone-full 0/0/0
+0.36.684.573 I [mem] gpu ROCm1: free 652 MiB, kv 0 MiB, pool 11574/11578 experts (23808 MiB), arena 28115/28115 MiB, hit 98.6% of 408790 probes, fill 2456 avg 163 max 272 us, wait avg 402 max 14678 us, disk 13918 reads avg 2524 max 11112 us
+0.36.684.573 I [mem] gpu ROCm1: fill-fail 0, dispatch-fail 0, collect-fail 0, evictions 387, skips 0/2979, arena fail/refused/zone-full 0/0/0
+0.36.684.574 I slot      release: id  0 | task 131 | stop processing: n_tokens = 583, truncated = 0
+0.36.686.086 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.584 (> 0.100 thold), f_keep = 0.077
+0.36.686.146 I slot launch_slot_: id  0 | task 309 | processing task, is_child = 0
+0.37.036.962 W spec        begin: ctx_dft pos_max=72 < N-1=76 - process() hook may not have run on every prefill ubatch (need_embd / output flag on every prompt position?). Drafts may degrade.
+0.40.044.554 I slot print_timing: id  0 | task 309 | n_gen =    202, tg =  66.83 t/s, tg_3s =  67.16 t/s
+0.43.071.416 I slot print_timing: id  0 | task 309 | n_gen =    396, tg =  65.46 t/s, tg_3s =  64.09 t/s
+0.44.856.961 I slot print_timing: id  0 | task 309 | prompt eval time =     350.82 ms /    35 tokens (   10.02 ms per token,    99.77 tokens per second)
+0.44.856.963 I slot print_timing: id  0 | task 309 |        eval time =    7819.98 ms /   512 tokens (   15.30 ms per token,    65.35 tokens per second)
+0.44.856.964 I slot print_timing: id  0 | task 309 |       total time =    8170.80 ms /   547 tokens
+0.44.856.964 I slot print_timing: id  0 | task 309 |    graphs reused =        528
+0.44.856.972 I slot print_timing: id  0 | task 309 | draft acceptance = 0.50365 (  276 accepted /   548 generated), mean len =  2.17
+0.44.857.204 I [mem] host avail 9716 MiB | model 90442 MiB (dense 41836, experts 48606)
+0.44.857.211 I [mem] gpu ROCm0: free 447 MiB, kv 3454 MiB, pool 8747/9672 experts (18232 MiB), arena 18241/18241 MiB, hit 96.5% of 472560 probes, fill 3659 avg 151 max 345 us, wait avg 1495 max 23685 us, disk 10855 reads avg 2189 max 12486 us
+0.44.857.212 I [mem] gpu ROCm0: fill-fail 0, dispatch-fail 0, collect-fail 0, evictions 0, skips 0/10632, arena fail/refused/zone-full 0/0/0
+0.44.857.216 I [mem] gpu ROCm1: free 540 MiB, kv 0 MiB, pool 11578/11578 experts (23808 MiB), arena 28115/28115 MiB, hit 98.9% of 637830 probes, fill 3117 avg 162 max 272 us, wait avg 379 max 14678 us, disk 14026 reads avg 2511 max 11112 us
+0.44.857.216 I [mem] gpu ROCm1: fill-fail 0, dispatch-fail 0, collect-fail 0, evictions 1042, skips 0/3778, arena fail/refused/zone-full 0/0/0
+0.44.857.217 I slot      release: id  0 | task 309 | stop processing: n_tokens = 588, truncated = 0
+0.44.858.714 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.600 (> 0.100 thold), f_keep = 0.077
+0.44.858.770 I slot launch_slot_: id  0 | task 547 | processing task, is_child = 0
+0.45.179.565 W spec        begin: ctx_dft pos_max=70 < N-1=74 - process() hook may not have run on every prefill ubatch (need_embd / output flag on every prompt position?). Drafts may degrade.
+0.48.190.726 I slot print_timing: id  0 | task 547 | n_gen =    224, tg =  74.06 t/s, tg_3s =  74.39 t/s
+0.51.221.942 I slot print_timing: id  0 | task 547 | n_gen =    455, tg =  75.14 t/s, tg_3s =  76.21 t/s
+0.52.172.753 I slot print_timing: id  0 | task 547 | prompt eval time =     320.80 ms /    33 tokens (    9.72 ms per token,   102.87 tokens per second)
+0.52.172.755 I slot print_timing: id  0 | task 547 |        eval time =    6993.18 ms /   512 tokens (   13.69 ms per token,    73.07 tokens per second)
+0.52.172.755 I slot print_timing: id  0 | task 547 |       total time =    7313.97 ms /   545 tokens
+0.52.172.756 I slot print_timing: id  0 | task 547 |    graphs reused =        729
+0.52.172.764 I slot print_timing: id  0 | task 547 | draft acceptance = 0.55556 (  310 accepted /   558 generated), mean len =  2.55
+0.52.172.979 I [mem] host avail 9726 MiB | model 90442 MiB (dense 41836, experts 48606)
+0.52.172.985 I [mem] gpu ROCm0: free 493 MiB, kv 3454 MiB, pool 8281/9672 experts (18232 MiB), arena 18241/18241 MiB, hit 97.1% of 637250 probes, fill 3935 avg 151 max 345 us, wait avg 1391 max 23685 us, disk 10957 reads avg 2176 max 12486 us
+0.52.172.986 I [mem] gpu ROCm0: fill-fail 0, dispatch-fail 0, collect-fail 0, evictions 0, skips 0/12052, arena fail/refused/zone-full 0/0/0
+0.52.172.990 I [mem] gpu ROCm1: free 580 MiB, kv 0 MiB, pool 11578/11578 experts (23808 MiB), arena 28115/28115 MiB, hit 99.0% of 859590 probes, fill 3421 avg 162 max 272 us, wait avg 352 max 14678 us, disk 14081 reads avg 2503 max 11112 us
+0.52.172.990 I [mem] gpu ROCm1: fill-fail 0, dispatch-fail 0, collect-fail 0, evictions 1344, skips 0/4328, arena fail/refused/zone-full 0/0/0
+0.52.172.991 I slot      release: id  0 | task 547 | stop processing: n_tokens = 586, truncated = 0
+0.52.174.480 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.592 (> 0.100 thold), f_keep = 0.077
+0.52.174.536 I slot launch_slot_: id  0 | task 751 | processing task, is_child = 0
+0.52.483.007 W spec        begin: ctx_dft pos_max=71 < N-1=75 - process() hook may not have run on every prefill ubatch (need_embd / output flag on every prompt position?). Drafts may degrade.
+0.55.505.291 I slot print_timing: id  0 | task 751 | n_gen =    357, tg = 117.79 t/s, tg_3s = 118.12 t/s
+0.57.049.581 I slot print_timing: id  0 | task 751 | prompt eval time =     308.47 ms /    34 tokens (    9.07 ms per token,   110.22 tokens per second)
+0.57.049.583 I slot print_timing: id  0 | task 751 |        eval time =    4566.56 ms /   512 tokens (    8.94 ms per token,   111.90 tokens per second)
+0.57.049.584 I slot print_timing: id  0 | task 751 |       total time =    4875.03 ms /   546 tokens
+0.57.049.584 I slot print_timing: id  0 | task 751 |    graphs reused =        859
+0.57.049.592 I slot print_timing: id  0 | task 751 | draft acceptance = 0.84141 (  382 accepted /   454 generated), mean len =  3.96
+0.57.049.812 I [mem] host avail 9691 MiB | model 90442 MiB (dense 41836, experts 48606)
+0.57.049.819 I [mem] gpu ROCm0: free 505 MiB, kv 3454 MiB, pool 8753/9672 experts (18232 MiB), arena 18241/18241 MiB, hit 97.1% of 765400 probes, fill 4683 avg 151 max 345 us, wait avg 1185 max 23685 us, disk 11110 reads avg 2154 max 12486 us
+0.57.049.820 I [mem] gpu ROCm0: fill-fail 0, dispatch-fail 0, collect-fail 0, evictions 0, skips 0/14707, arena fail/refused/zone-full 0/0/0
+0.57.049.824 I [mem] gpu ROCm1: free 596 MiB, kv 0 MiB, pool 11578/11578 experts (23808 MiB), arena 28115/28115 MiB, hit 99.0% of 1032350 probes, fill 4013 avg 162 max 272 us, wait avg 308 max 14678 us, disk 14151 reads avg 2493 max 11112 us
+0.57.049.824 I [mem] gpu ROCm1: fill-fail 0, dispatch-fail 0, collect-fail 0, evictions 1934, skips 0/5266, arena fail/refused/zone-full 0/0/0
+0.57.049.825 I slot      release: id  0 | task 751 | stop processing: n_tokens = 587, truncated = 0
+0.57.051.396 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.616 (> 0.100 thold), f_keep = 0.077
+0.57.051.458 I slot launch_slot_: id  0 | task 883 | processing task, is_child = 0
+0.57.382.464 W spec        begin: ctx_dft pos_max=68 < N-1=72 - process() hook may not have run on every prefill ubatch (need_embd / output flag on every prompt position?). Drafts may degrade.
+1.00.403.688 I slot print_timing: id  0 | task 883 | n_gen =    190, tg =  62.56 t/s, tg_3s =  62.89 t/s
+1.03.436.436 I slot print_timing: id  0 | task 883 | n_gen =    392, tg =  64.59 t/s, tg_3s =  66.61 t/s
+1.04.998.594 I slot print_timing: id  0 | task 883 | prompt eval time =     331.01 ms /    31 tokens (   10.68 ms per token,    93.65 tokens per second)
+1.04.998.596 I slot print_timing: id  0 | task 883 |        eval time =    7616.12 ms /   512 tokens (   14.90 ms per token,    67.09 tokens per second)
+1.04.998.597 I slot print_timing: id  0 | task 883 |       total time =    7947.12 ms /   543 tokens
+1.04.998.597 I slot print_timing: id  0 | task 883 |    graphs reused =       1080
+1.04.998.606 I slot print_timing: id  0 | task 883 | draft acceptance = 0.52057 (  291 accepted /   559 generated), mean len =  2.32
+1.04.998.827 I [mem] host avail 9716 MiB | model 90442 MiB (dense 41836, experts 48606)
+1.04.998.835 I [mem] gpu ROCm0: free 563 MiB, kv 3454 MiB, pool 8617/9672 experts (18232 MiB), arena 18241/18241 MiB, hit 97.3% of 933890 probes, fill 5295 avg 151 max 345 us, wait avg 1166 max 23685 us, disk 11260 reads avg 2136 max 12486 us
+1.04.998.835 I [mem] gpu ROCm0: fill-fail 0, dispatch-fail 0, collect-fail 0, evictions 0, skips 0/17113, arena fail/refused/zone-full 0/0/0
+1.04.998.839 I [mem] gpu ROCm1: free 652 MiB, kv 0 MiB, pool 11578/11578 experts (23808 MiB), arena 28115/28115 MiB, hit 99.1% of 1259150 probes, fill 4546 avg 162 max 272 us, wait avg 296 max 14678 us, disk 14242 reads avg 2482 max 11112 us
+1.04.998.839 I [mem] gpu ROCm1: fill-fail 0, dispatch-fail 0, collect-fail 0, evictions 2465, skips 0/6094, arena fail/refused/zone-full 0/0/0
+1.04.998.840 I slot      release: id  0 | task 883 | stop processing: n_tokens = 584, truncated = 0
+1.05.007.213 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 200036508807
+1.05.007.271 I slot launch_slot_: id  0 | task 1106 | processing task, is_child = 0
+~/Avalon/ggml/src/ggml-cuda/moe-cache.cu:12544: GGML_ASSERT(covered > 0 && "a ring prompt MoE block the grouped path does not take") failed
+~/Avalon/build/bin/libggml-base.so.0(+0x3b4c8) [0x76948fb384c8]
+~/Avalon/build/bin/libggml-base.so.0(+0x3b4a1) [0x76948fb384a1]
+~/Avalon/build/bin/libggml-base.so.0(ggml_abort+0x109) [0x76948fb51139]
+~/Avalon/build/bin/libggml-hip.so.0(_Z24ggml_cuda_moe_ring_blockR25ggml_backend_cuda_contextP11ggml_cgraphi+0x2f31) [0x76948d52cb41]
+~/Avalon/build/bin/libggml-hip.so.0(+0x52b922b) [0x76948d2b922b]
+~/Avalon/build/bin/libggml-hip.so.0(+0x52b26aa) [0x76948d2b26aa]
+~/Avalon/build/bin/libggml-base.so.0(+0x6e512) [0x76948fb6b512]
+~/Avalon/build/bin/libllama.so.0(_ZN13llama_context13graph_computeEP11ggml_cgraphb+0x91) [0x76948ea806f1]
+~/Avalon/build/bin/libllama.so.0(_ZN13llama_context14process_ubatchERK12llama_ubatch14llm_graph_typeP22llama_memory_context_iR11ggml_statusb+0x4ce) [0x76948ea7fc2e]
+~/Avalon/build/bin/libllama.so.0(_ZN13llama_context6decodeERK15llama_batch_ext+0x11fd) [0x76948ea82fbd]
+~/Avalon/build/bin/libllama-server-impl.so(_ZNSt17_Function_handlerIFvvEZN19server_context_impl6decodeERiiEUlvE_E9_M_invokeERKSt9_Any_data+0x54) [0x76948f99c194]
+~/Avalon/build/bin/libllama-server-impl.so(_ZN12server_queue14yield_to_queueEOSt8functionIFvvEE+0xb1) [0x76948f8bfeb1]
+~/Avalon/build/bin/libllama-server-impl.so(_ZN19server_context_impl6decodeERii+0x40e) [0x76948f99108e]
+~/Avalon/build/bin/libllama-server-impl.so(_ZN19server_context_impl12update_slotsEv+0x4da) [0x76948f98fffa]
+~/Avalon/build/bin/libllama-server-impl.so(_ZN12server_queue10start_loopEl+0x165) [0x76948f8c0345]
+~/Avalon/build/bin/libllama-server-impl.so(_Z12llama_serverR13common_paramsiPPcR12server_child+0x910a) [0x76948f857aba]
+~/Avalon/build/bin/libllama-server-impl.so(_Z12llama_serveriPPc+0xcc) [0x76948f84e93c]
+/usr/lib/x86_64-linux-gnu/libc.so.6(+0x2a601) [0x76948702a601]
+/usr/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x88) [0x76948702a718]
+~/Avalon/build/bin/llama-server(+0x1835) [0x56ab6d114835]

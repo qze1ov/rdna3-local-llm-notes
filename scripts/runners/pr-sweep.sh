@@ -15,7 +15,7 @@ nice -n 10 cmake -S . -B build -DGGML_HIP=ON -DAMDGPU_TARGETS=gfx1100 -DGGML_HIP
 log "собрано"
 # ждём конца теста длинного контекста
 while ! grep -q LC_DONE ~/bench/lc.txt 2>/dev/null; do sleep 20; done; sleep 10
-M=$(ls /mnt/data/models/llms/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf ~/models/llms/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf 2>/dev/null | head -1)
+M=$(ls ${DATA:-/mnt/data}/models/llms/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf ~/models/llms/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf 2>/dev/null | head -1)
 B=$W/build/bin
 log "VRAM до старта: $(( $(cat /sys/class/drm/card0/device/mem_info_vram_used)/1048576 ))/$(( $(cat /sys/class/drm/card1/device/mem_info_vram_used)/1048576 )) МБ"
 HIP_VISIBLE_DEVICES=0,1 $B/llama-server -m $M -dev ROCm0 -ngl 999 -fa on -c 65536 -np 1 --jinja --host 127.0.0.1 --port 8081 > $OUT/srv0-$ROLE.log 2>&1 & S0=$!

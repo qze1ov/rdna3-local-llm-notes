@@ -9,7 +9,7 @@ cmake -S . -B build -DGGML_HIP=ON -DAMDGPU_TARGETS=gfx1100 -DGGML_HIP_GRAPHS=ON 
   -DLLAMA_CURL=OFF -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF > $OUT/build-$C.log 2>&1 && \
   nice -n 5 cmake --build build -j 28 --target llama-server >> $OUT/build-$C.log 2>&1 || { echo "RESULT $C BUILDFAIL $(grep -m1 -E 'error' $OUT/build-$C.log | cut -c1-120)"; exit; }
 B=$W/build/bin
-M=$(ls /mnt/data/models/llms/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf ~/models/llms/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf 2>/dev/null | head -1)
+M=$(ls ${DATA:-/mnt/data}/models/llms/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf ~/models/llms/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf 2>/dev/null | head -1)
 for d in 0 1; do HIP_VISIBLE_DEVICES=0,1 $B/llama-server -m $M -dev ROCm$d -ngl 999 -fa on -c 65536 -np 1 --jinja --reasoning-budget 0 --host 127.0.0.1 --port 810$d > $OUT/srv$d.log 2>&1 & echo $! > $OUT/srv$d.pid; done
 for d in 0 1; do for i in $(seq 100); do curl -s localhost:810$d/health | grep -q ok && break; sleep 3; done; done
 rm -f $OUT/bad.flag

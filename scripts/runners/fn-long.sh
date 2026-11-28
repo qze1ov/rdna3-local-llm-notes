@@ -3,7 +3,7 @@
 cd ~/bench/rdna
 TAG=$1; CTX=$2; YS=$3; NI=$4; LC=$5; MTPON=$6; shift 6
 B=~/llama.cpp-rdna/bin; [ -x $B/llama-server ] || B=~/llama.cpp-rdna/build/bin
-for D in /mnt/data/models/llms/qwen3.8-flash-next ~/models/llms/qwen3.8-flash-next; do [ -d $D ] && break; done
+for D in ${DATA:-/mnt/data}/models/llms/qwen3.8-flash-next ~/models/llms/qwen3.8-flash-next; do [ -d $D ] && break; done
 M=$D/GSQ-RCO-IQ3_S/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf
 MTP=$D/mtp/mtp-Qwen3.8-Flash-Next-Q8_0.gguf
 export LD_LIBRARY_PATH=$B GGML_CUDA_MMB_RDNA3=0 GGML_CUDA_ALLREDUCE=ce MOE_EXPERT_CACHE_MIB=8192

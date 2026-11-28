@@ -10,7 +10,7 @@ HIP=~/llama.cpp/build/bin
 ls -la HumanEval.jsonl.gz wiki.test.raw code.txt
 # 2) кванты с Host A
 for f in Qwen3.6-35B-A3B-UD-Q3_K_XL.gguf Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf; do
-  [ -f $M/$f ] || scp -q HOST_A_USB4_IP:/mnt/data/models/llms/qwen3.6-35b-a3b/$f $M/
+  [ -f $M/$f ] || scp -q HOST_A_USB4_IP:${DATA:-/mnt/data}/models/llms/qwen3.6-35b-a3b/$f $M/
 done
 QUANTS="UD-IQ3_XXS UD-Q3_K_XL UD-IQ4_XS UD-Q4_K_XL"
 # 3) KLD: база Q8 на 2 картах, кванты на 1 карте (сток HIP)

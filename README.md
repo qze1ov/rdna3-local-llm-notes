@@ -12,7 +12,8 @@ Focus: decode speed, prompt processing, **long context (256K → 1M)**, quant qu
 
 | Use case | Config | Speed (decode) | Context | Checked |
 |---|---|---|---|---|
-| One user, best quality | Qwen3.6-35B-A3B **Q8_0**, 2 GPUs, rdna-boosts `-sm tensor` + MTP n=3 | **218 tok/s** (short), 172 @ 98K, 123 @ 243K | 256K native | needle 3/3 @ 239K, reasoning 6/6 @ 238K, 22.0 GB/GPU |
+| One user, best quality | Qwen3.6-35B-A3B **Q8_0**, 2 GPUs, rdna-boosts `-sm tensor` + `--spec-type ngram-simple,draft-mtp` n=3 | **218 tok/s** (short), 172 @ 98K, 123 @ 243K; **640 on code edits** | 256K native | needle 3/3 @ 239K, reasoning 6/6 @ 238K, 22.0 GB/GPU |
+| Strongest model up to 256K, one GPU | Qwen3.8-Flash-Next **Avalon IQ3KS** (90 GiB), Avalon fork, 1 GPU, experts in RAM, ngram + MTP | 116–122 (chat) / 281 (code edit) | 256K | needle 3/3 @ 238K, strict 238K OK |
 | Several agents in parallel | 2 instances of Qwen3.6 **UD-IQ4_XS**, one per GPU, Vulkan + MTP n=3 | ~170 per instance; **289 aggregate @ 2 streams, 376 @ 4** | 256K each | needle 3/3 @ 239K, 22.5 GB |
 | Strongest model up to 256K | Qwen3.8-Flash-Next GSQ-RCO **IQ3_S** (83.6 GB) in **Strata**, 2 GPUs, experts in RAM | 74 (prose) / 126 (code) | 256K | needle 3/3 @ 236K, reasoning 6/6 @ 229K |
 | 512K | Flash-Next IQ3_S, rdna-boosts, 2 GPUs, `-ncmoe 40`, YaRN ×2, no MTP | 22–47 | 512K | needle 3/3 @ 489K, reasoning **6/6** @ 475K |
@@ -158,6 +159,46 @@ Highlights (code decode, tok/s; all passed long-prompt checks and needle):
 | Llama-3.3-70B Q5_K_M | llama.cpp RPC, 2 hosts | 4 / 64K | 14 | 536 | 17/20 |
 
 Takeaways from that round: Vulkan was ~25% faster than stock HIP and immune to the WMMA FA bug; 26B–35B MoE with an expert cache run at 64–130 tok/s in 16 GB VRAM + 32 GB RAM while dense 24B–32B drop to 6–11; Strata on one host ran 80B MoE about twice as fast as llama.cpp RPC on 4 GPUs.
+
+### 9. Speculative decoding, Avalon and Strata tuning (2026-11-28)
+
+Medians from `bench.py` (chat = 6 short answers, temp 0.6; prefill = cold) plus a **code-edit** test: rewrite a 45-function file with one rename, 4373 output tokens, 3 runs, median ([scripts/opt-edit.py](scripts/opt-edit.py)). Controls were interleaved between every candidate.
+
+**Qwen3.6-35B-A3B: `--spec-type ngram-simple,draft-mtp`.** ngram-simple drafts from text that is already in the prompt. That pays off whenever the model rewrites code it was given (edits, refactors, agent file edits) and costs nothing elsewhere.
+
+| Config | Variant | Code edit | Chat | Prefill 4K | Prefill 32K |
+|---|---|---|---|---|---|
+| Q8_0, 2 GPUs, rdna-boosts tensor, 128K | MTP n3 (control ×6) | 290–293 | 204–220 | 3065–3147 | 3673–3728 |
+| | **ngram-simple + MTP n3** | **639–643 (×2.2)** | 214–219 | 3111–3761 | 3681–3692 |
+| | ngram-simple + adaptive MTP n6 | 634–636 | 199–205 | 3687–3707 | 3683 |
+| | ngram-simple + MTP n5 | 643 | 198 | 3112 | 3680 |
+| | ngram-mod + MTP n3 | 431 | 208 | 3108 | 3686 |
+| | MTP n5 | 350 | 207 | 3126 | 3699 |
+| | adaptive MTP n6 | 361 | 206 | 3117 | 3687 |
+| | MTP n4 | 324 | 198 | 3144 | 3696 |
+| | MTP n4 + `--spec-draft-p-min 0.75` | 318 | **112** | 3122 | 3665 |
+| | rdna-boosts r375 instead of r368, MTP n3 | 291 | 219 | 3095 | 3687 |
+| IQ4_XS, 1 GPU, Vulkan, 128K | MTP n3 (control ×3) | 257–258 | 185–187 | 2869–2943 | 2875–2903 |
+| | **ngram-simple + MTP n3** | **440–442 (×1.7)** | 188–192 | 2939 | 2884 |
+
+ngram-simple + MTP n3 on Q8: strict long-prompt check at 50K and 98K OK, needle at 99K 3/3. `--spec-draft-p-min` hurts chat badly, so don't use it.
+
+**Qwen3.8-Flash-Next 80B-A3B: Avalon vs Strata.** [Avalon](https://github.com/freriadoc/Avalon) is a llama.cpp fork made for this model. It needs its own GGUF (IQ3KS, 90 GiB) and ROCm 10.2. Full table: [docs/flash-next-builds.md](docs/flash-next-builds.md).
+
+| Engine | GPUs / ctx | Chat | Code edit | Prefill 4K | Prefill 32K | Checked |
+|---|---|---|---|---|---|---|
+| **Avalon**, ngram + MTP, KV q8/q4 | **1 / 256K** | **116–122** | 281 | 996–1028 | **3765–3772** | strict 98K/238K OK, needle 238K 3/3 |
+| Avalon, 2 GPUs, `LLAMA_STAGES=0` | 2 / 256K | 98–99 | **314** | **1930–1987** | 3170–3244 | — |
+| Avalon, 2 GPUs, default pipeline | 2 / 256K | 89–105 | 310 | 1406–1788 | 2742–3127 | hangs at startup in ~10 % of starts |
+| Strata 0.1.68 (control) | 2 / 256K | 71–78 | 140–150 | 1437–1462 | 3267–3346 | needle 236K 3/3 |
+| Strata 0.1.68 | 1 / 128K | 85–88 | 167–169 | 1491–1501 | 2684–2755 | — |
+| Strata-7900xtx fork, ROCm 10.2 | 1 / 128K | 68 | 105–114 | 500–518 | 657–737 | — |
+
+- Avalon on one card: chat ×1.6 and code edit ×1.9 against our Strata on two cards. Short prompts are ~30 % slower. It keeps the experts in RAM (up to 54 GB of 60), and the card 0 hotspot reached 95 °C.
+- Avalon on two cards (PCIe 4.0 x8/x8): the default pipeline is not faster than a plain layer split, and it hangs at startup now and then (5 of 38 starts; 2 of 40 with `GGML_CUDA_MOE_PIN=0`). Reported in [freriadoc/Avalon#55](https://github.com/freriadoc/Avalon/issues/55#issuecomment-7244204755) with the logs in [data/avalon/](data/avalon/).
+- The Strata env flags suggested for the 7900 XTX (`STRATA_HIP_WMMA`, `STRATA_PF_FUSED`, `STRATA_EXP_MODE=8`, `--spec 6 --spec-min-p 0.85`, `STRATA_HIPBLASLT_TABLE=on`) all stayed within noise on 0.1.68. `--prefill auto:24576` cost 12 % at 32K. `--kv-resident 32768` gave +7–9 % prefill but −4.5 % code-edit decode.
+- The [Strata-7900xtx](https://github.com/android-imdad/Strata-7900xtx) fork was 1.5–4× slower here on the same pack. Our guess is that it expects its own pack format, but we haven't checked.
+- **PCIe:** the GPU endpoint reports x16, but that link only goes to the card's internal switch. The real link to the CPU is x8 per card. Check `current_link_width` on the upstream port, not on the GPU.
 
 ## Known issues (gfx1100)
 

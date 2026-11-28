@@ -19,7 +19,7 @@ else
   up 8001; echo "-- ~120K"; python3 lc_reason.py 8001 4000 qwen3.8-flash-next-iq3_s; echo "-- ~240K"; python3 lc_reason.py 8001 7950 qwen3.8-flash-next-iq3_s; v
   for P in $S $(pgrep -f 'strata.*serve'); do kill $P 2>/dev/null; done; sleep 15; for P in $(pgrep -f 'strata.*serve'); do kill -9 $P; done; sleep 8
   echo "=== Flash-Next IQ3_S, llama.cpp rdna, 2 карты, 512K YaRN x2, ncmoe 40, без MTP"
-  D=/mnt/data/models/llms/qwen3.8-flash-next; B=~/llama.cpp-rdna/build/bin
+  D=${DATA:-/mnt/data}/models/llms/qwen3.8-flash-next; B=~/llama.cpp-rdna/build/bin
   env GGML_CUDA_MMB_RDNA3=0 GGML_CUDA_ALLREDUCE=ce MOE_EXPERT_CACHE_MIB=8192 $B/llama-server -m $D/GSQ-RCO-IQ3_S/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf \
     -dev ROCm0,ROCm1 -sm tensor -ngl 99 -ncmoe 40 -fa on -ctk q8_0 -ctv q8_0 -b 4096 -ub 2048 -t 16 -c 524288 --rope-scaling yarn --rope-scale 2 --yarn-orig-ctx 262144 \
     --jinja --reasoning-budget 0 --host 127.0.0.1 --port 8090 --parallel 1 > lc-fn-512.log 2>&1 & S=$!

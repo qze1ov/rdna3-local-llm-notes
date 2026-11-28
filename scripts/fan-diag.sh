@@ -2,7 +2,7 @@
 # Нагрузка ~4 мин на обе карты + лог: температуры карт (edge/junction/mem) и реальный % на pwm3/4/5
 H=$(grep -l nct /sys/class/hwmon/*/name | xargs dirname)
 B=~/llama.cpp-rdna/bin; M=~/models/llms/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-Q8_0.gguf
-[ -f $M ] || M=/mnt/data/models/llms/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-Q8_0.gguf
+[ -f $M ] || M=${DATA:-/mnt/data}/models/llms/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-Q8_0.gguf
 LD_LIBRARY_PATH=$B timeout 260 $B/llama-bench -m $M -dev ROCm0/ROCm1 -sm tensor -ngl 99 -fa 1 -p 0 -n 2048 -r 50 >/dev/null 2>&1 &
 L=$!
 t(){ cat /sys/class/drm/card$1/device/hwmon/hwmon*/temp$2_input | awk '{printf "%d", $1/1000}'; }

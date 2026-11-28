@@ -1,7 +1,7 @@
 #!/bin/bash
 # Host A: параллельные запросы. A) 2 инстанса IQ4_XS (Vulkan+MTP, по карте); B) Q8 на 2 картах rdna tensor+MTP; C) Q8 rdna tensor без MTP.
 cd ~/bench/hc
-M=/mnt/data/models/llms/qwen3.6-35b-a3b
+M=${DATA:-/mnt/data}/models/llms/qwen3.6-35b-a3b
 MTPF=$(ls $M/mtp/*MTP*Q8*.gguf $M/*MTP*Q8*.gguf 2>/dev/null | head -1); echo "MTP: $MTPF"
 MTP="-md $MTPF --spec-type draft-mtp --spec-draft-n-max 3 -ctkd q8_0 -ctvd q8_0"
 VK=~/llama.cpp-vulkan/bin; [ -x $VK/llama-server ] || VK=~/llama.cpp-vulkan/build/bin

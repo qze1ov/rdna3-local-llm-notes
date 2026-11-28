@@ -2,7 +2,7 @@
 # GLM-5.3 RPC v2: ждёт конца проверки Q8 на Host B; rpc-server через ssh -f; сначала автоподбор (--fit), потом сетка ncmoe x ts.
 cd ~/bench/rdna
 B=~/llama.cpp-rdna/build-rpc/bin
-G=/mnt/data/models/llms/glm-5.3-flash/UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00001-of-00004.gguf
+G=${DATA:-/mnt/data}/models/llms/glm-5.3-flash/UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00001-of-00004.gguf
 export LD_LIBRARY_PATH=$B GGML_CUDA_MMB_RDNA3=0
 while ! ssh HOST_B_USB4_IP "grep -q Q8256_DONE ~/bench/hc/q8-256k-mtp.txt"; do sleep 30; done
 sleep 10

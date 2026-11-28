@@ -1,7 +1,7 @@
 #!/bin/bash
 # Полный прогон 29 длин на одной карте, рассуждения выключены. usage: sweep-one.sh <bin_dir> <dev 0|1> <tag>
 B=$1; D=$2; TAG=$3; OUT=~/bench/pr32201; P=$((8095 + D))
-M=$(ls /mnt/data/models/llms/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf ~/models/llms/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf 2>/dev/null | head -1)
+M=$(ls ${DATA:-/mnt/data}/models/llms/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf ~/models/llms/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf 2>/dev/null | head -1)
 HIP_VISIBLE_DEVICES=0,1 LD_LIBRARY_PATH=$B $B/llama-server -m $M -dev ROCm$D -ngl 999 -fa on -c 65536 -np 1 --jinja --reasoning-budget 0 --host 127.0.0.1 --port $P > $OUT/full-$TAG.log 2>&1 &
 S=$!
 for i in $(seq 100); do curl -s localhost:$P/health | grep -q ok && break; sleep 3; done

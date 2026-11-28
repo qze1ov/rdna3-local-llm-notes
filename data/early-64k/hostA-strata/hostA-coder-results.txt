@@ -1,0 +1,46 @@
+=== hostA STRATA CODER IQ1_M старт 2026-11-25 16:30:19 ===
+################ strata-coder-iq1m-1gpu
+strata-coder-iq1m-1gpu | поднялся за 30 с: model=qwen3.8-flash-next-coder-iq1_m | VRAM 24195/26M | RAM +34827M (всего 37977M)
+strata-coder-iq1m-1gpu | строгий: short: finish=stop content='391' reasoning='We need answer user\'s request: "Сколько будет 17*23? Ответь одним числом." Means How much is 17*23? Answer one number. N' tg=86.1;prompt=16053 OK gen=670;prompt=52953 OK gen=485;
+strata-coder-iq1m-1gpu |   код (переписать 25 функций): prompt=1747 чтение 1.1s (~1531 ток/с) | генерация 1750 ток за 12.2s = 143.2 ток/с | результат ok
+strata-coder-iq1m-1gpu |   чат (короткий вопрос): prompt=82 чтение 0.7s (~117 ток/с) | генерация 412 ток за 4.2s = 97.7 ток/с
+strata-coder-iq1m-1gpu |   длинный ~16K: prompt=16062 чтение 4.9s (~3302 ток/с) | генерация 380 ток за 4.6s = 81.7 ток/с | 69: да
+strata-coder-iq1m-1gpu |   длинный ~53K: prompt=52961 чтение 15.5s (~3418 ток/с) | генерация 504 ток за 5.4s = 93.1 ток/с | 69: да
+strata-coder-iq1m-1gpu |   длинный ~100K: prompt=102261 чтение 30.7s (~3332 ток/с) | генерация 633 ток за 6.8s = 93.3 ток/с | 69: да
+strata-coder-iq1m-1gpu | после скорости: VRAM 24206/26M | RAM +36072M | junction 89°C
+strata-coder-iq1m-1gpu |   needle 10%: OK | prompt=122602 pp=3350 tg=95.5 t=38s | '7413'
+strata-coder-iq1m-1gpu |   needle 50%: MISS | prompt=122601 pp=2712 tg=98.4 t=22s | 'malaхit'
+strata-coder-iq1m-1gpu |   needle 90%: MISS | prompt=122603 pp=2639 tg=123.0 t=34s | 'Ardiy Sviridov'
+strata-coder-iq1m-1gpu | needle: 1/3
+strata-coder-iq1m-1gpu | после иголки: VRAM 24208/26M | RAM +41209M | junction 88°C
+strata-coder-iq1m-1gpu | tools: 20/20 верно | tg ср 110.5 t/s | 37s
+strata-coder-iq1m-1gpu |   strata serve: conversation cache: read 670 tokens back from the SSD tier in 82.6 ms (this prompt starts with 584 of them); on SSD 13, 13555 MiB
+strata-coder-iq1m-1gpu |   strata serve: conversation cache: parked 756 tokens in 107.2 ms; parked=4 bytes=1004289448 evictions=27 snapshot_bytes=251749992 reused_kv_bytes=9276288
+strata-coder-iq1m-1gpu |   strata serve: conversation cache: restored 584 tokens (checkpoint) in 11.2 ms; parked=4 bytes=1014554192
+strata-coder-iq1m-1gpu |   strata serve: conversation cache: spilled 645 tokens to the SSD tier (evicted from RAM, written in the background) in 144.5 ms; on SSD 14, 13790 MiB
+strata-coder-iq1m-1gpu |   strata serve: prompt 589 tokens = 584 reused + 5 read in 253 ms (19.8 tok/s), 82 generated in 767 ms (107.0 tok/s), drafts accepted 56 of 80, 1 checkpoints
+strata-coder-iq1m-1gpu |   strata serve: decode expert cache hit rate: 91.9% (46722 hits / 50858 lookups); 22 more read by the GPU over PCIe or from another GPU (0.0% of all 50880 routed)
+strata-coder-iq1m-1gpu | конец strata-coder-iq1m-1gpu | VRAM 26/26M
+################ strata-coder-iq1m-2gpu
+strata-coder-iq1m-2gpu | поднялся за 30 с: model=qwen3.8-flash-next-coder-iq1_m | VRAM 24061/10938M | RAM +35055M (всего 38180M)
+strata-coder-iq1m-2gpu | строгий: short: finish=stop content='391' reasoning='We need answer user\'s request: "Сколько будет 17*23? Ответь одним числом." Means "How much will 17*23? Answer one number' tg=79.9;prompt=16053 OK gen=414;prompt=52953 OK gen=405;
+strata-coder-iq1m-2gpu |   код (переписать 25 функций): prompt=1748 чтение 1.1s (~1558 ток/с) | генерация 1949 ток за 17.7s = 110.1 ток/с | результат ok
+strata-coder-iq1m-2gpu |   чат (короткий вопрос): prompt=81 чтение 0.5s (~151 ток/с) | генерация 422 ток за 4.8s = 87.1 ток/с
+strata-coder-iq1m-2gpu |   длинный ~16K: prompt=16063 чтение 5.0s (~3196 ток/с) | генерация 852 ток за 8.9s = 95.7 ток/с | 69: да
+strata-coder-iq1m-2gpu |   длинный ~53K: prompt=52962 чтение 14.0s (~3785 ток/с) | генерация 527 ток за 6.3s = 83.7 ток/с | 69: да
+strata-coder-iq1m-2gpu |   длинный ~100K: prompt=102259 чтение 26.5s (~3856 ток/с) | генерация 284 ток за 3.7s = 76.2 ток/с | 69: да
+strata-coder-iq1m-2gpu | после скорости: VRAM 24073/10945M | RAM +37507M | junction 81°C
+strata-coder-iq1m-2gpu |   needle 10%: OK | prompt=122602 pp=3867 tg=80.0 t=33s | '7413'
+strata-coder-iq1m-2gpu |   needle 50%: MISS | prompt=122601 pp=1894 tg=87.8 t=36s | 'malaхit'
+strata-coder-iq1m-2gpu |   needle 90%: MISS | prompt=122603 pp=1964 tg=84.6 t=8s | 'Aркаdiy Sviridov'
+strata-coder-iq1m-2gpu | needle: 1/3
+strata-coder-iq1m-2gpu | после иголки: VRAM 24074/10946M | RAM +41181M | junction 81°C
+strata-coder-iq1m-2gpu | tools: 20/20 верно | tg ср 105.6 t/s | 37s
+strata-coder-iq1m-2gpu |   strata serve: conversation cache: parked 733 tokens in 19.3 ms; parked=4 bytes=990866304 evictions=26 snapshot_bytes=248113712 reused_kv_bytes=0
+strata-coder-iq1m-2gpu |   strata serve: prompt 613 tokens = 0 reused + 613 read in 678 ms (904.1 tok/s), 145 generated in 1273 ms (113.9 tok/s), drafts accepted 103 of 115, 1 checkpoints
+strata-coder-iq1m-2gpu |   strata serve: decode expert cache hit rate: 99.1% (55978 hits / 56504 lookups); 16 more read by the GPU over PCIe or from another GPU (0.0% of all 56520 routed)
+strata-coder-iq1m-2gpu |   strata serve: conversation cache: parked 757 tokens in 19.2 ms; parked=4 bytes=992577048 evictions=27 snapshot_bytes=248480328 reused_kv_bytes=0
+strata-coder-iq1m-2gpu |   strata serve: prompt 589 tokens = 0 reused + 589 read in 673 ms (875.0 tok/s), 82 generated in 836 ms (98.1 tok/s), drafts accepted 55 of 78, 1 checkpoints
+strata-coder-iq1m-2gpu |   strata serve: decode expert cache hit rate: 99.3% (37530 hits / 37786 lookups); 14 more read by the GPU over PCIe or from another GPU (0.0% of all 37800 routed)
+strata-coder-iq1m-2gpu | конец strata-coder-iq1m-2gpu | VRAM 26/26M
+=== hostA STRATA CODER IQ1_M конец 2026-11-25 16:39:56 ===

@@ -1,0 +1,40 @@
+=== hostA STRATA Q2_0 + INKLING TOOLS старт 2026-11-25 09:27:09 ===
+strata-flash-q2_0 | старт 2026-11-25 09:27:17 | до: VRAM 26/26 МБ, RAM 3067 МБ
+strata-flash-q2_0 |     Engine log     ~/.local/state/strata/launch/q2_0-128k.engine.log   (follow it: strata logs --follow)
+strata-flash-q2_0 |   [!] The draft layer is already stored in /mnt/data, so it is used from there, not from ~/models (the folder you named). Nothing was copied.
+strata-flash-q2_0 |   [!] Drafting: off (no drafter is downloaded yet)
+strata-flash-q2_0 |     Watch it:    strata monitor --url http://127.0.0.1:8081
+strata-flash-q2_0 |     Connect an app:  strata connect opencode      Stop:  strata launch --stop
+strata-flash-q2_0 |     To keep these settings for next time, add --save-preset NAME.
+strata-flash-q2_0 | поднялся за 36 с: model=qwen3.8-flash-next-q2_0 | VRAM 23880/20091 МБ | RAM +42377 МБ (всего 45444 МБ)
+strata-flash-q2_0 | строгая проверка (16K/53K):
+strata-flash-q2_0 |   short: finish=stop content='391' reasoning='We need answer user\'s simple question in Russian: "Сколько будет 17*23? Ответь одним числом." Need final just number. Co' tg=58.4
+strata-flash-q2_0 |   prompt=16053 OK gen=346
+strata-flash-q2_0 |   prompt=52953 OK gen=518
+strata-flash-q2_0 | скорость (без stream):
+strata-flash-q2_0 |   код (переписать 25 функций): prompt=1746 чтение 1.0s (~1783 ток/с) | генерация 1806 ток за 17.6s = 102.6 ток/с | результат ok
+strata-flash-q2_0 |   чат (короткий вопрос): prompt=82 чтение 0.4s (~217 ток/с) | генерация 367 ток за 7.2s = 50.7 ток/с
+strata-flash-q2_0 |   длинный ~16K: prompt=16063 чтение 3.9s (~4092 ток/с) | генерация 586 ток за 11.9s = 49.4 ток/с | 69: да
+strata-flash-q2_0 |   длинный ~53K: prompt=52963 чтение 10.3s (~5153 ток/с) | генерация 291 ток за 5.9s = 49.2 ток/с | 69: да
+strata-flash-q2_0 |   длинный ~100K: prompt=102262 чтение 20.5s (~4980 ток/с) | генерация 660 ток за 14.2s = 46.3 ток/с | 69: да
+strata-flash-q2_0 | после скорости: VRAM 23890/20100 МБ | RAM +44809 МБ | junction 67°C
+strata-flash-q2_0 | иголка (items=4300):
+strata-flash-q2_0 |   needle 10%: OK | prompt=122602 pp=4970 tg=56.4 t=26s | '7413'
+strata-flash-q2_0 |   needle 50%: OK | prompt=122601 pp=2081 tg=51.6 t=5s | 'малахит'
+strata-flash-q2_0 |   needle 90%: OK | prompt=122603 pp=2415 tg=58.4 t=5s | 'Аркадий Свиридов'
+strata-flash-q2_0 | needle: 3/3
+strata-flash-q2_0 | после иголки: VRAM 23891/20101 МБ | RAM +46472 МБ | junction 70°C
+strata-flash-q2_0 | инструменты (tooltest x2):
+strata-flash-q2_0 |   tools: 19/20 верно | tg ср 59.7 t/s | 42s
+strata-flash-q2_0 |      FAIL: Запусти nvidia-smi... ой, у меня AMD. По terminal {"command": "which radeontop amdsysmon glances gpu-usage intel_gpu_top 2>/dev/nu
+strata-flash-q2_0 | из лога движка:
+strata-flash-q2_0 |   strata serve: prompt 602 tokens = 0 reused + 602 read in 408 ms (1474.8 tok/s), 145 generated in 2662 ms (54.5 tok/s), drafts accepted 20 of 33, 1 checkpoints
+strata-flash-q2_0 |   strata serve: decode expert cache hit rate: 99.9% (44208 hits / 44240 lookups)
+strata-flash-q2_0 |   strata serve: conversation cache: parked 746 tokens in 69.0 ms; parked=4 bytes=986962280 evictions=26 snapshot_bytes=247506760 reused_kv_bytes=0
+strata-flash-q2_0 |   strata serve: prompt 613 tokens = 0 reused + 613 read in 474 ms (1292.1 tok/s), 153 generated in 2242 ms (68.2 tok/s), drafts accepted 52 of 69, 1 checkpoints
+strata-flash-q2_0 |   strata serve: decode expert cache hit rate: 99.9% (47574 hits / 47600 lookups)
+strata-flash-q2_0 |   strata serve: conversation cache: parked 765 tokens in 19.5 ms; parked=4 bytes=988832904 evictions=27 snapshot_bytes=247791160 reused_kv_bytes=0
+strata-flash-q2_0 |   strata serve: prompt 589 tokens = 0 reused + 589 read in 406 ms (1451.4 tok/s), 75 generated in 1094 ms (68.6 tok/s), drafts accepted 25 of 36, 1 checkpoints
+strata-flash-q2_0 |   strata serve: decode expert cache hit rate: 99.9% (24066 hits / 24080 lookups)
+strata-flash-q2_0 | конец strata-flash-q2_0 | VRAM после стопа: 26/26 МБ
+=== hostA STRATA Q2_0 конец  ===

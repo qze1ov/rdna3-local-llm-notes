@@ -1,0 +1,9 @@
+=== hostA STRATA Q36 + GYRO старт 2026-11-25 17:31:56 ===
+################ strata-q36-iq3xxs-1gpu
+strata-q36-iq3xxs-1gpu | поднялся за 65 с: model=qwen3.6-35b-a3b-ud-q4_k_xl | VRAM 24051/26M | RAM +19356M (всего 22452M)
+strata-q36-iq3xxs-1gpu | строгий: short: finish=stop content='391' reasoning='Here\'s a thinking process:\n\n1.  **Analyze User Input:**\n   - Question: "Сколько будет 17*23? Ответь одним числом." (What' tg=102.5;prompt=16011 OK gen=873;prompt=52911 OK gen=662;
+strata-q36-iq3xxs-1gpu |   код (переписать 25 функций): prompt=1707 чтение 3.0s (~573 ток/с) | генерация 3000 ток за 31.1s = 96.4 ток/с | результат НЕВЕРНО
+strata-q36-iq3xxs-1gpu |   чат (короткий вопрос): prompt=41 чтение 0.2s (~213 ток/с) | генерация 1172 ток за 38.8s = 30.2 ток/с
+strata-q36-iq3xxs-1gpu |   длинный ~16K: prompt=16021 чтение 24.6s (~652 ток/с) | генерация 1262 ток за 23.3s = 54.1 ток/с | 69: да
+strata-q36-iq3xxs-1gpu |   длинный ~53K: ОШИБКА [Errno 104] Connection reset by peer
+strata-q36-iq3xxs-1gpu |   длинный ~100K: ОШИБКА <urlopen error [Errno 111] Connection refused>

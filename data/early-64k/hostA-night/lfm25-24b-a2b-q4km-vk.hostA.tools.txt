@@ -1,0 +1,4 @@
+tools: 17/20 верно | tg ср 221.5 t/s | 21s
+   FAIL: Запусти nvidia-smi... ой, у меня AMD. По terminal {"command": "timeout 30 nvidia-smi", "timeout": 35}
+   FAIL: Покажи первые 20 строк файла /etc/hosts terminal {"command": "head -n 20 /etc/hosts"}
+   FAIL: Запусти nvidia-smi... ой, у меня AMD. По terminal {"command": "nvidia-smi 2>&1 || true", "timeout": 5}

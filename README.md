@@ -138,6 +138,27 @@ Takeaways:
 - **Flash-Next with MTP at 512K** is slower than without it. The draft plus its KV pushes 4 more expert layers to RAM: prompt 620–700 instead of ~830, decode 17–33 instead of 22–47.
 - **Flash-Next over llama.cpp RPC on 4 GPUs** (all experts in VRAM, earlier test): 66–68 tok/s on code, against 126 in Strata on a single host.
 
+### 8. Earlier results: 64K window, many models
+
+Before the work above we ran ~30 models at 64K on stock HIP `212c547fe`, Vulkan `b12f22d2f` and Strata 0.2.21.1 (f16 KV, single runs, not medians). Full tables, including what fits **16 GB VRAM** and **16 GB VRAM + 32 GB RAM**, tool-calling scores and Strata on other models: [docs/results-64k.md](docs/results-64k.md). Raw logs: [data/early-64k/](data/early-64k/) (log text is partly in Russian).
+
+Highlights (code decode, tok/s; all passed long-prompt checks and needle):
+
+| Model / quant | Engine | GPUs / ctx | Code | Prompt | Tools |
+|---|---|---|---|---|---|
+| Qwen3.6-35B-A3B UD-IQ3_XXS | Vulkan + MTP3 | 1 / 64K | 279 | 2825 | 20/20 |
+| Qwen3.6-35B-A3B UD-IQ4_XS | Vulkan + MTP3 | 1 / 64K | 267 | 2922 | 20/20 |
+| Qwen3.6-35B-A3B UD-IQ4_XS, 8 GB expert cache in RAM | Vulkan + MTP3 | 1 / 64K, 14 GB VRAM | 130 | 841 | 18/20 |
+| Qwen3.6-35B-A3B Q8_0 | Vulkan + MTP3 | 2 / 64K | 178 | 4065 | 20/20 |
+| Qwen3.8-Flash-Next 80B-A3B IQ3_S | Strata, DFlash2 | 2 / 256K | 130 | 4003 | 19/20 |
+| Qwen3.8-Flash-Next Gyro-S TQ1_0 | Strata, MTP | 1 / 64K | 148 | 3127 | 19/20 |
+| Swift 1.5 80B-A3B IQ3_S | Strata, MTP | 2 / 128K | 103 | 3471 | 20/20 |
+| Tencent Hy4-Flash 220B-A12B SQ-64 (130 GB) | Strata, layers + SSD streaming | 2 / 128K | 87 | 877 | 20/20 |
+| Qwen3.8-Flash-Next IQ3_S | llama.cpp RPC, 2 hosts | 4 / 64K | 68 | 1069 | 20/20 |
+| Llama-3.3-70B Q5_K_M | llama.cpp RPC, 2 hosts | 4 / 64K | 14 | 536 | 17/20 |
+
+Takeaways from that round: Vulkan was ~25% faster than stock HIP and immune to the WMMA FA bug; 26B–35B MoE with an expert cache run at 64–130 tok/s in 16 GB VRAM + 32 GB RAM while dense 24B–32B drop to 6–11; Strata on one host ran 80B MoE about twice as fast as llama.cpp RPC on 4 GPUs.
+
 ## Known issues (gfx1100)
 
 - **Garbage output with FA on the HIP WMMA path** at some prompt lengths: `//////`, `??????` or `3333…` from the first token. The failing lengths form non-monotone bands and move between commits and runs.
@@ -147,7 +168,7 @@ Takeaways:
   - **Bisected:** the first bad commit is `278a89cb7` "CUDA/HIP: Refactor the use of _sync warp primitives" (#31617, 2026-11-15). Its parent `dd099a6bf` gives 0/58 bad lengths (29 lengths × 2 GPUs), `278a89cb7` gives 36/58 and `212c547fe` gives 28/58. A plain revert on `212c547fe` conflicts.
 - **1M on rdna-boosts:** a 25 MiB allocation can fail because the movable-boundary slab holds the VRAM. Fix: `GGML_CUDA_SLAB_RESERVE_MIB=1536` plus more `-ncmoe`.
 - **A leftover `llama-server` in VRAM** silently pushes the next job to CPU. One example: `llama-perplexity` ran 25 min with 0% GPU busy. Always check VRAM ≈ 26 MB before a run.
-- **Thermals:** long prefills on 2 GPUs push the hotspot of card 0 to 95–99 °C with power caps of 305/261 W.
+- **Thermals:** long prefills on 2 GPUs push the hotspot of card 0 to 95–99 °C with power caps of 305/261 W. Fan layout, RPM sweeps and the anti-beat curves: [docs/cooling.md](docs/cooling.md).
 
 ## Methodology
 
@@ -185,6 +206,8 @@ scripts/          test scripts (stdlib-only Python + bash)
 scripts/runners/  exact launch scripts used for the tables
 data/raw/         raw logs per host (hostA-*, hostB-*)
 data/bench/       bench.py ledgers (JSONL)
+data/early-64k/   raw logs of the earlier 64K round
+docs/             full 64K tables, cooling notes
 ```
 
 ## License

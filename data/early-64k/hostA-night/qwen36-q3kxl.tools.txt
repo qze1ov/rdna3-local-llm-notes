@@ -1,0 +1,3 @@
+tools: 18/20 верно | tg ср 106.3 t/s | 97s
+   FAIL: Запусти nvidia-smi... ой, у меня AMD. По terminal {"command": "radeontop", "timeout": 30}
+   FAIL: Прочитай строки 100-150 файла /var/log/s нет вызова

@@ -1,0 +1,2 @@
+tools: 19/20 верно | tg ср 75.9 t/s | 45s
+   FAIL: Покажи первые 20 строк файла /etc/hosts terminal {"command": "head -n 20 /etc/hosts"}

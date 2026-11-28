@@ -1,0 +1,17 @@
+## qwen3.5-9b/Qwen3.5-9B-Q8_0.gguf (WMMA, items=600)
+prompt 16011 finish length
+REASON: 'Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A long list of items (points 0 to 599), each describing a server (номер сервера), a rack (стойка), and a temperature (температура).\n    *'
+CONTENT: ''
+## lfm2.5-24b-a2b/LFM2.5-24B-A2B-Q4_K_M.gguf (WMMA, items=600)
+prompt 16833 finish length
+REASON: 'We need to answer in Russian presumably. The user gave a list of 600 items (0-599). Each item includes server number, rack number, temperature. The first few items are described as "Пункт 0: сервер но'
+CONTENT: ''
+## qwen3.8-27b/Qwen3.8-27B-UD-IQ3_XXS.gguf (WMMA, items=600)
+prompt 16053 finish stop
+REASON: 'We need answer in Russian likely. User provides long list of points: server number, rack number, temperature. Asks: "Кратко перескажи, о чём список, и назови максимальную температуру." Need summarize '
+CONTENT: 'Список о серверах: для каждого сервера указан его номер, номер стойки и температура. Температуры циклично идут от 40 до 69 градусов.\n\nМаксимальная температура: **69 градусов**.'
+## ornith-1.5-9b/Ornith-1.5-9B-Q8_0.gguf (WMMA, items=1100)
+prompt 29711 finish stop
+REASON: 'The user has provided a very long list of data points (from 0 to 1099) describing servers, their positions in racks (стойка), and their temperatures (градусы).\n\nThe user is asking me to:\n1. Briefly su'
+CONTENT: '**Краткое описание списка:**\n\nЭто перечень из 1100 пунктов (серверов с номерами от 0 до 1099). Каждый пункт содержит три параметра:\n- **номер сервера**,\n- **стойку**, в которой он находится (стойки пр'
+card0 26M

@@ -1,0 +1,16 @@
+=== GSQ полный тест Tue Nov 24 03:34:18 PM UTC 2026: -fa off -ub 256 -lm mmap --lazy-mode on + MTP n=3 (голова на ROCm0) ===
+VRAM hostA после загрузки: c0=22040M c1=16031M 
+short: finish=stop content='391' reasoning='We need answer user\'s request in Russian: "Сколько будет 17*23? Ответь одним числом." Need compute 17*23 = 391. Final on' tg=56.1
+prompt=16053 OK gen=153
+   reasoning: 'We need answer in Russian. User provided huge list of servers with rack and temp. Asks: "Кратко перескажи, о чём список, и назови максимальную температуру." Nee' ... 'rs, temperatures. Max 69 degrees. Ensure maybe units degrees C. Need final only.'
+   content:   'Это список серверов с их стойками и температурами (в градусах). Максимальная температура — **69 градусов**.'
+prompt=29753 OK gen=578
+   reasoning: 'We need answer in Russian. User asks: "Пункт 0: ... Пункт 1099: ... Кратко перескажи, о чём список, и назови максимальную температуру." Need summarize list and ' ... '? No. Need maybe mention "температура 40...69". Could be concise. Final Russian.'
+   content:   'Это список из 1100 серверов (с номерами 0–1099), где для каждого сервера указаны стойка (0–6) и температура. Стойки и температуры повторяются циклически; максим'
+items=1900 ERR Remote end closed connection without response
+СЕРВЕР УПАЛ на длинном промпте
+~/llama.cpp/build/bin/libllama-server-impl.so(+0x1184f3) [0x756c2f1184f3]
+~/llama.cpp/build/bin/libllama-server-impl.so(_Z12llama_serveriPPc+0x122c) [0x756c2f11c9cc]
+/usr/lib/x86_64-linux-gnu/libc.so.6(+0x2a601) [0x756c2e82a601]
+/usr/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x88) [0x756c2e82a718]
+~/llama.cpp/build/bin/llama-server(+0x2365) [0x5c7e1b7ee365]

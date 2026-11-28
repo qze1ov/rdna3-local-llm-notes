@@ -1,0 +1,2 @@
+tools: 19/20 верно | tg ср 83.3 t/s | 42s
+   FAIL: Запусти nvidia-smi... ой, у меня AMD. По terminal {"command": "command -v rocm-smi amd-smi sensors; ls /sys/class/drm/ 2>/dev/null

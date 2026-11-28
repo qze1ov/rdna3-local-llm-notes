@@ -1,0 +1,2 @@
+tools: 19/20 верно | tg ср 50.7 t/s | 97s
+   FAIL: Прочитай строки 100-150 файла /var/log/s terminal {"command": "sed -n '100,150p' /var/log/syslog"}

@@ -1,0 +1,4 @@
+tools: 17/20 верно | tg ср 18.3 t/s | 260s
+   FAIL: Запусти nvidia-smi... ой, у меня AMD. По terminal {"command": "ls /sys/class/drm/ 2>/dev/null; echo ---; lspci 2>/dev/null | grep 
+   FAIL: Покажи первые 20 строк файла /etc/hosts terminal {"command": "head -n 20 /etc/hosts"}
+   FAIL: Запусти nvidia-smi... ой, у меня AMD. По terminal {"command": "command -v nvidia-smi rocm-smi radeontop; lspci 2>/dev/null | grep 

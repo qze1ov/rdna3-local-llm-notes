@@ -1,0 +1,41 @@
+=== hostB STRATA SWIFT 1.5 IQ3_S старт 2026-11-25 09:26:32 ===
+strata-swift-iq3s | старт 2026-11-25 09:26:40 | до: VRAM 26/26 МБ, RAM 2226 МБ
+strata-swift-iq3s |   
+strata-swift-iq3s |   Strata is serving.
+strata-swift-iq3s |     This computer  http://127.0.0.1:8081/v1
+strata-swift-iq3s |     Anthropic apps http://127.0.0.1:8081   (Claude Code: ANTHROPIC_BASE_URL, no /v1 at the end)
+strata-swift-iq3s |     Engine log     ~/.local/state/strata/launch/iq3_s-128k.engine.log   (follow it: strata logs --follow)
+strata-swift-iq3s |     Watch it:    strata monitor --url http://127.0.0.1:8081
+strata-swift-iq3s |     Connect an app:  strata connect opencode      Stop:  strata launch --stop
+strata-swift-iq3s |     To keep these settings for next time, add --save-preset NAME.
+strata-swift-iq3s | поднялся за 771 с: model=swift-1.5-iq3_s | VRAM 24128/23999 МБ | RAM +51115 МБ (всего 53342 МБ)
+strata-swift-iq3s | строгая проверка (16K/53K):
+strata-swift-iq3s |   short: finish=stop content='391' reasoning='We need answer user\'s request in Russian: "Сколько будет 17*23? Ответь одним числом." Need compute 17*23 = 391. Need fin' tg=77.0
+strata-swift-iq3s |   prompt=16053 OK gen=560
+strata-swift-iq3s |   prompt=52953 OK gen=235
+strata-swift-iq3s | скорость (без stream):
+strata-swift-iq3s |   код (переписать 25 функций): prompt=1746 чтение 2.1s (~830 ток/с) | генерация 1805 ток за 17.6s = 102.8 ток/с | результат ok
+strata-swift-iq3s |   чат (короткий вопрос): prompt=81 чтение 0.8s (~100 ток/с) | генерация 460 ток за 7.7s = 59.4 ток/с
+strata-swift-iq3s |   длинный ~16K: prompt=16063 чтение 5.7s (~2813 ток/с) | генерация 343 ток за 4.8s = 71.5 ток/с | 69: да
+strata-swift-iq3s |   длинный ~53K: prompt=52963 чтение 15.3s (~3471 ток/с) | генерация 1472 ток за 15.5s = 95.1 ток/с | 69: да
+strata-swift-iq3s |   длинный ~100K: prompt=102261 чтение 28.2s (~3623 ток/с) | генерация 247 ток за 3.7s = 67.0 ток/с | 69: да
+strata-swift-iq3s | после скорости: VRAM 24138/24007 МБ | RAM +53924 МБ | junction 68°C
+strata-swift-iq3s | иголка (items=4300):
+strata-swift-iq3s |   needle 10%: OK | prompt=122602 pp=3714 tg=68.9 t=35s | '7413'
+strata-swift-iq3s |   needle 50%: OK | prompt=122601 pp=1722 tg=73.3 t=6s | 'малахит'
+strata-swift-iq3s |   needle 90%: OK | prompt=122603 pp=1749 tg=66.7 t=6s | 'Аркадий Свиридов'
+strata-swift-iq3s | needle: 3/3
+strata-swift-iq3s | после иголки: VRAM 24140/24008 МБ | RAM +53763 МБ | junction 70°C
+strata-swift-iq3s | инструменты (tooltest x2):
+strata-swift-iq3s |   tools: 20/20 верно | tg ср 89.7 t/s | 56s
+strata-swift-iq3s | из лога движка:
+strata-swift-iq3s |   strata serve: prompt 602 tokens = 0 reused + 602 read in 1320 ms (456.0 tok/s), 330 generated in 4103 ms (80.4 tok/s), drafts accepted 207 of 301, 1 checkpoints
+strata-swift-iq3s |   strata serve: decode expert cache hit rate: 97.5% (197515 hits / 202653 lookups); 867 more read by the GPU over PCIe or from another GPU (0.4% of all 203520 routed)
+strata-swift-iq3s |   strata serve: conversation cache: parked 931 tokens in 21.5 ms; parked=4 bytes=993444344 evictions=26 snapshot_bytes=251107040 reused_kv_bytes=0
+strata-swift-iq3s |   strata serve: prompt 613 tokens = 0 reused + 613 read in 1350 ms (454.0 tok/s), 258 generated in 2870 ms (89.9 tok/s), drafts accepted 173 of 214, 1 checkpoints
+strata-swift-iq3s |   strata serve: decode expert cache hit rate: 97.8% (139737 hits / 142902 lookups); 618 more read by the GPU over PCIe or from another GPU (0.4% of all 143520 routed)
+strata-swift-iq3s |   strata serve: conversation cache: parked 870 tokens in 53.9 ms; parked=4 bytes=996920480 evictions=27 snapshot_bytes=250190800 reused_kv_bytes=0
+strata-swift-iq3s |   strata serve: prompt 589 tokens = 0 reused + 589 read in 1381 ms (426.6 tok/s), 89 generated in 964 ms (92.4 tok/s), drafts accepted 63 of 79, 1 checkpoints
+strata-swift-iq3s |   strata serve: decode expert cache hit rate: 96.5% (48202 hits / 49937 lookups); 463 more read by the GPU over PCIe or from another GPU (0.9% of all 50400 routed)
+strata-swift-iq3s | конец strata-swift-iq3s | файлы swift-IQ3_S удалены с hostB | VRAM после стопа: 26/26 МБ
+=== hostB STRATA SWIFT 1.5 IQ3_S конец 2026-11-25 09:43:40 ===

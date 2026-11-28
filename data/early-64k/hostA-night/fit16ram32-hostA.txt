@@ -1,0 +1,40 @@
+=== 16 ГБ VRAM + 32 ГБ RAM (hostA, Vulkan1, 64K) старт 2026-11-25 10:05:06 ===
+################ r32-q36-iq4xs-moecache
+r32-q36-iq4xs-moecache | файл 17G | flags: -ngl 999 -fa on -md /mnt/data/models/llms/qwen3.6-35b-a3b/mtp/Qwen3.6-35B-A3B-MTP-ONLY-Q8_0.gguf --spec-type draft-mtp --spec-draft-n-max 3 --n-cpu-moe 40 --moe-cache-mib 8192 -b 1024 -ub 1024 -t 16
+r32-q36-iq4xs-moecache | VRAM до 26M, после загрузки 13748M | RAM +659M
+r32-q36-iq4xs-moecache | строгий (16K/53K): short: finish=stop content='391' reasoning='Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: "Сколько будет 17*23? Ответь одним числом." (What is 17*2' tg=73.5;prompt=16011 OK gen=684
+r32-q36-iq4xs-moecache | после 53K: VRAM 14027M | RAM +1101M | junction 74°C | FIT16+32: ДА
+r32-q36-iq4xs-moecache | code tg: 129.8 t/s | draft: 1251 acc: 1247 | result ok | pp=841t/s tg=81.1t/s | tools: 18/20 верно | tg ср 88.1 t/s | 188s
+################ r32-q36-q4kxl-moecache
+r32-q36-q4kxl-moecache | файл 21G | flags: -ngl 999 -fa on -md /mnt/data/models/llms/qwen3.6-35b-a3b/mtp/Qwen3.6-35B-A3B-MTP-ONLY-Q8_0.gguf --spec-type draft-mtp --spec-draft-n-max 3 --n-cpu-moe 40 --moe-cache-mib 8192 -b 1024 -ub 1024 -t 16
+r32-q36-q4kxl-moecache | VRAM до 26M, после загрузки 13903M | RAM +608M
+r32-q36-q4kxl-moecache | строгий (16K/53K): short: finish=stop content='391' reasoning='Thinking process:\n\n1.  **Calculate the product**: 17 * 23.\n2.  17 * 20 = 340\n3.  17 * 3 = 51\n4.  340 + 51 = 391\n5.  Chec' tg=49.6;prompt=16011 OK gen=
+r32-q36-q4kxl-moecache | после 53K: VRAM 14182M | RAM +1008M | junction 75°C | FIT16+32: ДА
+r32-q36-q4kxl-moecache | code tg: 64.0 t/s | draft: 1251 acc: 1247 | result ok | pp=608t/s tg=51.3t/s | tools: 18/20 верно | tg ср 51.8 t/s | 318s
+################ r32-gemma26b-q4kxl-moecache
+r32-gemma26b-q4kxl-moecache | НЕ ЗАГРУЗИЛАСЬ: ggml_vulkan: Device memory allocation of size 4315576320 failed.
+################ r32-glm47-q3kxl-cpumoe10
+r32-glm47-q3kxl-cpumoe10 | файл 13G | flags: -ngl 999 -fa on --n-cpu-moe 10 -t 16
+r32-glm47-q3kxl-cpumoe10 | VRAM до 26M, после загрузки 14299M | RAM +-29M
+r32-glm47-q3kxl-cpumoe10 | строгий (16K/53K): short: finish=stop content='391' reasoning='1.  **Analyze the Request:**\n    *   The user asks for the product of 17 and 23.\n    *   The user specifies: "Ответь одн' tg=82.8;prompt=13311 OK gen=1704
+r32-glm47-q3kxl-cpumoe10 | после 53K: VRAM 14462M | RAM +-29M | junction 89°C | FIT16+32: ДА
+r32-glm47-q3kxl-cpumoe10 | code tg: 77.3 t/s | draft: None acc: None | result ok | pp=910t/s tg=71.8t/s | tools: 18/20 верно | tg ср 79.3 t/s | 40s
+################ r32-ornith35b-q4km-moecache
+r32-ornith35b-q4km-moecache | файл 21G | flags: -ngl 999 -fa on --n-cpu-moe 41 --moe-cache-mib 8192 -b 1024 -ub 1024 -t 16
+r32-ornith35b-q4km-moecache | VRAM до 26M, после загрузки 11476M | RAM +138M
+r32-ornith35b-q4km-moecache | строгий (16K/53K): short: finish=stop content='391' reasoning='The user is asking me to calculate 17*23 and wants a single number as the answer.\n\nLet me calculate: 17*23 = 391\n\nLet me' tg=30.5;prompt=16011 OK gen=33
+r32-ornith35b-q4km-moecache | после 53K: VRAM 11622M | RAM +493M | junction 75°C | FIT16+32: ДА
+r32-ornith35b-q4km-moecache | code tg: 42.0 t/s | draft: None acc: None | result ok | pp=656t/s tg=37.0t/s | tools: 20/20 верно | tg ср 33.5 t/s | 74s
+################ r32-mistral24b-q4km-vram
+r32-mistral24b-q4km-vram | файл 14G | flags: -ngl 999 -fa on -ctk q8_0 -ctv q8_0
+r32-mistral24b-q4km-vram | VRAM до 26M, после загрузки 19090M | RAM +258M
+r32-mistral24b-q4km-vram | строгий (16K/53K): short: finish=stop content='401' reasoning='' tg=51.4;prompt=17977 OK gen=77;prompt=58777 OK gen=61;
+r32-mistral24b-q4km-vram | после 53K: VRAM 19402M | RAM +385M | junction 82°C | FIT16+32: НЕТ
+r32-mistral24b-q4km-vram | code tg: 50.2 t/s | draft: None acc: None | result ok | pp=996t/s tg=47.2t/s | tools: 0/20 верно | tg ср 51.7 t/s | 85s
+################ r32-mistral24b-q4km-ngl33
+r32-mistral24b-q4km-ngl33 | файл 14G | flags: -ngl 33 -fa on -t 16
+r32-mistral24b-q4km-ngl33 | VRAM до 26M, после загрузки 19260M | RAM +2285M
+r32-mistral24b-q4km-ngl33 | строгий (16K/53K): short: finish=stop content='391' reasoning='' tg=17.1;prompt=17977 OK gen=69;prompt=58777 OK gen=34;
+r32-mistral24b-q4km-ngl33 | после 53K: VRAM 19608M | RAM +2378M | junction 70°C | FIT16+32: НЕТ
+r32-mistral24b-q4km-ngl33 | code tg: 16.6 t/s | draft: None acc: None | result ok | pp=537t/s tg=14.9t/s | tools: 0/20 верно | tg ср 17.3 t/s | 253s
+=== 16 ГБ VRAM + 32 ГБ RAM (hostA) конец 2026-11-25 10:45:27 ===

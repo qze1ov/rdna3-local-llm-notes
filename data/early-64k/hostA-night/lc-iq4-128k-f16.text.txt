@@ -1,0 +1,9 @@
+short: finish=stop content='391' reasoning='Thinking Process:\n\n1.  **Analyze the Request:** The user is asking for the product of 17 multiplied by 23. The constrain' tg=240.5
+   reasoning: 'Here\'s a thinking process:\n\n1.  **Analyze User Input:**\n   - The user provides a long list of items (from "Пункт 0" to "Пункт 599").\n   - Each item follows a pa' ... ' Short.\n   - Check accuracy: Matches data.\n   - Ready. Output matches response.✅'
+   content:   '**О чём список:**  \nЭто реестр (или мониторинговый журнал) серверов дата-центра. Для каждого сервера указаны его порядковый номер, номер стойки, в которой он ра'
+   reasoning: 'Here\'s a thinking process:\n\n1.  **Analyze User Input:**\n   - The input is a long list of points (Пункт 0 to Пункт 1899).\n   - Each point follows a pattern: "Пун' ... 'ct.\n   - Brief and direct. Matches request.\n\n   All good. Output matches draft.✅'
+   content:   'Список содержит данные о **1900 серверах** (от №0 до №1899): указан номер сервера, номер стойки (0–6), в которой он размещён, и его рабочая температура. \n\nМакси'
+   reasoning: 'Here\'s a thinking process:\n\n1.  **Analyze User Input:**\n   - The user provides a long list of items (from "Пункт 0" to "Пункт 2999").\n   - Each item follows a p' ... 's both directly. Length: ~1 sentence + max temp. Perfect. \n   - Output matches.✅'
+   content:   'Это реестр из 3000 серверов, в котором для каждого указаны номер, место установки (стойка 0–6) и рабочая температура. Максимальная температура в списке — **69 г'
+   reasoning: "Here's a thinking process:\n\n1.  **Analyze User Input:**\n   - The user provides a very long list of 4299 points (Пункт 0 to Пункт 4299).\n   - Each point follows " ... '9°C.\n   - Language: Russian.\n   - All good. Output matches the refined version.✅'
+   content:   'Это последовательный реестр серверов (от 0 до 4299), в котором для каждого сервера указаны номер стойки (циклически от 0 до 6) и рабочая температура. Данные иду'

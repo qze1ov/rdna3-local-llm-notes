@@ -1,0 +1,103 @@
+=== Диагностика GSQ Tue Nov 24 03:10:12 PM UTC 2026 ===
+################ nomtp-faon: -fa on
+VRAM hostA после загрузки: c0=14457M c1=14644M 
+   log: 0.00.646.438 I llama_model_loader: - kv  40:  qwen4exp.embedding_length_per_layer_input u32              = 160
+   log: 0.00.732.121 I add: tensor per_layer_token_embd.weight (size = 27465 MiB) lazy read enabled
+   log: 0.00.736.078 I load_tensors: enabling prefetch for 'per_layer_token_embd.weight'
+   log: 1.09.816.851 I load_tensors:   CPU_Mapped model buffer size =   322.07 MiB
+   log: 1.09.816.852 I load_tensors:        ROCm0 model buffer size = 13144.08 MiB
+   log: 1.09.816.852 I load_tensors:        ROCm1 model buffer size = 13340.99 MiB
+   log: 1.09.816.853 I load_tensors: RPC0[HOST_B_USB4_IP:50052] model buffer size = 12880.31 MiB
+   log: 1.09.816.853 I load_tensors: RPC1[HOST_B_USB4_IP:50052] model buffer size = 12580.13 MiB
+   log: 1.09.816.854 I load_tensors:   CPU_Mapped model buffer size = 27465.95 MiB
+   log: 1.59.735.743 I llama_kv_cache:      ROCm0 KV buffer size =   384.00 MiB
+   log: 1.59.738.362 I llama_kv_cache:      ROCm1 KV buffer size =   384.00 MiB
+   log: 1.59.740.731 I llama_kv_cache: RPC0[HOST_B_USB4_IP:50052] KV buffer size =   384.00 MiB
+   log: 1.59.745.321 I llama_memory_recurrent:      ROCm0 RS buffer size =    28.05 MiB
+   log: 1.59.745.566 I llama_memory_recurrent:      ROCm1 RS buffer size =    24.94 MiB
+   log: 1.59.746.427 I llama_memory_recurrent: RPC0[HOST_B_USB4_IP:50052] RS buffer size =    31.52 MiB
+   log: 1.59.747.666 I llama_kv_cache:      ROCm0 KV buffer size =    96.00 MiB
+   log: 1.59.748.211 I llama_kv_cache:      ROCm1 KV buffer size =    96.00 MiB
+   log: 1.59.748.574 I llama_kv_cache: RPC0[HOST_B_USB4_IP:50052] KV buffer size =    96.00 MiB
+   log: 1.59.788.630 I sched_reserve: RPC0[HOST_B_USB4_IP:50052] compute buffer size =   340.02 MiB
+   log: 1.59.788.711 I sched_reserve:      ROCm0 compute buffer size =   419.88 MiB
+   log: 1.59.788.712 I sched_reserve:      ROCm1 compute buffer size =   419.88 MiB
+short: finish=stop content='391' reasoning='We need answer user in Russian: "Сколько будет 17*23? Ответь одним числом." Need compute 17*23 = 391. Final one number o' tg=25.0
+prompt=16053 OK gen=315
+   reasoning: 'We need answer user in Russian. User provided long list: servers numbered 0..599, racks 0..6, temps pattern 40..69 cycles. Asked: "Кратко перескажи, о чём списо' ... ' ensure grammar: "градусов". Could mention servers numbered from 0 to 599. Done.'
+   content:   'Список — это перечень серверов (номера 0–599) с указанием их стоек и температур, повторяющихся циклами от 40 до 69 градусов.\n\nМаксимальная температура: **69 гра'
+prompt=29753 BAD(finish=length, нет 69, мусор) gen=6000
+   reasoning: '////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////' ... '////////////////////////////////////////////////////////////////////////////////'
+   content:   ''
+prompt=52953 BAD(finish=length, нет 69, мусор) gen=6000
+   reasoning: '////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////' ... '////////////////////////////////////////////////////////////////////////////////'
+   content:   ''
+VRAM hostA после длинного: c0=14904M c1=15117M 
+################ nomtp-faoff: -fa off -ub 256
+VRAM hostA после загрузки: c0=15818M c1=16002M 
+   log: 0.00.485.842 I llama_model_loader: - kv  40:  qwen4exp.embedding_length_per_layer_input u32              = 160
+   log: 0.00.571.057 I add: tensor per_layer_token_embd.weight (size = 27465 MiB) lazy read enabled
+   log: 0.00.574.972 I load_tensors: enabling prefetch for 'per_layer_token_embd.weight'
+   log: 0.03.701.251 I load_tensors:   CPU_Mapped model buffer size =   322.07 MiB
+   log: 0.03.701.252 I load_tensors:        ROCm0 model buffer size = 13144.08 MiB
+   log: 0.03.701.253 I load_tensors:        ROCm1 model buffer size = 13340.99 MiB
+   log: 0.03.701.253 I load_tensors: RPC0[HOST_B_USB4_IP:50052] model buffer size = 12880.31 MiB
+   log: 0.03.701.253 I load_tensors: RPC1[HOST_B_USB4_IP:50052] model buffer size = 12580.13 MiB
+   log: 0.03.701.254 I load_tensors:   CPU_Mapped model buffer size = 27465.95 MiB
+   log: 0.38.566.334 I llama_kv_cache:      ROCm0 KV buffer size =   384.00 MiB
+   log: 0.38.568.930 I llama_kv_cache:      ROCm1 KV buffer size =   384.00 MiB
+   log: 0.38.571.260 I llama_kv_cache: RPC0[HOST_B_USB4_IP:50052] KV buffer size =   384.00 MiB
+   log: 0.38.576.060 I llama_memory_recurrent:      ROCm0 RS buffer size =    28.05 MiB
+   log: 0.38.576.301 I llama_memory_recurrent:      ROCm1 RS buffer size =    24.94 MiB
+   log: 0.38.579.223 I llama_memory_recurrent: RPC0[HOST_B_USB4_IP:50052] RS buffer size =    31.52 MiB
+   log: 0.38.580.924 I llama_kv_cache:      ROCm0 KV buffer size =    96.00 MiB
+   log: 0.38.581.289 I llama_kv_cache:      ROCm1 KV buffer size =    96.00 MiB
+   log: 0.38.581.987 I llama_kv_cache: RPC0[HOST_B_USB4_IP:50052] KV buffer size =    96.00 MiB
+   log: 0.38.617.497 I sched_reserve: RPC0[HOST_B_USB4_IP:50052] compute buffer size =  1744.44 MiB
+   log: 0.38.617.500 I sched_reserve:      ROCm0 compute buffer size =  1781.94 MiB
+   log: 0.38.617.500 I sched_reserve:      ROCm1 compute buffer size =  1781.94 MiB
+short: finish=stop content='391' reasoning='Нужно ответить одним числом на вопрос «Сколько будет 17*23? Ответь одним числом.» Сначала вычислим: 17*23 = 17*(20+3)=34' tg=24.8
+prompt=16053 OK gen=196
+   reasoning: 'We need answer in Russian. User provided long list of servers 0-599 with rack and temperature. Asks: "Кратко перескажи, о чём список, и назови максимальную темп' ... 'then reset to 40. Max 69. Need concise. Could mention pattern. Final in Russian.'
+   content:   'Это список серверов с номерами 0–599: у каждого указаны номер, номер стойки и температура. Температуры циклически меняются от 40 до 69 градусов.\n\n**Максимальная'
+prompt=29753 OK gen=213
+   reasoning: 'We need answer in Russian. User provided huge list servers numbered with rack and temp. Asked: "Кратко перескажи, о чём список, и назови максимальную температур' ... "cycles. Need final only. Ensure maybe if user expects just short. Let's produce."
+   content:   'Список описывает последовательность серверов от 0 до 1099: указан их номер, номер стойки (0–6) и температура, которая циклически меняется в диапазоне от 40 до 6'
+prompt=52953 OK gen=332
+   reasoning: 'We need answer user\'s request in Russian. User gave huge list of servers numbered 0 to 1899 each with rack and temperature. Asks: "Кратко перескажи, о чём списо' ... 'ider if any >69? All listed: temps from 40 to 69, resets every 30? Max 69. Good.'
+   content:   'Список описывает набор серверов: для каждого сервера указан его номер, номер стойки и температура. Это похоже на данные мониторинга или перечисление параметров '
+VRAM hostA после длинного: c0=18287M c1=18439M 
+################ mtp-faoff: -fa off -ub 256 -md /mnt/data/models/llms/qwen3.8-flash-next/mtp/mtp-Qwen3.8-Flash-Next-Q8_0.gguf -devd ROCm0 -ngld 99 --spec-type draft-mtp --spec-draft-n-max 3
+VRAM hostA после загрузки: c0=22040M c1=16031M 
+   log: 0.00.612.002 I llama_model_loader: - kv  40:  qwen4exp.embedding_length_per_layer_input u32              = 160
+   log: 0.00.694.286 I add: tensor per_layer_token_embd.weight (size = 27465 MiB) lazy read enabled
+   log: 0.00.698.211 I load_tensors: enabling prefetch for 'per_layer_token_embd.weight'
+   log: 0.03.338.655 I load_tensors:   CPU_Mapped model buffer size =   322.07 MiB
+   log: 0.03.338.656 I load_tensors:        ROCm0 model buffer size = 14182.84 MiB
+   log: 0.03.338.657 I load_tensors:        ROCm1 model buffer size = 13340.99 MiB
+   log: 0.03.338.657 I load_tensors: RPC0[HOST_B_USB4_IP:50052] model buffer size = 11973.54 MiB
+   log: 0.03.338.658 I load_tensors: RPC1[HOST_B_USB4_IP:50052] model buffer size = 12448.13 MiB
+   log: 0.03.338.658 I load_tensors:   CPU_Mapped model buffer size = 27465.95 MiB
+   log: 0.36.834.552 I llama_kv_cache:      ROCm0 KV buffer size =   384.00 MiB
+   log: 0.36.837.806 I llama_kv_cache:      ROCm1 KV buffer size =   384.00 MiB
+   log: 0.36.840.005 I llama_kv_cache: RPC0[HOST_B_USB4_IP:50052] KV buffer size =   384.00 MiB
+   log: 0.36.844.728 I llama_memory_recurrent:      ROCm0 RS buffer size =   124.69 MiB
+   log: 0.36.845.111 I llama_memory_recurrent:      ROCm1 RS buffer size =    99.75 MiB
+   log: 0.36.847.500 I llama_memory_recurrent: RPC0[HOST_B_USB4_IP:50052] RS buffer size =   113.62 MiB
+   log: 0.36.849.223 I llama_kv_cache:      ROCm0 KV buffer size =    96.00 MiB
+   log: 0.36.849.771 I llama_kv_cache:      ROCm1 KV buffer size =    96.00 MiB
+   log: 0.36.850.476 I llama_kv_cache: RPC0[HOST_B_USB4_IP:50052] KV buffer size =    96.00 MiB
+   log: 0.36.886.303 I sched_reserve: RPC0[HOST_B_USB4_IP:50052] compute buffer size =  1744.44 MiB
+   log: 0.36.886.306 I sched_reserve:      ROCm0 compute buffer size =  1781.94 MiB
+   log: 0.36.886.306 I sched_reserve:      ROCm1 compute buffer size =  1781.94 MiB
+   log: 0.37.120.277 I common_speculative_init_result: loading draft model '/mnt/data/models/llms/qwen3.8-flash-next/mtp/mtp-Qwen3.8-Flash-Next-Q8_0.gguf'
+   log: 0.37.152.130 I llama_model_loader: loaded meta data with 47 key-value pairs and 37 tensors from /mnt/data/models/llms/qwen3.8-flash-next/mtp/mtp-Qwen3.8-Flash-Next-Q8_0.gguf (versi
+   log: 0.37.152.144 I llama_model_loader: - kv   5:                               general.name str              = Q38Fn Mtp Src
+   log: 0.37.152.150 I llama_model_loader: - kv  22:              qwen4exp.nextn_predict_layers u32              = 1
+short: finish=stop content='391' reasoning='We need answer user\'s simple arithmetic: 17*23 = 391? Compute: 20*17=340, 3*17=51, total 391. User asks Russian: "Скольк' tg=51.4
+prompt=16053 OK gen=562
+   reasoning: 'We need answer user in Russian. User asks: "Кратко перескажи, о чём список, и назови максимальную температуру." We need summarize list and identify max temperat' ... 'aybe add servers with max: 29,59,...599. But user says кратко. Final in Russian.'
+   content:   'Список описывает серверы с номерами 0–599: для каждого указан номер стойки и температура. Стойки повторяются циклом 0–6, температуры — циклом 40–69.  \n\nМаксимал'
+VRAM hostA после длинного: c0=24395M c1=18540M 
+spectest: code tg: 69.0 t/s | draft: 1251 acc: 1248 | result НЕВЕРНО
+=== Конец диагностики GSQ Tue Nov 24 03:27:05 PM UTC 2026 ===

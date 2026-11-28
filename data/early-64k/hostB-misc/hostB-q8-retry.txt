@@ -1,0 +1,14 @@
+=== hostB Q8_0 ДОМЕР (Vulkan1,Vulkan2, 64K) старт 2026-11-25 15:10:02 ===
+################ vk2-mistral24b-q8
+vk2-mistral24b-q8 | после загрузки: VRAM 17854/16806M
+vk2-mistral24b-q8 | строгий (16K/53K): short: finish=stop content='391' reasoning='' tg=27.0;prompt=17977 OK gen=76;prompt=58777 OK gen=75;
+vk2-mistral24b-q8 | после 53K: VRAM 18148/17273M | junction 77°C
+vk2-mistral24b-q8 | code tg: 28.1 t/s | draft: None acc: None | result ok | pp=1779t/s tg=26.9t/s | tools: 0/20 верно | tg ср 28.6 t/s | 145s
+vk2-mistral24b-q8 | конец vk2-mistral24b-q8 | файл удалён | VRAM 26/26M
+################ vk2-qwq32b-q8
+vk2-qwq32b-q8 | после загрузки: VRAM 24536/24081M
+vk2-qwq32b-q8 | строгий (16K/53K): short: finish=stop content='391' reasoning='\nХорошо, мне нужно вычислить 17 умножить на 23. Давайте подумаю, как это сделать. Возможно, можно использовать разные ме' tg=20.3;prompt=20815 OK gen=988;i
+vk2-qwq32b-q8 | после 53K: VRAM 24550/24302M | junction 72°C
+vk2-qwq32b-q8 | code tg: 18.7 t/s | draft: None acc: None | result ok | pp=90t/s tg=16.6t/s | tools: 14/20 верно | tg ср 19.5 t/s | 503s
+vk2-qwq32b-q8 | конец vk2-qwq32b-q8 | файл удалён | VRAM 26/26M
+=== hostB Q8_0 ДОМЕР конец 2026-11-25 15:30:08 ===

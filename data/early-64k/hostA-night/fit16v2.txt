@@ -1,0 +1,226 @@
+=== Модели до 16 ГБ v2 (4 карты параллельно) Tue Nov 24 01:48:33 PM UTC 2026 ===
+llama-rpc на hostB: inactive
+gemma4-12b-q8-vk [pc2/c0] | llama-server -dev Vulkan1 -fa on | env=-
+gemma4-12b-q8-vk [pc2/c0] | VRAM idle: 13796M (до старта 26M)
+nemotron35-e4b-q6-vk [pc2/c1] | llama-server -dev Vulkan2 -fa on | env=-
+nemotron35-e4b-q6-vk [pc2/c1] | VRAM idle: 5993M (до старта 26M)
+qwen35-9b-q8-vk [pc1/c0] | llama-server -dev Vulkan1 -fa on | env=-
+qwen35-9b-q8-vk [pc1/c0] | VRAM idle: 10358M (до старта 26M)
+ornith15-9b-q8-vk [pc1/c1] | llama-server -dev Vulkan2 -fa on | env=-
+ornith15-9b-q8-vk [pc1/c1] | VRAM idle: 10358M (до старта 26M)
+nemotron35-e4b-q6-vk [pc2/c1] | длинный (строго): prompt=15418 OK;prompt=28618 OK;prompt=51018 OK;
+nemotron35-e4b-q6-vk [pc2/c1] | VRAM после длинного: 6286M | влезает в 16 ГБ: ДА | junction 89°C
+nemotron35-e4b-q6-vk [pc2/c1] | code tg: 110.5 t/s | draft: None acc: None | result ok | pp=6499t/s tg=106.7t/s
+ornith15-9b-q8-vk [pc1/c1] | длинный (строго): prompt=16011 OK;prompt=29711 OK;prompt=52911 OK;
+ornith15-9b-q8-vk [pc1/c1] | VRAM после длинного: 10628M | влезает в 16 ГБ: ДА | junction 77°C
+nemotron35-e4b-q6-vk [pc2/c1] | tools: 17/20 верно | tg ср 112.3 t/s | 45s
+nemotron35-e4b-q6-tile [pc2/c1] | llama-server -dev ROCm1 -fa on | env=GGML_FA_NO_WMMA=1
+nemotron35-e4b-q6-tile [pc2/c1] | VRAM idle: 6301M (до старта 26M)
+ornith15-9b-q8-vk [pc1/c1] | code tg: 78.0 t/s | draft: None acc: None | result НЕВЕРНО | pp=3075t/s tg=76.3t/s
+gemma4-12b-q8-vk [pc2/c0] | длинный (строго): prompt=15418 OK;prompt=28618 OK;prompt=51018 OK;
+gemma4-12b-q8-vk [pc2/c0] | VRAM после длинного: 13928M | влезает в 16 ГБ: ДА | junction 101°C
+nemotron35-e4b-q6-tile [pc2/c1] | длинный (строго): prompt=15418 OK;prompt=28618 OK;prompt=51018 OK;
+nemotron35-e4b-q6-tile [pc2/c1] | VRAM после длинного: 6482M | влезает в 16 ГБ: ДА | junction 97°C
+ornith15-9b-q8-vk [pc1/c1] | tools: 18/20 верно | tg ср 78.7 t/s | 35s
+ornith15-9b-q8-vk-mtp [pc1/c1] | llama-server -dev Vulkan2 -fa on --spec-type draft-mtp --spec-draft-n-max 3 | env=-
+ornith15-9b-q8-vk-mtp [pc1/c1] | VRAM idle: 10995M (до старта 26M)
+qwen35-9b-q8-vk [pc1/c0] | длинный (строго): prompt=16011 OK;prompt=29711 OK;prompt=52911 OK;
+qwen35-9b-q8-vk [pc1/c0] | VRAM после длинного: 10628M | влезает в 16 ГБ: ДА | junction 98°C
+nemotron35-e4b-q6-tile [pc2/c1] | code tg: 91.0 t/s | draft: None acc: None | result ok | pp=4240t/s tg=88.4t/s
+nemotron35-e4b-q6-wmma [pc2/c1] | llama-server -dev ROCm1 -fa on | env=-
+nemotron35-e4b-q6-wmma [pc2/c1] | VRAM idle: 6301M (до старта 26M)
+gemma4-12b-q8-vk [pc2/c0] | code tg: 52.0 t/s | draft: None acc: None | result ok | pp=1658t/s tg=51.8t/s
+nemotron35-e4b-q6-wmma [pc2/c1] | длинный (строго): prompt=15418 OK;prompt=28618 OK;prompt=51018 OK;
+nemotron35-e4b-q6-wmma [pc2/c1] | VRAM после длинного: 6507M | влезает в 16 ГБ: ДА | junction 96°C
+ornith15-9b-q8-vk-mtp [pc1/c1] | длинный (строго): prompt=16011 OK;prompt=29711 OK;prompt=52911 OK;
+ornith15-9b-q8-vk-mtp [pc1/c1] | VRAM после длинного: 11504M | влезает в 16 ГБ: ДА | junction 87°C
+qwen35-9b-q8-vk [pc1/c0] | code tg: 76.6 t/s | draft: None acc: None | result ok | pp=3012t/s tg=72.7t/s
+nemotron35-e4b-q6-faoff [pc2/c1] | llama-server -dev ROCm1 -fa off -ub 256 | env=-
+nemotron35-e4b-q6-faoff [pc2/c1] | VRAM idle: 6756M (до старта 26M)
+ornith15-9b-q8-vk-mtp [pc1/c1] | code tg: 176.5 t/s | draft: 1512 acc: 1371 | result НЕВЕРНО | pp=2825t/s tg=142.9t/s
+ornith15-9b-q8-tile [pc1/c1] | llama-server -dev ROCm1 -fa on | env=GGML_FA_NO_WMMA=1
+ornith15-9b-q8-tile [pc1/c1] | VRAM idle: 10681M (до старта 26M)
+qwen35-9b-q8-vk [pc1/c0] | tools: 19/20 верно | tg ср 75.9 t/s | 45s
+gemma4-12b-q8-vk [pc2/c0] | tools: 18/20 верно | tg ср 54.0 t/s | 73s
+qwen35-9b-q8-tile [pc1/c0] | ПЕРЕГРЕВ junction 96°C — пауза
+qwen35-9b-q8-tile [pc1/c0] | llama-server -dev ROCm0 -fa on | env=GGML_FA_NO_WMMA=1
+qwen35-9b-q8-tile [pc1/c0] | VRAM idle: 10679M (до старта 27M)
+gemma4-12b-q8-vk-mtp [pc2/c0] | llama-server -dev Vulkan1 -fa on -md ~/models-tmp/gemma-4-12b/mtp/mtp-gemma-4-12b-it-Q8_0.gguf --spec-type draft-mtp --spec-draft-n-max 3 | env=-
+gemma4-12b-q8-vk-mtp [pc2/c0] | VRAM idle: 14354M (до старта 26M)
+nemotron35-e4b-q6-faoff [pc2/c1] | длинный (строго): prompt=15418 OK;prompt=28618 OK;prompt=51018 OK;
+nemotron35-e4b-q6-faoff [pc2/c1] | VRAM после длинного: 10448M | влезает в 16 ГБ: ДА | junction 70°C
+nemotron35-e4b-q6-faoff [pc2/c1] | code tg: 84.8 t/s | draft: None acc: None | result ok | pp=2939t/s tg=78.5t/s
+ornith15-9b-q8-tile [pc1/c1] | длинный (строго): prompt=16011 BAD(продолжает;prompt=29711 OK;prompt=52911 BAD(продолжает;
+ornith15-9b-q8-tile [pc1/c1] | VRAM после длинного: 10713M | влезает в 16 ГБ: ДА | junction 91°C
+qwen38-27b-iq3xxs-vk [pc2/c1] | llama-server -dev Vulkan2 -fa on | env=-
+qwen38-27b-iq3xxs-vk [pc2/c1] | VRAM idle: 14187M (до старта 26M)
+ornith15-9b-q8-tile [pc1/c1] | code tg: 75.6 t/s | draft: None acc: None | result НЕВЕРНО | pp=1791t/s tg=74.3t/s
+ornith15-9b-q8-wmma [pc1/c1] | llama-server -dev ROCm1 -fa on | env=-
+ornith15-9b-q8-wmma [pc1/c1] | VRAM idle: 10681M (до старта 27M)
+gemma4-12b-q8-vk-mtp [pc2/c0] | длинный (строго): prompt=15418 OK;prompt=28618 OK;prompt=51018 OK;
+gemma4-12b-q8-vk-mtp [pc2/c0] | VRAM после длинного: 14490M | влезает в 16 ГБ: ДА | junction 86°C
+gemma4-12b-q8-vk-mtp [pc2/c0] | code tg: 160.8 t/s | draft: 1287 acc: 1285 | result ok | pp=1634t/s tg=128.7t/s
+gemma4-12b-q8-tile [pc2/c0] | ПЕРЕГРЕВ junction 102°C — пауза
+gemma4-12b-q8-tile [pc2/c0] | llama-server -dev ROCm0 -fa on | env=GGML_FA_NO_WMMA=1
+gemma4-12b-q8-tile [pc2/c0] | VRAM idle: 14126M (до старта 26M)
+qwen38-27b-iq3xxs-vk [pc2/c1] | длинный (строго): prompt=16053 OK;prompt=29753 OK;prompt=52953 OK;
+qwen38-27b-iq3xxs-vk [pc2/c1] | VRAM после длинного: 14447M | влезает в 16 ГБ: ДА | junction 67°C
+qwen35-9b-q8-tile [pc1/c0] | длинный (строго): prompt=16011 OK;prompt=29711 OK;prompt=52911 BAD(finish=length,;
+qwen35-9b-q8-tile [pc1/c0] | VRAM после длинного: 10718M | влезает в 16 ГБ: ДА | junction 99°C
+qwen38-27b-iq3xxs-vk [pc2/c1] | code tg: 50.3 t/s | draft: None acc: None | result ok | pp=839t/s tg=48.8t/s
+ornith15-9b-q8-wmma [pc1/c1] | длинный (строго): prompt=16011 OK;prompt=29711 BAD(finish=length,;prompt=52911 BAD(finish=length,;
+ornith15-9b-q8-wmma [pc1/c1] | VRAM после длинного: 10792M | влезает в 16 ГБ: ДА | junction 84°C
+ornith15-9b-q8-faoff [pc1/c1] | llama-server -dev ROCm1 -fa off -ub 256 | env=-
+ornith15-9b-q8-faoff [pc1/c1] | VRAM idle: 11626M (до старта 27M)
+qwen35-9b-q8-tile [pc1/c0] | code tg: 72.3 t/s | draft: None acc: None | result ok | pp=1682t/s tg=68.6t/s
+qwen35-9b-q8-wmma [pc1/c0] | ПЕРЕГРЕВ junction 97°C — пауза
+qwen35-9b-q8-wmma [pc1/c0] | llama-server -dev ROCm0 -fa on | env=-
+qwen35-9b-q8-wmma [pc1/c0] | VRAM idle: 10678M (до старта 27M)
+gemma4-12b-q8-tile [pc2/c0] | длинный (строго): prompt=15418 OK;prompt=28618 OK;prompt=51018 OK;
+gemma4-12b-q8-tile [pc2/c0] | VRAM после длинного: 14276M | влезает в 16 ГБ: ДА | junction 91°C
+qwen38-27b-iq3xxs-vk [pc2/c1] | tools: 19/20 верно | tg ср 50.7 t/s | 97s
+qwen38-27b-iq3xxs-vk-mtp [pc2/c1] | llama-server -dev Vulkan2 -fa on --spec-type draft-mtp --spec-draft-n-max 3 | env=-
+qwen38-27b-iq3xxs-vk-mtp [pc2/c1] | VRAM idle: 14959M (до старта 27M)
+ornith15-9b-q8-faoff [pc1/c1] | длинный (строго): prompt=16011 OK;prompt=29711 OK;prompt=52911 OK;
+ornith15-9b-q8-faoff [pc1/c1] | VRAM после длинного: 19213M | влезает в 16 ГБ: НЕТ | junction 90°C
+gemma4-12b-q8-tile [pc2/c0] | code tg: 47.5 t/s | draft: None acc: None | result ok | pp=1029t/s tg=47.7t/s
+gemma4-12b-q8-wmma [pc2/c0] | llama-server -dev ROCm0 -fa on | env=-
+gemma4-12b-q8-wmma [pc2/c0] | VRAM idle: 14126M (до старта 26M)
+ornith15-9b-q8-faoff [pc1/c1] | code tg: 72.3 t/s | draft: None acc: None | result НЕВЕРНО | pp=1802t/s tg=66.2t/s
+qwen36-iq3xxs-vk [pc1/c1] | llama-server -dev Vulkan2 -fa on | env=-
+qwen36-iq3xxs-vk [pc1/c1] | VRAM idle: 13713M (до старта 27M)
+qwen38-27b-iq3xxs-vk-mtp [pc2/c1] | длинный (строго): prompt=16053 OK;prompt=29753 OK;prompt=52953 OK;
+qwen38-27b-iq3xxs-vk-mtp [pc2/c1] | VRAM после длинного: 15457M | влезает в 16 ГБ: ДА | junction 67°C
+qwen36-iq3xxs-vk [pc1/c1] | длинный (строго): prompt=16011 OK;prompt=29711 OK;prompt=52911 OK;
+qwen36-iq3xxs-vk [pc1/c1] | VRAM после длинного: 13875M | влезает в 16 ГБ: ДА | junction 88°C
+qwen36-iq3xxs-vk [pc1/c1] | code tg: 144.5 t/s | draft: None acc: None | result ok | pp=3005t/s tg=139.4t/s
+qwen38-27b-iq3xxs-vk-mtp [pc2/c1] | code tg: 113.7 t/s | draft: 1248 acc: 1248 | result ok | pp=805t/s tg=78.1t/s
+qwen38-27b-iq3xxs-tile [pc2/c1] | llama-server -dev ROCm1 -fa on | env=GGML_FA_NO_WMMA=1
+qwen38-27b-iq3xxs-tile [pc2/c1] | VRAM idle: 14501M (до старта 27M)
+qwen36-iq3xxs-vk [pc1/c1] | tools: 20/20 верно | tg ср 143.5 t/s | 31s
+qwen36-iq3xxs-vk-mtp [pc1/c1] | llama-server -dev Vulkan2 -fa on -md /mnt/data/models/llms/qwen3.6-35b-a3b/mtp/Qwen3.6-35B-A3B-MTP-ONLY-Q8_0.gguf --spec-type draft-mtp --spec-draft-n-max 3 | env=-
+qwen36-iq3xxs-vk-mtp [pc1/c1] | VRAM idle: 15340M (до старта 27M)
+gemma4-12b-q8-wmma [pc2/c0] | длинный (строго): prompt=15418 OK;prompt=28618 OK;prompt=51018 OK;
+gemma4-12b-q8-wmma [pc2/c0] | VRAM после длинного: 14361M | влезает в 16 ГБ: ДА | junction 91°C
+qwen35-9b-q8-wmma [pc1/c0] | длинный (строго): prompt=16011 BAD(finish=length,;prompt=29711 BAD(finish=length,;prompt=52911 BAD(finish=length,;
+qwen35-9b-q8-wmma [pc1/c0] | VRAM после длинного: 10789M | влезает в 16 ГБ: ДА | junction 97°C
+gemma4-12b-q8-faoff [pc2/c0] | llama-server -dev ROCm0 -fa off -ub 256 | env=-
+gemma4-12b-q8-faoff [pc2/c0] | VRAM idle: 16525M (до старта 27M)
+qwen35-9b-q8-faoff [pc1/c0] | llama-server -dev ROCm0 -fa off -ub 256 | env=-
+qwen35-9b-q8-faoff [pc1/c0] | VRAM idle: 11624M (до старта 26M)
+qwen36-iq3xxs-vk-mtp [pc1/c1] | длинный (строго): prompt=16011 OK;prompt=29711 OK;prompt=52911 OK;
+qwen36-iq3xxs-vk-mtp [pc1/c1] | VRAM после длинного: 15622M | влезает в 16 ГБ: ДА | junction 91°C
+qwen36-iq3xxs-vk-mtp [pc1/c1] | code tg: 278.8 t/s | draft: 1251 acc: 1247 | result ok | pp=2825t/s tg=222.6t/s
+qwen36-iq3xxs-tile [pc1/c1] | llama-server -dev ROCm1 -fa on | env=GGML_FA_NO_WMMA=1
+qwen36-iq3xxs-tile [pc1/c1] | VRAM idle: 14084M (до старта 27M)
+qwen36-iq3xxs-tile [pc1/c1] | длинный (строго): prompt=16011 OK;prompt=29711 OK;prompt=52911 OK;
+qwen36-iq3xxs-tile [pc1/c1] | VRAM после длинного: 14200M | влезает в 16 ГБ: ДА | junction 92°C
+qwen38-27b-iq3xxs-tile [pc2/c1] | длинный (строго): prompt=16053 OK;prompt=29753 OK;prompt=52953 OK;
+qwen38-27b-iq3xxs-tile [pc2/c1] | VRAM после длинного: 14808M | влезает в 16 ГБ: ДА | junction 71°C
+qwen36-iq3xxs-tile [pc1/c1] | code tg: 114.4 t/s | draft: None acc: None | result ok | pp=2849t/s tg=111.2t/s
+qwen36-iq3xxs-wmma [pc1/c1] | llama-server -dev ROCm1 -fa on | env=-
+qwen36-iq3xxs-wmma [pc1/c1] | VRAM idle: 14084M (до старта 27M)
+qwen38-27b-iq3xxs-tile [pc2/c1] | code tg: 42.8 t/s | draft: None acc: None | result ok | pp=620t/s tg=41.9t/s
+qwen38-27b-iq3xxs-wmma [pc2/c1] | llama-server -dev ROCm1 -fa on | env=-
+qwen38-27b-iq3xxs-wmma [pc2/c1] | VRAM idle: 14501M (до старта 27M)
+gemma4-12b-q8-faoff [pc2/c0] | длинный (строго): prompt=15418 OK;prompt=28618 OK;prompt=51018 OK;
+gemma4-12b-q8-faoff [pc2/c0] | VRAM после длинного: 24164M | влезает в 16 ГБ: НЕТ | junction 97°C
+gemma4-12b-q8-faoff [pc2/c0] | ПЕРЕГРЕВ junction 96°C — пауза
+qwen35-9b-q8-faoff [pc1/c0] | длинный (строго): prompt=16011 OK;prompt=29711 OK;prompt=52911 OK;
+qwen35-9b-q8-faoff [pc1/c0] | VRAM после длинного: 19219M | влезает в 16 ГБ: НЕТ | junction 104°C
+qwen35-9b-q8-faoff [pc1/c0] | ПЕРЕГРЕВ junction 98°C — пауза
+qwen36-iq3xxs-wmma [pc1/c1] | длинный (строго): prompt=16011 BAD(finish=length,;prompt=29711 BAD(finish=length,;prompt=52911 BAD(finish=length,;
+qwen36-iq3xxs-wmma [pc1/c1] | VRAM после длинного: 14305M | влезает в 16 ГБ: ДА | junction 92°C
+qwen36-iq3xxs-faoff [pc1/c1] | llama-server -dev ROCm1 -fa off -ub 256 | env=-
+qwen36-iq3xxs-faoff [pc1/c1] | VRAM idle: 15019M (до старта 27M)
+gemma4-12b-q8-faoff [pc2/c0] | code tg: 44.6 t/s | draft: None acc: None | result ok | pp=604t/s tg=40.6t/s
+gemma4-26b-iq4xs-vk [pc2/c0] | ПЕРЕГРЕВ junction 97°C — пауза
+gemma4-26b-iq4xs-vk [pc2/c0] | llama-server -dev Vulkan1 -fa on | env=-
+gemma4-26b-iq4xs-vk [pc2/c0] | VRAM idle: 14736M (до старта 27M)
+qwen35-9b-q8-faoff [pc1/c0] | code tg: 72.7 t/s | draft: None acc: None | result ok | pp=1766t/s tg=61.6t/s
+glm47-flash-q3kxl-vk [pc1/c0] | ПЕРЕГРЕВ junction 99°C — пауза
+qwen36-iq3xxs-faoff [pc1/c1] | длинный (строго): prompt=16011 OK;prompt=29711 OK;prompt=52911 OK;
+qwen36-iq3xxs-faoff [pc1/c1] | VRAM после длинного: 22370M | влезает в 16 ГБ: НЕТ | junction 92°C
+glm47-flash-q3kxl-vk [pc1/c0] | llama-server -dev Vulkan1 -fa on | env=-
+glm47-flash-q3kxl-vk [pc1/c0] | VRAM idle: 16531M (до старта 27M)
+gemma4-26b-iq4xs-vk [pc2/c0] | длинный (строго): prompt=15418 OK;prompt=28618 OK;prompt=51018 OK;
+gemma4-26b-iq4xs-vk [pc2/c0] | VRAM после длинного: 15055M | влезает в 16 ГБ: ДА | junction 89°C
+qwen36-iq3xxs-faoff [pc1/c1] | code tg: 107.7 t/s | draft: None acc: None | result ok | pp=2399t/s tg=93.9t/s
+gemma4-26b-iq4xs-vk [pc2/c0] | code tg: 127.2 t/s | draft: None acc: None | result ok | pp=2784t/s tg=122.7t/s
+lfm25-24b-a2b-q4km-vk [pc1/c1] | llama-server -dev Vulkan2 -fa on | env=-
+lfm25-24b-a2b-q4km-vk [pc1/c1] | VRAM idle: 15313M (до старта 26M)
+gemma4-26b-iq4xs-vk [pc2/c0] | tools: 15/20 верно | tg ср 130.3 t/s | 56s
+qwen38-27b-iq3xxs-wmma [pc2/c1] | длинный (строго): prompt=16053 BAD(нет;prompt=29753 OK;prompt=52953 BAD(finish=length,;
+qwen38-27b-iq3xxs-wmma [pc2/c1] | VRAM после длинного: 15148M | влезает в 16 ГБ: ДА | junction 88°C
+qwen38-27b-iq3xxs-faoff [pc2/c1] | llama-server -dev ROCm1 -fa off -ub 256 | env=-
+qwen38-27b-iq3xxs-faoff [pc2/c1] | VRAM idle: 15934M (до старта 26M)
+gemma4-26b-iq4xs-vk-mtp [pc2/c0] | llama-server -dev Vulkan1 -fa on -md ~/models-tmp/gemma-4-26b-a4b/mtp/mtp-gemma-4-26B-A4B-it-Q8_0.gguf --spec-type draft-mtp --spec-draft-n-max 3 | env=-
+gemma4-26b-iq4xs-vk-mtp [pc2/c0] | VRAM idle: 15287M (до старта 26M)
+lfm25-24b-a2b-q4km-vk [pc1/c1] | длинный (строго): prompt=16833 OK;prompt=31033 OK;prompt=55033 OK;
+lfm25-24b-a2b-q4km-vk [pc1/c1] | VRAM после длинного: 15474M | влезает в 16 ГБ: ДА | junction 89°C
+gemma4-26b-iq4xs-vk-mtp [pc2/c0] | длинный (строго): prompt=15418 OK;prompt=28618 OK;prompt=51018 OK;
+gemma4-26b-iq4xs-vk-mtp [pc2/c0] | VRAM после длинного: 15609M | влезает в 16 ГБ: ДА | junction 90°C
+lfm25-24b-a2b-q4km-vk [pc1/c1] | code tg: 222.6 t/s | draft: None acc: None | result ok | pp=4950t/s tg=212.4t/s
+gemma4-26b-iq4xs-vk-mtp [pc2/c0] | code tg: 256.8 t/s | draft: 1287 acc: 1285 | result ok | pp=2777t/s tg=195.4t/s
+gemma4-26b-iq4xs-tile [pc2/c0] | ПЕРЕГРЕВ junction 102°C — пауза
+lfm25-24b-a2b-q4km-vk [pc1/c1] | tools: 17/20 верно | tg ср 221.5 t/s | 21s
+lfm25-24b-a2b-q4km-tile [pc1/c1] | llama-server -dev ROCm1 -fa on | env=GGML_FA_NO_WMMA=1
+lfm25-24b-a2b-q4km-tile [pc1/c1] | VRAM idle: 15655M (до старта 26M)
+gemma4-26b-iq4xs-tile [pc2/c0] | llama-server -dev ROCm0 -fa on | env=GGML_FA_NO_WMMA=1
+gemma4-26b-iq4xs-tile [pc2/c0] | VRAM idle: 15117M (до старта 27M)
+glm47-flash-q3kxl-vk [pc1/c0] | длинный (строго): prompt=13311 OK;prompt=24785 OK;prompt=43185 OK;
+glm47-flash-q3kxl-vk [pc1/c0] | VRAM после длинного: 16698M | влезает в 16 ГБ: НЕТ | junction 108°C
+glm47-flash-q3kxl-vk [pc1/c0] | ПЕРЕГРЕВ junction 96°C — пауза
+gemma4-26b-iq4xs-tile [pc2/c0] | длинный (строго): prompt=15418 OK;prompt=28618 OK;prompt=51018 OK;
+gemma4-26b-iq4xs-tile [pc2/c0] | VRAM после длинного: 15327M | влезает в 16 ГБ: ДА | junction 95°C
+gemma4-26b-iq4xs-tile [pc2/c0] | code tg: 91.0 t/s | draft: None acc: None | result ok | pp=2488t/s tg=88.6t/s
+gemma4-26b-iq4xs-wmma [pc2/c0] | ПЕРЕГРЕВ junction 107°C — пауза
+lfm25-24b-a2b-q4km-tile [pc1/c1] | длинный (строго): prompt=16833 OK;prompt=31033 OK;prompt=55033 OK;
+lfm25-24b-a2b-q4km-tile [pc1/c1] | VRAM после длинного: 15847M | влезает в 16 ГБ: НЕТ | junction 92°C
+gemma4-26b-iq4xs-wmma [pc2/c0] | llama-server -dev ROCm0 -fa on | env=-
+gemma4-26b-iq4xs-wmma [pc2/c0] | VRAM idle: 15117M (до старта 27M)
+glm47-flash-q3kxl-vk [pc1/c0] | code tg: 134.5 t/s | draft: None acc: None | result ok | pp=1461t/s tg=115.9t/s
+qwen38-27b-iq3xxs-faoff [pc2/c1] | длинный (строго): prompt=16053 OK;prompt=29753 OK;prompt=52953 OK;
+qwen38-27b-iq3xxs-faoff [pc2/c1] | VRAM после длинного: 16750M | влезает в 16 ГБ: НЕТ | junction 101°C
+glm47-flash-q3kxl-vk [pc1/c0] | tools: 20/20 верно | tg ср 137.8 t/s | 25s
+lfm25-24b-a2b-q4km-tile [pc1/c1] | code tg: 171.3 t/s | draft: None acc: None | result НЕВЕРНО | pp=3639t/s tg=165.5t/s
+glm47-flash-q3kxl-tile [pc1/c0] | ПЕРЕГРЕВ junction 97°C — пауза
+lfm25-24b-a2b-q4km-wmma [pc1/c1] | llama-server -dev ROCm1 -fa on | env=-
+lfm25-24b-a2b-q4km-wmma [pc1/c1] | VRAM idle: 15655M (до старта 26M)
+glm47-flash-q3kxl-tile [pc1/c0] | llama-server -dev ROCm0 -fa on | env=GGML_FA_NO_WMMA=1
+glm47-flash-q3kxl-tile [pc1/c0] | VRAM idle: 16867M (до старта 26M)
+gemma4-26b-iq4xs-wmma [pc2/c0] | длинный (строго): prompt=15418 OK;prompt=28618 OK;prompt=51018 OK;
+gemma4-26b-iq4xs-wmma [pc2/c0] | VRAM после длинного: 15420M | влезает в 16 ГБ: ДА | junction 109°C
+gemma4-26b-iq4xs-faoff [pc2/c0] | llama-server -dev ROCm0 -fa off -ub 256 | env=-
+gemma4-26b-iq4xs-faoff [pc2/c0] | VRAM idle: 16624M (до старта 27M)
+qwen38-27b-iq3xxs-faoff [pc2/c1] | code tg: 40.1 t/s | draft: None acc: None | result ok | pp=545t/s tg=34.7t/s
+worker [pc2/c1] | очередь пуста, воркер закончил
+lfm25-24b-a2b-q4km-wmma [pc1/c1] | длинный (строго): prompt=16833 BAD(finish=length,;prompt=31033 BAD(finish=length,;prompt=55033 BAD(finish=length,;
+lfm25-24b-a2b-q4km-wmma [pc1/c1] | VRAM после длинного: 15890M | влезает в 16 ГБ: НЕТ | junction 92°C
+gemma4-26b-iq4xs-faoff [pc2/c0] | длинный (строго): prompt=15418 OK;prompt=28618 OK;prompt=51018 OK;
+gemma4-26b-iq4xs-faoff [pc2/c0] | VRAM после длинного: 24268M | влезает в 16 ГБ: НЕТ | junction 94°C
+lfm25-24b-a2b-q4km-faoff [pc1/c1] | llama-server -dev ROCm1 -fa off -ub 256 | env=-
+lfm25-24b-a2b-q4km-faoff [pc1/c1] | VRAM idle: 17624M (до старта 27M)
+gemma4-26b-iq4xs-faoff [pc2/c0] | code tg: 81.7 t/s | draft: None acc: None | result ok | pp=1257t/s tg=73.7t/s
+worker [pc2/c0] | очередь пуста, воркер закончил
+glm47-flash-q3kxl-tile [pc1/c0] | длинный (строго): prompt=13311 OK;prompt=24785 OK;prompt=43185 OK;
+glm47-flash-q3kxl-tile [pc1/c0] | VRAM после длинного: 17014M | влезает в 16 ГБ: НЕТ | junction 110°C
+glm47-flash-q3kxl-tile [pc1/c0] | ПЕРЕГРЕВ junction 99°C — пауза
+lfm25-24b-a2b-q4km-faoff [pc1/c1] | длинный (строго): prompt=16833 OK;prompt=31033 BAD(finish=length,;prompt=55033 OK;
+lfm25-24b-a2b-q4km-faoff [pc1/c1] | VRAM после длинного: 21087M | влезает в 16 ГБ: НЕТ | junction 94°C
+glm47-flash-q3kxl-tile [pc1/c0] | code tg: 89.4 t/s | draft: None acc: None | result ok | pp=1265t/s tg=82.0t/s
+glm47-flash-q3kxl-wmma [pc1/c0] | ПЕРЕГРЕВ junction 105°C — пауза
+glm47-flash-q3kxl-wmma [pc1/c0] | llama-server -dev ROCm0 -fa on | env=-
+glm47-flash-q3kxl-wmma [pc1/c0] | VRAM idle: 16867M (до старта 27M)
+lfm25-24b-a2b-q4km-faoff [pc1/c1] | code tg: 164.6 t/s | draft: None acc: None | result ok | pp=3978t/s tg=139.3t/s
+worker [pc1/c1] | очередь пуста, воркер закончил
+glm47-flash-q3kxl-wmma [pc1/c0] | длинный (строго): prompt=13311 OK;prompt=24785 OK;prompt=43185 OK;
+glm47-flash-q3kxl-wmma [pc1/c0] | VRAM после длинного: 17013M | влезает в 16 ГБ: НЕТ | junction 109°C
+glm47-flash-q3kxl-faoff [pc1/c0] | llama-server -dev ROCm0 -fa off -ub 256 | env=-
+glm47-flash-q3kxl-faoff [pc1/c0] | VRAM idle: 18166M (до старта 26M)
+glm47-flash-q3kxl-faoff [pc1/c0] | длинный (строго): prompt=13311 OK;prompt=24785 OK;prompt=43185 OK;
+glm47-flash-q3kxl-faoff [pc1/c0] | VRAM после длинного: 19874M | влезает в 16 ГБ: НЕТ | junction 108°C
+glm47-flash-q3kxl-faoff [pc1/c0] | code tg: 59.8 t/s | draft: None acc: None | result ok | pp=1435t/s tg=31.5t/s
+worker [pc1/c0] | очередь пуста, воркер закончил
+llama-rpc на hostB после тестов: active
+=== Конец моделей до 16 ГБ Tue Nov 24 02:41:21 PM UTC 2026 ===

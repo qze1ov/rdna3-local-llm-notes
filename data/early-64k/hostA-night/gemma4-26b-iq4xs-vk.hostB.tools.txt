@@ -1,0 +1,6 @@
+tools: 15/20 верно | tg ср 130.3 t/s | 56s
+   FAIL: Прочитай строки 100-150 файла /var/log/s terminal {"command": "sed -n '100,150p' /var/log/syslog"}
+   FAIL: Запусти nvidia-smi... ой, у меня AMD. По нет вызова
+   FAIL: Прочитай строки 100-150 файла /var/log/s terminal {"command": "sed -n '100,150p' /var/log/syslog"}
+   FAIL: Запусти nvidia-smi... ой, у меня AMD. По нет вызова
+   FAIL: Поищи 5 результатов по запросу RX 7900 X web_search {"query": "RX 7900 XTX ROCm benchmark"}

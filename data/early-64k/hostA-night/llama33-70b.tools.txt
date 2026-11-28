@@ -1,0 +1,4 @@
+tools: 17/20 верно | tg ср 13.7 t/s | 60s
+   FAIL: Запусти nvidia-smi... ой, у меня AMD. По terminal {"command": "gpustat -cpu", "timeout": 30}
+   FAIL: Запусти nvidia-smi... ой, у меня AMD. По terminal {"command": "gpustat -cpu", "timeout": 30}
+   FAIL: Запиши в /tmp/cfg.json валидный JSON: кл ERR Invalid \escape: line 1 column 22 (char 21)

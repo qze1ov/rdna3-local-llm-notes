@@ -1,0 +1,49 @@
+=== hostA DEEPSEEK-R1-32B + HY4-FLASH 220B старт 2026-11-25 14:53:00 ===
+################ r32-ds32b-q4km-vram24
+r32-ds32b-q4km-vram24 | файл 19G | flags: -ngl 999 -fa on -ctk q8_0 -ctv q8_0
+r32-ds32b-q4km-vram24 | VRAM до 26M, после загрузки 24466M | RAM +3234M
+r32-ds32b-q4km-vram24 | строгий (16K/53K): short: finish=stop content='Для вычисления произведения \\(17 \\times 23\\), можно воспользоваться следующим ша' reasoning='\nПервым шагом я определю, что мне нужно умножить 17 на 23.\n\nДля удобства 
+r32-ds32b-q4km-vram24 | после 53K: VRAM 24540M | RAM +3451M | junction 75°C | FIT16+32: НЕТ
+r32-ds32b-q4km-vram24 | code tg: 24.8 t/s | draft: None acc: None | result ok | pp=105t/s tg=13.8t/s | tools: 0/20 верно | tg ср 33.6 t/s | 328s
+################ r32-ds32b-q4km-ngl36-q8kv
+r32-ds32b-q4km-ngl36-q8kv | файл 19G | flags: -ngl 36 -fa on -ctk q8_0 -ctv q8_0 -t 16
+r32-ds32b-q4km-ngl36-q8kv | VRAM до 26M, после загрузки 15551M | RAM +4183M
+r32-ds32b-q4km-ngl36-q8kv | строгий (16K/53K): short: finish=stop content='Решение:\n\n\\( 17 \\times 23 = 391 \\)\n\n**Ответ:** \\(\\boxed{391}\\)' reasoning='\nДля вычисления 17 умножить на 23, можно использовать распределительное свойство умнож
+r32-ds32b-q4km-ngl36-q8kv | после 53K: VRAM 15693M | RAM +4183M | junction 64°C | FIT16+32: ДА
+r32-ds32b-q4km-ngl36-q8kv | code tg: 5.8 t/s | draft: None acc: None | result ok | pp=58t/s tg=4.6t/s | 
+################ strata-hy4-sq64 (ожидание Engram)
+strata-hy4-sq64 | старт Hy4-Flash 220B SQ-64 2026-11-25 15:31:14 | до: VRAM 26/26M, RAM 3144M
+strata-hy4-sq64 |       Checking that the model files are complete (a few minutes for a big model; nothing is downloaded): 129.6 of 129.6 GB
+strata-hy4-sq64 |       The model files are on this computer; checking them
+strata-hy4-sq64 |       Saving the model's settings
+strata-hy4-sq64 |       Tencent Hy4-Flash SQ-64 is ready.
+strata-hy4-sq64 |       Writing this launch's settings…
+strata-hy4-sq64 |       Settings are saved.
+strata-hy4-sq64 |       Starting the engine and loading the model. The first start can take a few minutes.
+strata-hy4-sq64 |       Loading the model… 15 s
+strata-hy4-sq64 | поднялся за 970 с: model=hy4-flash-sq-64 | VRAM 24219/23193M | RAM +17585M (всего 20731M)
+strata-hy4-sq64 |   short: finish=stop content='391' reasoning='Пользователь просит вычислить 17*23 и ответить одним числом. Нужно посчитать: 17*23 = 17*20 + 17*3 = 340 + 51 = 391. Отв' tg=41.3
+strata-hy4-sq64 |   prompt=15641 OK gen=564
+strata-hy4-sq64 |   prompt=51241 OK gen=397
+strata-hy4-sq64 |   код (переписать 25 функций): prompt=1432 чтение 2.1s (~669 ток/с) | генерация 1632 ток за 18.8s = 86.9 ток/с | результат ok
+strata-hy4-sq64 |   чат (короткий вопрос): prompt=50 чтение 0.2s (~297 ток/с) | генерация 930 ток за 19.2s = 48.4 ток/с
+strata-hy4-sq64 |   длинный ~16K: prompt=15647 чтение 17.8s (~877 ток/с) | генерация 530 ток за 30.4s = 17.4 ток/с | 69: да
+strata-hy4-sq64 |   длинный ~53K: prompt=51248 чтение 58.5s (~876 ток/с) | генерация 443 ток за 69.2s = 6.4 ток/с | 69: да
+strata-hy4-sq64 |   длинный ~100K: prompt=98847 чтение 117.0s (~845 ток/с) | генерация 447 ток за 127.3s = 3.5 ток/с | 69: да
+strata-hy4-sq64 | после скорости: VRAM 24252/23225M | RAM +17708M | junction 87°C
+strata-hy4-sq64 |   needle 10%: OK | prompt=118503 pp=837 tg=48.6 t=146s | 'Код доступа: 7413.'
+strata-hy4-sq64 |   needle 50%: OK | prompt=118502 pp=837 tg=45.2 t=146s | 'малахит'
+strata-hy4-sq64 |   needle 90%: OK | prompt=118504 pp=834 tg=49.8 t=145s | 'Аркадий Свиридов.'
+strata-hy4-sq64 | needle: 3/3
+strata-hy4-sq64 | после иголки: VRAM 24251/23225M | RAM +17622M | junction 83°C
+strata-hy4-sq64 |   tools: 20/20 верно | tg ср 55.1 t/s | 111s
+strata-hy4-sq64 |   [strata] 2026-11-25 15:46:56 engine started: ~/.local/share/strata/components/shapes/hy4/engine/0.1.67-linux-x86_64-hip-rx7900/strata-hy4 --serve --native ~/models/models/hy4-flash/H
+strata-hy4-sq64 |   [load] --layer-split active across 2 GPUs: GPU1=15 layers[0..14] GPU0=27 layers[15..41]
+strata-hy4-sq64 |   [cpuexp] cold experts: 903 (slot 2.13 MB, 120 slots = 256 MB cache, 8 readers, io=O_DIRECT)
+strata-hy4-sq64 |   [engram] auto cache 512 MiB (RAM 61 GiB) -> 4628197 LRU rows
+strata-hy4-sq64 |   [hybrid] prefill streaming on (arena pinned): 2 buffer(s) of 384 MiB, 68 groups for 41 layers (15.65 GB/pass, skipped 0 vcache experts, cpu_frac=0.00, largest 0.41 GB), active for T >= 128 (gather < 4
+strata-hy4-sq64 |   [runner] kv cache 1.90 GB (FP16, init 131072 / ctx 131072, chunk 2048), device free 1.6 GiB
+strata-hy4-sq64 |   [hybrid] calibrated PCIe/CPU miss split (T>=2, pinned): gpu=5.2 exp/ms vs cpu=24.4 exp/ms -> pcie_share=0.17
+strata-hy4-sq64 |   [hybrid] calibrated PCIe/CPU miss split (T=1, pinned): gpu=5.6 exp/ms vs cpu=26.9 exp/ms -> pcie_share=0.17
+strata-hy4-sq64 | конец strata-hy4-sq64 | VRAM 26/26M
+=== hostA DEEPSEEK-R1-32B + HY4-FLASH 220B конец 2026-11-25 16:06:03 ===

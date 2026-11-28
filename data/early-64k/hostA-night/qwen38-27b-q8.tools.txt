@@ -1,0 +1,3 @@
+tools: 18/20 верно | tg ср 24.4 t/s | 126s
+   FAIL: Покажи первые 20 строк файла /etc/hosts terminal {"command": "head -n 20 /etc/hosts"}
+   FAIL: Запусти nvidia-smi... ой, у меня AMD. По terminal {"command": "if command -v rocm-smi >/dev/null 2>&1; then timeout 30 rocm-smi; e

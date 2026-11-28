@@ -1,0 +1,2 @@
+tools: 19/20 верно | tg ср 139.7 t/s | 22s
+   FAIL: Запусти nvidia-smi... ой, у меня AMD. По terminal {"command": "timeout 30 rocm-smi", "timeout": 35}

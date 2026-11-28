@@ -1,0 +1,43 @@
+=== hostA STRATA 64K PART2 старт 2026-11-25 18:00:40 ===
+################ strata-q36-q4kxl-64k
+strata-q36-q4kxl-64k | поднялся за 65 с: model=qwen3.6-35b-a3b-ud-q4_k_xl | VRAM 24049/26M | RAM +19549M (всего 22562M)
+strata-q36-q4kxl-64k |   [strata] 2026-11-25 18:00:52 engine started: ~/.local/share/strata/components/engine/0.1.67-linux-x86_64-hip-rx7900/strata --serve --native /mnt/data/models/llms/qwen3.6-35b-a3b/Qwen3.6-35B-A
+strata-q36-q4kxl-64k |   strata-q36: ignoring --prompt-cache-spread (not an option of this engine)
+strata-q36-q4kxl-64k |   strata-q36: /mnt/data/models/llms/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf: 733 tensors (layout checked), 4.32 GiB on the GPU in 3.5 s (the routed experts are placed after the engine's buffers)
+strata-q36-q4kxl-64k |   strata-q36: prompt experts: 0 of 40 layers on the fused int8 kernels, 40 on our int8 kernels, 0 on MMQ (int8)
+strata-q36-q4kxl-64k |   prefill gemm: hipBLASLt tuning enabled (26 rows, gfx1100, version 100200)
+strata-q36-q4kxl-64k |   strata-q36: 2 sessions (--batch): 2.56 GiB of VRAM each at a context of 65536 (5.12 GiB in all), 17.93 GiB free before them
+strata-q36-q4kxl-64k |   strata-q36: GDN checkpoints: 4 per session x 62.82 MiB pinned host (251.28 MiB in all for 2) every 4096 tokens; 30 GDN layers, conv 98304 B + S 2097152 B + hlast 8192 B each
+strata-q36-q4kxl-64k |   strata-q36: context 65536 cells, prompt chunk 512, K / V cache --kv fp32 (4.00 KiB per token, per attention layer), 12.81 GiB of VRAM free
+strata-q36-q4kxl-64k |   strata-q36: hybrid experts: 153 of 256 per layer in VRAM (10.95 GiB), all 18.33 GiB in pinned host memory, the rest of a batch of <= 128 rows on 16 CPU threads, bigger prompt chunks streamed (1.10 GiB
+strata-q36-q4kxl-64k |   strata-q36: warmed up in 0.7 s (one prompt chunk, a decode step)
+strata-q36-q4kxl-64k | строгий: short: finish=stop content='391' reasoning='Here\'s a thinking process:\n\n1.  **Analyze User Input:**\n   - Question: "Сколько будет 17*23? Ответь одним числом." (What' tg=107.1;prompt=16011 OK gen=813;prompt=52911 OK gen=944;
+strata-q36-q4kxl-64k |   код (переписать 25 функций): prompt=1706 чтение 2.9s (~596 ток/с) | генерация 3000 ток за 29.9s = 100.4 ток/с | результат НЕВЕРНО
+strata-q36-q4kxl-64k |   чат (короткий вопрос): prompt=41 чтение 0.2s (~185 ток/с) | генерация 915 ток за 9.1s = 100.6 ток/с
+strata-q36-q4kxl-64k |   длинный ~16K: prompt=16020 чтение 23.6s (~679 ток/с) | генерация 986 ток за 18.8s = 52.5 ток/с | 69: да
+strata-q36-q4kxl-64k |   длинный ~53K: prompt=52920 чтение 86.7s (~611 ток/с) | генерация 1434 ток за 43.1s = 33.2 ток/с | 69: да
+strata-q36-q4kxl-64k | после скорости: VRAM 24050/26M | RAM +19851M | junction 85°C
+strata-q36-q4kxl-64k | tools: 20/20 верно | tg ср 113.0 t/s | 204s
+strata-q36-q4kxl-64k |   strata serve: session 1: prompt 540 tokens = 512 reused + 28 read in 108 ms (258.7 tok/s), 221 generated in 1890 ms (116.9 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-q36-q4kxl-64k |   strata serve: session 1: prompt 568 tokens = 512 reused + 56 read in 159 ms (352.6 tok/s), 359 generated in 3057 ms (117.5 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-q36-q4kxl-64k |   strata serve: session 1: prompt 551 tokens = 512 reused + 39 read in 164 ms (238.3 tok/s), 1107 generated in 9797 ms (113.0 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-q36-q4kxl-64k |   strata serve: session 1: prompt 564 tokens = 512 reused + 52 read in 203 ms (256.2 tok/s), 1012 generated in 8657 ms (116.9 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-q36-q4kxl-64k |   strata serve: session 1: prompt 575 tokens = 512 reused + 63 read in 173 ms (364.0 tok/s), 461 generated in 4033 ms (114.3 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-q36-q4kxl-64k |   strata serve: session 1: prompt 551 tokens = 512 reused + 39 read in 161 ms (242.9 tok/s), 848 generated in 7343 ms (115.5 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-q36-q4kxl-64k | конец strata-q36-q4kxl-64k | VRAM 26/26M
+################ strata-inkling-64k
+strata-inkling-64k | поднялся за 25 с: model=inkling-2-mini-ud-q4_k_xl | VRAM 18599/26M | RAM +4061M (всего 7053M)
+strata-inkling-64k |   [strata] 2026-11-25 18:11:25 engine started: ~/.local/share/strata/components/shapes/inkling2/engine/0.1.67-linux-x86_64-hip-rx7900/strata-inkling --serve --native /mnt/data/models/llms/inkli
+strata-inkling-64k |   [ink-hip] SWA KV ring 1536 positions (window 1024, forward_batch span cap 512)
+strata-inkling-64k |   [ink-hip] native lossless GGUF_RAW GPU kernels active for 512/3072 experts (zero S_K transcode)
+strata-inkling-64k |   [ink-hip] Auto-selected FP8_E4M3 KV cache (post-load free=6220 MiB, FP16 KV need=6864 MiB for ctx=65536 x slots=3)
+strata-inkling-64k | строгий: short: finish=stop content='391' reasoning='The user asks in Russian: "Сколько будет 17*23? Ответь одним числом." Need answer one number. Compute 17*23 = 17*20 +17*' tg=76.5;prompt=13837 OK gen=312;prompt=45537 OK gen=345;
+strata-inkling-64k |   код (переписать 25 функций): prompt=1877 чтение 1.0s (~1841 ток/с) | генерация 2033 ток за 30.7s = 66.2 ток/с | результат ok
+strata-inkling-64k |   чат (короткий вопрос): prompt=43 чтение 0.2s (~262 ток/с) | генерация 425 ток за 5.7s = 75.0 ток/с
+strata-inkling-64k |   длинный ~16K: prompt=13843 чтение 7.1s (~1943 ток/с) | генерация 324 ток за 5.8s = 55.8 ток/с | 69: да
+strata-inkling-64k |   длинный ~53K: prompt=45543 чтение 26.9s (~1696 ток/с) | генерация 365 ток за 9.3s = 39.4 ток/с | 69: да
+strata-inkling-64k | после скорости: VRAM 20741/26M | RAM +4280M | junction 89°C
+strata-inkling-64k | tools: 16/20 верно | tg ср 0.0 t/s | 41s
+strata-inkling-64k |   [ink-hip] Auto-selected FP8_E4M3 KV cache (post-load free=6220 MiB, FP16 KV need=6864 MiB for ctx=65536 x slots=3)
+strata-inkling-64k | конец strata-inkling-64k | VRAM 26/26M
+=== hostA STRATA 64K PART2 конец 2026-11-25 18:14:39 ===

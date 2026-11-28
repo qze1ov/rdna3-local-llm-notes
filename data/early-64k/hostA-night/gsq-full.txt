@@ -1,0 +1,20 @@
+=== GSQ полный тест Tue Nov 24 03:39:51 PM UTC 2026: -fa off -ub 256 -lm mmap --lazy-mode on + MTP n=3 (голова на ROCm0, -ts 1.1,1.1,0.8,1 — разгрузка ROCm0) ===
+VRAM hostA после загрузки: c0=18708M c1=16031M 
+short: finish=stop content='391' reasoning='We need answer user in Russian: "Сколько будет 17*23? Ответь одним числом." Need compute 17*23=391. Final one number onl' tg=55.2
+prompt=16053 OK gen=395
+   reasoning: 'We need answer in Russian likely. User gave a long list of servers numbered 0-599 with rack and temp. Asks: "Кратко перескажи, о чём список, и назови максимальн' ... 'ybe include Celsius? The text says градусов not C, but likely. Need answer only.'
+   content:   'Список описывает серверы с 0 по 599: для каждого указан номер стойки (0–6) и температура, которая циклически меняется от 40 до 69 градусов.\n\nМаксимальная темпер'
+prompt=29753 OK gen=219
+   reasoning: 'We need answer in Russian. User asks: "Кратко перескажи, о чём список, и назови максимальную температуру." Need summarize list and max temperature. We have long' ... 'emperatures; max temperature 69 degrees. Maybe mention cycle. Ensure final only.'
+   content:   'Список описывает серверы с номерами 0–1099: для каждого указаны стойка и температура.  \nМаксимальная температура — **69 градусов**.'
+prompt=52953 OK gen=268
+   reasoning: 'We need answer user\'s request in Russian. User provided huge list: servers numbered 0..1899, each with rack and temperature. Ask: "Кратко перескажи, о чём списо' ... 's. Maybe "градусов". Need ensure if asked maximum temperature only. Final short.'
+   content:   'Список описывает серверы с номерами 0–1899, их расположение по стойкам 0–6 и температуры.  \nМаксимальная температура в списке — **69 градусов**.'
+VRAM hostA после 53K: c0=24417M c1=18428M 
+run 1: tg 67.5 t/s, draft 1248 acc 1248, def=25/25, request осталось=50, точная копия=нет, result=НЕВЕРНО | строк 149/149; первые отличия: #0: ждали 'def handler_0(req):' получили 'def handler_0(request):'; #1: ждали "    data = req.get('item_0')" получили "    data = request.get('item_0')"; #6: ждали 'def handler_1(req):' получили 'def handler_1(request):'
+run 2: tg 68.0 t/s, draft 1251 acc 1247, def=25/25, request осталось=0, точная копия=да, result=ok
+run 3: tg 67.8 t/s, draft 1251 acc 1247, def=25/25, request осталось=0, точная копия=да, result=ok
+longtest: prompt=7953 pp=1069t/s tg=44.1t/s total=15s ok | 69: да
+tools: tools: 20/20 верно | tg ср 56.9 t/s | 56s 
+VRAM hostA в конце: c0=24419M c1=18429M 
+=== Конец GSQ полного теста Tue Nov 24 03:45:35 PM UTC 2026 ===

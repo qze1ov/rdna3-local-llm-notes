@@ -1,0 +1,107 @@
+=== hostA STRATA 64K Q36 + GYRO старт 2026-11-25 17:37:27 ===
+################ strata-q36-iq3xxs-64k
+strata-q36-iq3xxs-64k | поднялся за 45 с: model=qwen3.6-35b-a3b-ud-q4_k_xl | VRAM 19998/26M | RAM +526M (всего 3497M)
+strata-q36-iq3xxs-64k |   [strata] 2026-11-25 17:38:13 engine started: ~/.local/share/strata/components/engine/0.1.67-linux-x86_64-hip-rx7900/strata --serve --native ~/models/models/q36-iq3xxs/Qwen3.6-35B-A3B
+strata-q36-iq3xxs-64k |   strata-q36: ignoring --prompt-cache-spread (not an option of this engine)
+strata-q36-iq3xxs-64k |   strata-q36: ~/models/models/q36-iq3xxs/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf: 733 tensors (layout checked), 2.03 GiB on the GPU in 2.5 s (the routed experts are placed after the engine's buffers)
+strata-q36-iq3xxs-64k |   strata-q36: prompt experts on the native grouped kernels
+strata-q36-iq3xxs-64k |   prefill gemm: hipBLASLt tuning enabled (26 rows, gfx1100, version 100200)
+strata-q36-iq3xxs-64k |   strata-q36: 2 sessions (--batch): 2.56 GiB of VRAM each at a context of 65536 (5.12 GiB in all), 20.28 GiB free before them
+strata-q36-iq3xxs-64k |   strata-q36: GDN checkpoints: 4 per session x 62.82 MiB pinned host (251.28 MiB in all for 2) every 4096 tokens; 30 GDN layers, conv 98304 B + S 2097152 B + hlast 8192 B each
+strata-q36-iq3xxs-64k |   strata-q36: context 65536 cells, prompt chunk 1024, K / V cache --kv fp32 (4.00 KiB per token, per attention layer), 15.16 GiB of VRAM free
+strata-q36-iq3xxs-64k |   strata-q36: every routed expert in VRAM (10.53 GiB) in 31.1 s
+strata-q36-iq3xxs-64k |   strata-q36: warmed up in 0.9 s (one prompt chunk, a decode step)
+strata-q36-iq3xxs-64k | строгий: short: finish=stop content='391' reasoning='Here\'s a thinking process:\n\n1.  **Analyze User Input:**\n   - Question: "Сколько будет 17*23?" (How much is 17*23?)\n   - ' tg=157.5;prompt=16011 OK gen=1567;prompt=52911 OK gen=1725;
+strata-q36-iq3xxs-64k |   код (переписать 25 функций): prompt=1706 чтение 1.2s (~1385 ток/с) | генерация 2579 ток за 18.1s = 142.5 ток/с | результат ok
+strata-q36-iq3xxs-64k |   чат (короткий вопрос): prompt=39 чтение 0.2s (~215 ток/с) | генерация 1202 ток за 7.9s = 151.3 ток/с
+strata-q36-iq3xxs-64k |   длинный ~16K: prompt=16019 чтение 12.8s (~1247 ток/с) | генерация 986 ток за 13.3s = 73.9 ток/с | 69: да
+strata-q36-iq3xxs-64k |   длинный ~53K: prompt=52919 чтение 64.0s (~827 ток/с) | генерация 938 ток за 26.9s = 34.8 ток/с | 69: да
+strata-q36-iq3xxs-64k | после скорости: VRAM 19999/26M | RAM +921M | junction 85°C
+strata-q36-iq3xxs-64k | tools: 20/20 верно | tg ср 155.1 t/s | 33s
+strata-q36-iq3xxs-64k |   strata serve: session 1: prompt 540 tokens = 0 reused + 540 read in 420 ms (1285.8 tok/s), 71 generated in 456 ms (155.7 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-q36-iq3xxs-64k |   strata serve: session 0: prompt 568 tokens = 0 reused + 568 read in 436 ms (1301.6 tok/s), 229 generated in 1480 ms (154.7 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-q36-iq3xxs-64k |   strata serve: session 1: prompt 551 tokens = 0 reused + 551 read in 431 ms (1277.5 tok/s), 645 generated in 4185 ms (154.1 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-q36-iq3xxs-64k |   strata serve: session 0: prompt 564 tokens = 0 reused + 564 read in 434 ms (1299.6 tok/s), 182 generated in 1177 ms (154.7 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-q36-iq3xxs-64k |   strata serve: session 1: prompt 575 tokens = 0 reused + 575 read in 438 ms (1313.4 tok/s), 204 generated in 1320 ms (154.6 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-q36-iq3xxs-64k |   strata serve: session 0: prompt 551 tokens = 0 reused + 551 read in 429 ms (1284.2 tok/s), 98 generated in 630 ms (155.5 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-q36-iq3xxs-64k | конец strata-q36-iq3xxs-64k | VRAM 26/26M
+################ strata-q36-iq4xs-64k
+strata-q36-iq4xs-64k | поднялся за 55 с: model=qwen3.6-35b-a3b-ud-q4_k_xl | VRAM 23990/26M | RAM +15136M (всего 18138M)
+strata-q36-iq4xs-64k |   [strata] 2026-11-25 17:44:10 engine started: ~/.local/share/strata/components/engine/0.1.67-linux-x86_64-hip-rx7900/strata --serve --native ~/models/models/q36-iq4xs/Qwen3.6-35B-A3B-
+strata-q36-iq4xs-64k |   strata-q36: ignoring --prompt-cache-spread (not an option of this engine)
+strata-q36-iq4xs-64k |   strata-q36: ~/models/models/q36-iq4xs/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf: 733 tensors (layout checked), 3.70 GiB on the GPU in 3.1 s (the routed experts are placed after the engine's buffers)
+strata-q36-iq4xs-64k |   strata-q36: prompt experts on the native grouped kernels
+strata-q36-iq4xs-64k |   prefill gemm: hipBLASLt tuning enabled (26 rows, gfx1100, version 100200)
+strata-q36-iq4xs-64k |   strata-q36: 2 sessions (--batch): 2.56 GiB of VRAM each at a context of 65536 (5.12 GiB in all), 18.55 GiB free before them
+strata-q36-iq4xs-64k |   strata-q36: GDN checkpoints: 4 per session x 62.82 MiB pinned host (251.28 MiB in all for 2) every 4096 tokens; 30 GDN layers, conv 98304 B + S 2097152 B + hlast 8192 B each
+strata-q36-iq4xs-64k |   strata-q36: context 65536 cells, prompt chunk 512, K / V cache --kv fp32 (4.00 KiB per token, per attention layer), 13.44 GiB of VRAM free
+strata-q36-iq4xs-64k |   strata-q36: hybrid experts: 228 of 256 per layer in VRAM (12.65 GiB), all 14.20 GiB in pinned host memory, the rest of a batch of <= 512 rows on 16 CPU threads, bigger prompt chunks streamed (0.00 GiB
+strata-q36-iq4xs-64k |   strata-q36: warmed up in 0.5 s (one prompt chunk, a decode step)
+strata-q36-iq4xs-64k | строгий: short: finish=stop content='391' reasoning='Thinking Process:\n\n1.  **Analyze the Request:** The user is asking for the product of 17 and 23. The response must be a ' tg=129.2;prompt=16011 OK gen=893;prompt=52911 OK gen=837;
+strata-q36-iq4xs-64k |   код (переписать 25 функций): prompt=1705 чтение 1.4s (~1194 ток/с) | генерация 2739 ток за 22.6s = 120.9 ток/с | результат ok
+strata-q36-iq4xs-64k |   чат (короткий вопрос): prompt=41 чтение 0.2s (~234 ток/с) | генерация 1214 ток за 9.3s = 129.9 ток/с
+strata-q36-iq4xs-64k |   длинный ~16K: prompt=16019 чтение 14.4s (~1114 ток/с) | генерация 879 ток за 13.3s = 66.3 ток/с | 69: да
+strata-q36-iq4xs-64k |   длинный ~53K: prompt=52921 чтение 68.1s (~777 ток/с) | генерация 638 ток за 21.4s = 29.8 ток/с | 69: да
+strata-q36-iq4xs-64k | после скорости: VRAM 23991/26M | RAM +15586M | junction 79°C
+strata-q36-iq4xs-64k | tools: 20/20 верно | tg ср 133.4 t/s | 87s
+strata-q36-iq4xs-64k |   strata serve: session 1: prompt 540 tokens = 512 reused + 28 read in 60 ms (466.3 tok/s), 124 generated in 918 ms (135.1 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-q36-iq4xs-64k |   strata serve: session 1: prompt 568 tokens = 512 reused + 56 read in 79 ms (704.9 tok/s), 1656 generated in 12503 ms (132.4 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-q36-iq4xs-64k |   strata serve: session 1: prompt 551 tokens = 512 reused + 39 read in 99 ms (392.4 tok/s), 643 generated in 4828 ms (133.2 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-q36-iq4xs-64k |   strata serve: session 1: prompt 564 tokens = 512 reused + 52 read in 97 ms (538.4 tok/s), 385 generated in 2879 ms (133.7 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-q36-iq4xs-64k |   strata serve: session 1: prompt 575 tokens = 512 reused + 63 read in 99 ms (635.3 tok/s), 653 generated in 4910 ms (133.0 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-q36-iq4xs-64k |   strata serve: session 1: prompt 551 tokens = 512 reused + 39 read in 107 ms (365.7 tok/s), 162 generated in 1209 ms (134.0 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-q36-iq4xs-64k | конец strata-q36-iq4xs-64k | VRAM 26/26M
+Жду докачки Gyro-S...
+################ strata-gyro-s-1gpu-64k
+strata-gyro-s-1gpu-64k | поднялся за 65 с: model=qwen3.8-flash-next-gyro-gyro-s | VRAM 23901/26M | RAM +30037M (всего 33031M)
+strata-gyro-s-1gpu-64k |   [strata] 2026-11-25 17:51:44 engine started: ~/.local/share/strata/components/engine/0.1.67-linux-x86_64-hip-rx7900/strata --serve --pack ~/models/packs/gyro-gyro-s --native /home/us
+strata-gyro-s-1gpu-64k |   strata: gfx11 (RDNA3): 24 exact speed switches on by default (STRATA_GFX11_DEFAULTS=0 turns them off; a switch you set is kept): GDN_HEAD GDN_PP GDN_CONVL2 GDN_NOY CVEC_FUSE PF_PAD TOPK_REG_MIN_BLOCKS
+strata-gyro-s-1gpu-64k |   strata: gfx11 (RDNA3): 11 matrix-core prompt & MoE switches on by default (STRATA_GFX11_WMMA_DEFAULTS=0 or STRATA_GFX11_DEFAULTS=0 turns them off; NAME=0 turns one off): HIP_WMMA PA_FAST SELECT_WMMA P
+strata-gyro-s-1gpu-64k |   strata generate: gfx11: --prefill auto may take chunks up to 32768 (STRATA_GFX11_CHUNK=16 keeps 16384, =0 keeps 8192)
+strata-gyro-s-1gpu-64k |   strata generate: memory guard: limit 60.9 GiB (source: meminfo), current 3.3 GiB, reclaimable cache credited 0.0 GiB; available 57.6 GiB (MemAvailable 57.6 GiB), floor 2560 MiB
+strata-gyro-s-1gpu-64k |   strata generate: APR pack: Hadamard-folded experts (block 128)
+strata-gyro-s-1gpu-64k |   strata generate: warning: Hadamard-folded experts are validated end to end on gfx1151 and gfx1201 among AMD GPUs, not yet on gfx1100
+strata-gyro-s-1gpu-64k |   strata generate: PCIe probe: 14.2 GB/s host->device (best of 14.1 14.2 14.2 14.2) -> pcie_frac 0.11 (default 0.15)
+strata-gyro-s-1gpu-64k |   strata generate: native pack: ~/models/packs/gyro-gyro-s experts (largest blob 1.05 MB), token embedding Q6_K in mapped host memory (497 MiB, 0.2 s)
+strata-gyro-s-1gpu-64k |   strata: gfx11 (RDNA3): 8-bit hyper-connection weights are on (quantized at load, decode faster, answers can differ slightly); STRATA_HC_Q8=0 or STRATA_GFX11_DEFAULTS=0 keeps the bf16 read
+strata-gyro-s-1gpu-64k | строгий: short: finish=stop content='391' reasoning='We need answer in Russian? User asks: "Сколько будет 17*23? Ответь одним числом." Need compute 17*23 = 391. Final only n' tg=93.4;prompt=16053 OK gen=243;prompt=52953 OK gen=648;
+strata-gyro-s-1gpu-64k |   код (переписать 25 функций): prompt=1748 чтение 2.9s (~602 ток/с) | генерация 1902 ток за 12.8s = 148.1 ток/с | результат ok
+strata-gyro-s-1gpu-64k |   чат (короткий вопрос): prompt=81 чтение 1.0s (~81 ток/с) | генерация 291 ток за 4.2s = 69.5 ток/с
+strata-gyro-s-1gpu-64k |   длинный ~16K: prompt=16063 чтение 5.3s (~3004 ток/с) | генерация 164 ток за 1.9s = 85.3 ток/с | 69: да
+strata-gyro-s-1gpu-64k |   длинный ~53K: prompt=52962 чтение 16.9s (~3127 ток/с) | генерация 307 ток за 3.5s = 87.4 ток/с | 69: да
+strata-gyro-s-1gpu-64k | после скорости: VRAM 23908/26M | RAM +31323M | junction 86°C
+strata-gyro-s-1gpu-64k | tools: 19/20 верно | tg ср 125.7 t/s | 46s
+strata-gyro-s-1gpu-64k |   strata serve: conversation cache: read 677 tokens back from the SSD tier in 140.8 ms (this prompt starts with 584 of them); on SSD 9, 4226 MiB
+strata-gyro-s-1gpu-64k |   strata serve: conversation cache: parked 766 tokens in 57.1 ms; parked=4 bytes=999645836 evictions=23 snapshot_bytes=250868064 reused_kv_bytes=8638464
+strata-gyro-s-1gpu-64k |   strata serve: conversation cache: restored 584 tokens (checkpoint) in 28.5 ms; parked=4 bytes=1009314304
+strata-gyro-s-1gpu-64k |   strata serve: conversation cache: spilled 648 tokens to the SSD tier (evicted from RAM, written in the background) in 289.2 ms; on SSD 10, 4460 MiB
+strata-gyro-s-1gpu-64k |   strata serve: prompt 589 tokens = 584 reused + 5 read in 297 ms (16.9 tok/s), 89 generated in 550 ms (161.8 tok/s), drafts accepted 71 of 82, 1 checkpoints
+strata-gyro-s-1gpu-64k |   strata serve: decode expert cache hit rate: 99.4% (47693 hits / 47993 lookups); 7 more read by the GPU over PCIe or from another GPU (0.0% of all 48000 routed)
+strata-gyro-s-1gpu-64k | конец strata-gyro-s-1gpu-64k | VRAM 26/26M
+################ strata-gyro-s-2gpu-128k
+strata-gyro-s-2gpu-128k | поднялся за 25 с: model=qwen3.8-flash-next-gyro-gyro-s | VRAM 24056/11440M | RAM +31038M (всего 34102M)
+strata-gyro-s-2gpu-128k |   [strata] 2026-11-25 17:54:29 engine started: ~/.local/share/strata/components/engine/0.1.67-linux-x86_64-hip-rx7900/strata --serve --pack ~/models/packs/gyro-gyro-s --native /home/us
+strata-gyro-s-2gpu-128k |   strata: gfx11 (RDNA3): 24 exact speed switches on by default (STRATA_GFX11_DEFAULTS=0 turns them off; a switch you set is kept): GDN_HEAD GDN_PP GDN_CONVL2 GDN_NOY CVEC_FUSE PF_PAD TOPK_REG_MIN_BLOCKS
+strata-gyro-s-2gpu-128k |   strata: gfx11 (RDNA3): 11 matrix-core prompt & MoE switches on by default (STRATA_GFX11_WMMA_DEFAULTS=0 or STRATA_GFX11_DEFAULTS=0 turns them off; NAME=0 turns one off): HIP_WMMA PA_FAST SELECT_WMMA P
+strata-gyro-s-2gpu-128k |   strata generate: gfx11: --prefill auto may take chunks up to 32768 (STRATA_GFX11_CHUNK=16 keeps 16384, =0 keeps 8192)
+strata-gyro-s-2gpu-128k |   strata generate: memory guard: limit 60.9 GiB (source: meminfo), current 3.2 GiB, reclaimable cache credited 0.0 GiB; available 57.7 GiB (MemAvailable 57.7 GiB), floor 2560 MiB
+strata-gyro-s-2gpu-128k |   strata generate: layer split across 2 GPUs: CUDA0, then CUDA1 (split auto)
+strata-gyro-s-2gpu-128k |   strata generate: APR pack: Hadamard-folded experts (block 128)
+strata-gyro-s-2gpu-128k |   strata generate: warning: Hadamard-folded experts are validated end to end on gfx1151 and gfx1201 among AMD GPUs, not yet on gfx1100
+strata-gyro-s-2gpu-128k |   strata generate: PCIe probe: 14.2 GB/s host->device (best of 14.1 14.2 14.2 14.2) -> pcie_frac 0.11 (default 0.15)
+strata-gyro-s-2gpu-128k |   strata generate: native pack: ~/models/packs/gyro-gyro-s experts (largest blob 1.05 MB), token embedding Q6_K in mapped host memory (497 MiB, 0.2 s)
+strata-gyro-s-2gpu-128k | строгий: short: finish=stop content='391' reasoning='We need answer user\'s request in Russian? User asks "Сколько будет 17*23? Ответь одним числом." Means calculate 17*23 an' tg=83.6;prompt=16053 OK gen=201;prompt=52953 OK gen=213;
+strata-gyro-s-2gpu-128k |   код (переписать 25 функций): prompt=1748 чтение 1.1s (~1639 ток/с) | генерация 1783 ток за 12.9s = 138.4 ток/с | результат ok
+strata-gyro-s-2gpu-128k |   чат (короткий вопрос): prompt=81 чтение 1.2s (~68 ток/с) | генерация 155 ток за 3.0s = 52.2 ток/с
+strata-gyro-s-2gpu-128k |   длинный ~16K: prompt=16062 чтение 4.6s (~3496 ток/с) | генерация 189 ток за 2.9s = 64.5 ток/с | 69: да
+strata-gyro-s-2gpu-128k |   длинный ~53K: prompt=52963 чтение 13.2s (~4001 ток/с) | генерация 239 ток за 3.6s = 66.5 ток/с | 69: да
+strata-gyro-s-2gpu-128k | после скорости: VRAM 24066/11447M | RAM +33081M | junction 79°C
+strata-gyro-s-2gpu-128k | tools: 19/20 верно | tg ср 95.1 t/s | 87s
+strata-gyro-s-2gpu-128k |   strata serve: conversation cache: parked 829 tokens in 64.5 ms; parked=4 bytes=989521152 evictions=23 snapshot_bytes=248700896 reused_kv_bytes=0
+strata-gyro-s-2gpu-128k |   strata serve: prompt 613 tokens = 0 reused + 613 read in 2462 ms (249.0 tok/s), 940 generated in 13350 ms (70.4 tok/s), drafts accepted 474 of 935, 1 checkpoints
+strata-gyro-s-2gpu-128k |   strata serve: decode expert cache hit rate: 100.0% (490324 hits / 490350 lookups)
+strata-gyro-s-2gpu-128k |   strata serve: conversation cache: parked 1552 tokens in 42.7 ms; parked=4 bytes=1002435720 evictions=24 snapshot_bytes=258942672 reused_kv_bytes=0
+strata-gyro-s-2gpu-128k |   strata serve: prompt 589 tokens = 0 reused + 589 read in 2410 ms (244.4 tok/s), 89 generated in 725 ms (122.7 tok/s), drafts accepted 69 of 89, 1 checkpoints
+strata-gyro-s-2gpu-128k |   strata serve: decode expert cache hit rate: 100.0% (38148 hits / 38150 lookups)
+strata-gyro-s-2gpu-128k | конец strata-gyro-s-2gpu-128k | VRAM 26/26M
+=== hostA STRATA 64K Q36 + GYRO конец 2026-11-25 17:58:00 ===

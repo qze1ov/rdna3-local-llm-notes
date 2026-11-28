@@ -1,0 +1,35 @@
+=== STRATA старт 2026-11-24 23:21:04 — Flash-Next GSQ-RCO IQ3_S, 128K, обе карты, драфтинг auto ===
+до старта: VRAM 26/26 МБ, RAM занято 2109 МБ, лимит мощности 305/261 Вт
+хвост лога запуска:
+      This computer  http://127.0.0.1:8081/v1
+      Anthropic apps http://127.0.0.1:8081   (Claude Code: ANTHROPIC_BASE_URL, no /v1 at the end)
+      Engine log     ~/.local/state/strata/launch/iq3_s-128k.engine.log   (follow it: strata logs --follow)
+    [!] This model stays on card 0, the card you chose earlier; this PC has 2 usable cards. To use them all: strata launch --gpu 0,1 (it is remembered from then on).
+    [!] DFlash2 answers one request at a time, so Strata set this model to one request at a time.
+      Watch it:    strata monitor --url http://127.0.0.1:8081
+      Connect an app:  strata connect opencode      Stop:  strata launch --stop
+      To keep these settings for next time, add --save-preset NAME.
+сервер поднялся: model=qwen3.8-flash-next-iq3_s, ключ не нужен, загрузка 70 с
+после загрузки: VRAM 23923/26 МБ, RAM +51026 МБ
+--- строгая проверка (16K/53K, без кэша):
+  short: finish=stop content='391' reasoning='We need answer user in Russian: "Сколько будет 17*23? Ответь одним числом." Need calculate 17*23 = 391. Final only numbe' tg=79.2
+  prompt=16053 OK gen=297
+  prompt=52953 OK gen=281
+--- скорость (stream):
+  код (переписать 25 функций): prompt=1740 pp≈115 ток/с, TTFT 15.2s | tg 371794.3 ток/с (1825 ток) | результат ok
+  чат (короткий вопрос): prompt=74 pp≈6 ток/с, TTFT 11.8s | tg 330148.5 ток/с (816 ток)
+  длинный промпт ~16K: prompt=16053 pp≈3563 ток/с, TTFT 4.5s | tg 344177.9 ток/с (355 ток) | 69: да
+  длинный промпт ~53K: prompt=52953 pp≈10534 ток/с, TTFT 5.0s | tg 361189.6 ток/с (450 ток) | 69: да
+  VRAM 23938/26 МБ, RAM +52439 МБ, junction 81°C
+--- иголка ~122K (3 факта на 10/50/90%):
+    needle 10%: OK | prompt=122602 pp=3249 tg=82.5 t=40s | '7413'
+    needle 50%: OK | prompt=122601 pp=2625 tg=80.3 t=13s | 'малахит'
+    needle 90%: OK | prompt=122603 pp=2694 tg=62.5 t=13s | 'Аркадий Свиридов'
+  needle: 3/3
+  VRAM после 122K: 23943/26 МБ, RAM +55108 МБ, junction 87°C
+--- инструменты (tooltest, 2 прогона):
+  tools: 20/20 верно | tg ср 107.6 t/s | 56s
+--- strata status:
+  iq3_s-128k: ready at http://127.0.0.1:8081
+VRAM после остановки: 26/26 МБ
+=== STRATA конец 2026-11-24 23:25:36 ===

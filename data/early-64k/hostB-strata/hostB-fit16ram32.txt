@@ -1,0 +1,31 @@
+=== hostB STRATA 1 КАРТА (16 VRAM + 32 RAM) старт 2026-11-25 10:05:56 ===
+################ strata-1gpu-inkling
+strata-1gpu-inkling | поднялся за 20 с: model=inkling-2-mini-ud-q4_k_xl | VRAM 18596M | RAM +3628M
+strata-1gpu-inkling | строгий: short: finish=stop content='391' reasoning='The user asks in Russian: "Сколько будет 17*23? Ответь одним числом." Need answer one number. Compute 17*23 = 17*20 +17*' tg=76.1;prompt=13837 OK gen=312;prompt=45537 OK gen=345;
+strata-1gpu-inkling |   код (переписать 25 функций): prompt=1876 чтение 1.0s (~1876 ток/с) | генерация 2100 ток за 31.5s = 66.6 ток/с | результат ok
+strata-1gpu-inkling |   чат (короткий вопрос): prompt=42 чтение 0.2s (~248 ток/с) | генерация 492 ток за 6.6s = 75.0 ток/с
+strata-1gpu-inkling |   длинный ~16K: prompt=13845 чтение 7.0s (~1973 ток/с) | генерация 343 ток за 6.1s = 56.1 ток/с | 69: да
+strata-1gpu-inkling |   длинный ~53K: prompt=45543 чтение 26.4s (~1724 ток/с) | генерация 350 ток за 8.8s = 39.7 ток/с | 69: да
+strata-1gpu-inkling |   длинный ~100K: prompt=88043 чтение 61.6s (~1429 ток/с) | генерация 339 ток за 12.0s = 28.3 ток/с | 69: да
+strata-1gpu-inkling | после 100K: VRAM 23591M | RAM +3715M | junction 87°C
+strata-1gpu-inkling | tools: 16/20 верно | tg ср 0.0 t/s | 41s
+strata-1gpu-inkling |   [strata] 2026-11-25 10:06:15 engine started: ~/.local/share/strata/components/shapes/inkling2/engine/0.1.67-linux-x86_64-hip-rx7900/strata-inkling --serve --native ~/models/Inkling-2-Mini-UD-Q4_K_XL.gguf --max-context 131072 --vram-experts-gb 14.63 --draft off --parallel 3
+strata-1gpu-inkling |   [ink-hip] native lossless GGUF_RAW GPU kernels active for 512/3072 experts (zero S_K transcode)
+strata-1gpu-inkling | конец strata-1gpu-inkling | VRAM 26M
+################ strata-1gpu-qwen36-q4kxl
+strata-1gpu-qwen36-q4kxl | поднялся за 20 с: model=qwen3.6-35b-a3b-ud-q4_k_xl | VRAM 24038M | RAM +19574M
+strata-1gpu-qwen36-q4kxl | строгий: short: finish=stop content='391' reasoning='Here\'s a thinking process:\n\n1.  **Analyze User Input:**\n   - Question: "Сколько будет 17*23? Ответь одним числом." (What' tg=101.8;prompt=16011 OK gen=873;prompt=52911 OK gen=662;
+strata-1gpu-qwen36-q4kxl |   код (переписать 25 функций): prompt=1706 чтение 3.0s (~575 ток/с) | генерация 2727 ток за 29.7s = 91.8 ток/с | результат ok
+strata-1gpu-qwen36-q4kxl |   чат (короткий вопрос): prompt=40 чтение 0.3s (~150 ток/с) | генерация 1210 ток за 12.3s = 98.7 ток/с
+strata-1gpu-qwen36-q4kxl |   длинный ~16K: prompt=16021 чтение 24.4s (~658 ток/с) | генерация 668 ток за 15.2s = 44.0 ток/с | 69: да
+strata-1gpu-qwen36-q4kxl |   длинный ~53K: prompt=52921 чтение 88.6s (~597 ток/с) | генерация 777 ток за 27.5s = 28.3 ток/с | 69: да
+strata-1gpu-qwen36-q4kxl |   длинный ~100K: prompt=102218 чтение 224.7s (~455 ток/с) | генерация 735 ток за 55.6s = 13.2 ток/с | 69: да
+strata-1gpu-qwen36-q4kxl | после 100K: VRAM 24039M | RAM +19632M | junction 80°C
+strata-1gpu-qwen36-q4kxl | tools: 18/20 верно | tg ср 109.7 t/s | 115s
+strata-1gpu-qwen36-q4kxl |   strata serve: session 0: prompt 551 tokens = 512 reused + 39 read in 133 ms (292.9 tok/s), 3001 generated in 27488 ms (109.2 tok/s), drafts accepted 0 of 0 (cancel), 1 ckpt
+strata-1gpu-qwen36-q4kxl |   strata serve: session 0: prompt 3569 tokens = 3551 reused + 18 read in 174 ms (103.6 tok/s), 43 generated in 412 ms (104.4 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-1gpu-qwen36-q4kxl |   strata serve: session 0: prompt 564 tokens = 512 reused + 52 read in 107 ms (487.0 tok/s), 1064 generated in 9514 ms (111.8 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-1gpu-qwen36-q4kxl |   strata serve: session 0: prompt 575 tokens = 512 reused + 63 read in 166 ms (378.4 tok/s), 467 generated in 4256 ms (109.7 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-1gpu-qwen36-q4kxl |   strata serve: session 0: prompt 551 tokens = 512 reused + 39 read in 158 ms (247.0 tok/s), 412 generated in 3750 ms (109.9 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-1gpu-qwen36-q4kxl | конец strata-1gpu-qwen36-q4kxl | VRAM 26M
+=== hostB STRATA 1 КАРТА конец 2026-11-25 10:23:14 ===

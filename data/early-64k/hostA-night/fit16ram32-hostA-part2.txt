@@ -1,0 +1,26 @@
+=== 16 ГБ VRAM + 32 ГБ RAM (hostA, пачка 2) старт 2026-11-25 10:46:23 ===
+################ r32-gemma26b-q4kxl-cpumoe10
+r32-gemma26b-q4kxl-cpumoe10 | файл 16G | flags: -ngl 999 -fa on -md /mnt/data/models/llms/gemma-4-26b-a4b/mtp/mtp-gemma-4-26B-A4B-it-Q8_0.gguf --spec-type draft-mtp --spec-draft-n-max 3 --n-cpu-moe 10 -t 16
+r32-gemma26b-q4kxl-cpumoe10 | VRAM до 26M, после загрузки 14386M | RAM +248M
+r32-gemma26b-q4kxl-cpumoe10 | строгий (16K/53K): short: finish=stop content='391' reasoning='*   Expression: 17 * 23\n    *   Constraint: Answer with one number only.\n\n    *   Method 1 (Mental Math - Difference of ' tg=105.8;prompt=15418 OK gen=57
+r32-gemma26b-q4kxl-cpumoe10 | после 53K: VRAM 14701M | RAM +1034M | junction 69°C | FIT16+32: ДА
+r32-gemma26b-q4kxl-cpumoe10 | code tg: 111.7 t/s | draft: 1287 acc: 1285 | result ok | pp=1059t/s tg=94.3t/s | tools: 17/20 верно | tg ср 95.4 t/s | 53s
+################ r32-mistral24b-q4km-ngl28-q8kv
+r32-mistral24b-q4km-ngl28-q8kv | файл 14G | flags: -ngl 28 -fa on -ctk q8_0 -ctv q8_0 -t 16
+r32-mistral24b-q4km-ngl28-q8kv | VRAM до 26M, после загрузки 13211M | RAM +1708M
+r32-mistral24b-q4km-ngl28-q8kv | строгий (16K/53K): short: finish=stop content='391' reasoning='' tg=11.4;prompt=17977 OK gen=91;prompt=58777 OK gen=40;
+r32-mistral24b-q4km-ngl28-q8kv | после 53K: VRAM 13501M | RAM +1708M | junction 70°C | FIT16+32: ДА
+r32-mistral24b-q4km-ngl28-q8kv | code tg: 10.6 t/s | draft: None acc: None | result ok | pp=430t/s tg=9.2t/s | tools: 0/20 верно | tg ср 11.5 t/s | 421s
+################ r32-qwq32b-q4km-vram24
+r32-qwq32b-q4km-vram24 | файл 19G | flags: -ngl 999 -fa on -ctk q8_0 -ctv q8_0
+r32-qwq32b-q4km-vram24 | VRAM до 26M, после загрузки 24468M | RAM +3094M
+r32-qwq32b-q4km-vram24 | строгий (16K/53K): short: finish=stop content='391' reasoning='\nХорошо, мне нужно посчитать 17 умножить на 23. Сначала подумаю, как это сделать проще. Может, есть какой-то способ упро' tg=35.8;prompt=20815 OK gen=1338;
+r32-qwq32b-q4km-vram24 | после 53K: VRAM 24542M | RAM +3442M | junction 81°C | FIT16+32: НЕТ
+r32-qwq32b-q4km-vram24 | code tg: 24.7 t/s | draft: None acc: None | result ok | pp=130t/s tg=13.7t/s | tools: 12/20 верно | tg ср 30.9 t/s | 389s
+################ r32-qwq32b-q4km-ngl38-q8kv
+r32-qwq32b-q4km-ngl38-q8kv | файл 19G | flags: -ngl 38 -fa on -ctk q8_0 -ctv q8_0 -t 16
+r32-qwq32b-q4km-ngl38-q8kv | VRAM до 26M, после загрузки 16383M | RAM +3800M
+r32-qwq32b-q4km-ngl38-q8kv | строгий (16K/53K): short: finish=stop content='391' reasoning='\nХорошо, мне нужно посчитать произведение 17 и 23. Давай подумаю, как это сделать проще. Может, есть какая-то трюк с умн' tg=6.8;prompt=20815 OK gen=963;it
+r32-qwq32b-q4km-ngl38-q8kv | после 53K: VRAM 16526M | RAM +3839M | junction 63°C | FIT16+32: НЕТ
+r32-qwq32b-q4km-ngl38-q8kv | code tg: 6.1 t/s | draft: None acc: None | result ok | pp=30t/s tg=4.9t/s | 
+=== 16 ГБ VRAM + 32 ГБ RAM (hostA, пачка 2) конец 2026-11-25 11:53:00 ===

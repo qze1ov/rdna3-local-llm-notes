@@ -1,0 +1,156 @@
+=== ОЧЕРЕДЬ STRATA hostA старт 2026-11-25 06:05:29 ===
+################ strata-inkling-q4kxl
+strata-inkling-q4kxl | старт 2026-11-25 06:05:37 | до: VRAM 26/26 МБ, RAM 3067 МБ | args: --model-path /mnt/data/models/llms/inkling-2-mini/Inkling-2-Mini-UD-Q4_K_XL.gguf --model ud-q4_k_xl --family inkling-2-mini --context 128k
+strata-inkling-q4kxl | хвост launch.log:
+strata-inkling-q4kxl |     This computer  http://127.0.0.1:8081/v1
+strata-inkling-q4kxl |     Anthropic apps http://127.0.0.1:8081   (Claude Code: ANTHROPIC_BASE_URL, no /v1 at the end)
+strata-inkling-q4kxl |     Engine log     ~/.local/state/strata/launch/ud-q4_k_xl-128k.engine.log   (follow it: strata logs --follow)
+strata-inkling-q4kxl |     Watch it:    strata monitor --url http://127.0.0.1:8081
+strata-inkling-q4kxl |     Connect an app:  strata connect opencode      Stop:  strata launch --stop
+strata-inkling-q4kxl |     To keep these settings for next time, add --save-preset NAME.
+strata-inkling-q4kxl | поднялся за 835 с: model=inkling-2-mini-ud-q4_k_xl | VRAM 11111/7937 МБ | RAM +4089 МБ (всего 7156 МБ)
+strata-inkling-q4kxl | строгая проверка (16K/53K):
+strata-inkling-q4kxl |   short: finish=stop content='391' reasoning='The user asks in Russian: "Сколько будет 17*23? Ответь одним числом." Means "How much is 17*23? Answer with one number."' tg=75.2
+strata-inkling-q4kxl |   prompt=13837 OK gen=295
+strata-inkling-q4kxl |   prompt=45537 OK gen=595
+strata-inkling-q4kxl | скорость (без stream):
+strata-inkling-q4kxl |   код (переписать 25 функций): prompt=1876 чтение 0.8s (~2353 ток/с) | генерация 2085 ток за 32.1s = 65.0 ток/с | результат ok
+strata-inkling-q4kxl |   чат (короткий вопрос): prompt=42 чтение 0.2s (~238 ток/с) | генерация 425 ток за 5.9s = 72.0 ток/с
+strata-inkling-q4kxl |   длинный ~16K: prompt=13845 чтение 5.1s (~2704 ток/с) | генерация 324 ток за 5.6s = 57.8 ток/с | 69: да
+strata-inkling-q4kxl |   длинный ~53K: prompt=45544 чтение 19.4s (~2346 ток/с) | генерация 1617 ток за 35.7s = 45.3 ток/с | 69: да
+strata-inkling-q4kxl |   длинный ~100K: prompt=88044 чтение 45.6s (~1933 ток/с) | генерация 365 ток за 10.3s = 35.5 ток/с | 69: да
+strata-inkling-q4kxl | после скорости: VRAM 20553/7998 МБ | RAM +4499 МБ | junction 88°C
+strata-inkling-q4kxl | иголка (items=4300):
+strata-inkling-q4kxl |   needle 10%: OK | prompt=105592 pp=1798 tg=33.3 t=62s | '7413'
+strata-inkling-q4kxl |   needle 50%: OK | prompt=105591 pp=1798 tg=33.3 t=62s | 'малахит'
+strata-inkling-q4kxl |   needle 90%: OK | prompt=105591 pp=1793 tg=33.4 t=62s | 'Аркадий Свиридов.'
+strata-inkling-q4kxl | needle: 3/3
+strata-inkling-q4kxl | после иголки: VRAM 20553/7998 МБ | RAM +4534 МБ | junction 92°C
+strata-inkling-q4kxl | инструменты (tooltest x2):
+strata-inkling-q4kxl |   Traceback (most recent call last):
+strata-inkling-q4kxl |     File "~/bench/tooltest.py", line 37, in <module>
+strata-inkling-q4kxl |       print(f"tools: {ok}/{tot} верно | tg ср {sum(tg)/max(len(tg),1):.1f} t/s | {time.time()-t0:.0f}s")
+strata-inkling-q4kxl |                                                ~~~^^^^
+strata-inkling-q4kxl |   TypeError: unsupported operand type(s) for +: 'int' and 'NoneType'
+strata-inkling-q4kxl | из лога движка:
+strata-inkling-q4kxl |   [ink-hip] Dual-GPU EP2 active: GPU1 (AMD Radeon RX 7900 XTX, 1509 exp, 7.26 GiB) + GPU0 (AMD Radeon RX 7900 XTX, 1563 exp, 7.45 GiB), RAM=0 | split=0.50 p2p=on
+strata-inkling-q4kxl | конец strata-inkling-q4kxl | VRAM после стопа: 26/26 МБ
+################ strata-qwen36-q8
+strata-qwen36-q8 | старт 2026-11-25 06:27:02 | до: VRAM 26/26 МБ, RAM 3124 МБ | args: --model-path /mnt/data/models/llms/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-Q8_0.gguf --model q8_0 --family qwen36 --context 128k
+strata-qwen36-q8 | хвост launch.log:
+strata-qwen36-q8 |     This computer  http://127.0.0.1:8081/v1
+strata-qwen36-q8 |     Anthropic apps http://127.0.0.1:8081   (Claude Code: ANTHROPIC_BASE_URL, no /v1 at the end)
+strata-qwen36-q8 |     Engine log     ~/.local/state/strata/launch/q8_0-128k.engine.log   (follow it: strata logs --follow)
+strata-qwen36-q8 |     Watch it:    strata monitor --url http://127.0.0.1:8081
+strata-qwen36-q8 |     Connect an app:  strata connect opencode      Stop:  strata launch --stop
+strata-qwen36-q8 |     To keep these settings for next time, add --save-preset NAME.
+strata-qwen36-q8 | поднялся за 150 с: model=qwen3.6-35b-a3b-q8_0 | VRAM 24117/23337 МБ | RAM +33300 МБ (всего 36423 МБ)
+strata-qwen36-q8 | строгая проверка (16K/53K):
+strata-qwen36-q8 |   short: finish=stop content='391' reasoning='Here\'s a thinking process:\n\n1.  **Analyze User Input:**\n   - Question: "Сколько будет 17*23? Ответь одним числом." (What' tg=75.5
+strata-qwen36-q8 |   prompt=16011 OK gen=1340
+strata-qwen36-q8 |   prompt=52911 OK gen=1023
+strata-qwen36-q8 | скорость (без stream):
+strata-qwen36-q8 |   код (переписать 25 функций): prompt=1705 чтение 2.5s (~677 ток/с) | генерация 3000 ток за 43.8s = 68.4 ток/с | результат НЕВЕРНО
+strata-qwen36-q8 |   чат (короткий вопрос): prompt=39 чтение 0.2s (~230 ток/с) | генерация 1123 ток за 15.2s = 73.8 ток/с
+strata-qwen36-q8 |   длинный ~16K: prompt=16018 чтение 19.5s (~820 ток/с) | генерация 1300 ток за 28.1s = 46.2 ток/с | 69: да
+strata-qwen36-q8 |   длинный ~53K: prompt=52920 чтение 96.1s (~551 ток/с) | генерация 811 ток за 41.3s = 19.7 ток/с | 69: да
+strata-qwen36-q8 |   длинный ~100K: prompt=102220 чтение 214.0s (~478 ток/с) | генерация 880 ток за 66.9s = 13.2 ток/с | 69: да
+strata-qwen36-q8 | после скорости: VRAM 24118/23338 МБ | RAM +33509 МБ | junction 85°C
+strata-qwen36-q8 | иголка (items=4300):
+strata-qwen36-q8 |   needle 10%: OK | prompt=122560 pp=425 tg=14.5 t=298s | '7413'
+strata-qwen36-q8 |   needle 50%: OK | prompt=122559 pp=216 tg=5.0 t=65s | 'малахит'
+strata-qwen36-q8 |   needle 90%: OK | prompt=122561 pp=218 tg=14.0 t=49s | 'Аркадий Свиридов.'
+strata-qwen36-q8 | needle: 3/3
+strata-qwen36-q8 | после иголки: VRAM 24120/23339 МБ | RAM +33629 МБ | junction 82°C
+strata-qwen36-q8 | инструменты (tooltest x2):
+strata-qwen36-q8 |   tools: 20/20 верно | tg ср 73.8 t/s | 290s
+strata-qwen36-q8 | из лога движка:
+strata-qwen36-q8 |   strata serve: session 0: prompt 3560 tokens = 3542 reused + 18 read in 69 ms (260.4 tok/s), 30 generated in 390 ms (76.9 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-qwen36-q8 |   strata serve: session 0: prompt 540 tokens = 0 reused + 540 read in 2450 ms (220.4 tok/s), 143 generated in 1935 ms (73.9 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-qwen36-q8 |   strata serve: session 0: prompt 540 tokens = 0 reused + 540 read in 2450 ms (220.4 tok/s), 223 generated in 3008 ms (74.1 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-qwen36-q8 |   strata serve: session 0: prompt 568 tokens = 0 reused + 568 read in 2450 ms (231.9 tok/s), 1116 generated in 15075 ms (74.0 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-qwen36-q8 |   strata serve: session 0: prompt 551 tokens = 0 reused + 551 read in 2450 ms (224.9 tok/s), 603 generated in 8137 ms (74.1 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-qwen36-q8 |   strata serve: session 0: prompt 564 tokens = 0 reused + 564 read in 2450 ms (230.2 tok/s), 640 generated in 8636 ms (74.1 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-qwen36-q8 |   strata serve: session 0: prompt 575 tokens = 0 reused + 575 read in 2450 ms (234.7 tok/s), 1664 generated in 22538 ms (73.8 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-qwen36-q8 |   strata serve: session 0: prompt 551 tokens = 0 reused + 551 read in 2449 ms (225.0 tok/s), 584 generated in 7875 ms (74.2 tok/s), drafts accepted 0 of 0 (stop), 1 ckpt
+strata-qwen36-q8 | конец strata-qwen36-q8 | VRAM после стопа: 26/26 МБ
+################ strata-flash-iq3s-256k
+strata-flash-iq3s-256k | старт 2026-11-25 06:52:40 | до: VRAM 26/26 МБ, RAM 3001 МБ | args: --model-path /mnt/data/models/llms/qwen3.8-flash-next/GSQ-RCO-IQ3_S --model iq3_s --context 256k
+strata-flash-iq3s-256k | хвост launch.log:
+strata-flash-iq3s-256k |       Qwen3.8-Flash-Next IQ3_S is ready.
+strata-flash-iq3s-256k |       Writing this launch's settings…
+strata-flash-iq3s-256k |       Settings are saved.
+strata-flash-iq3s-256k |       Starting the engine and loading the model. The first start can take a few minutes.
+strata-flash-iq3s-256k |       Loading the model… 15 s
+strata-flash-iq3s-256k |       Loading the model… 30 s
+strata-flash-iq3s-256k | поднялся за 36 с: model=qwen3.8-flash-next-iq3_s | VRAM 24147/23977 МБ | RAM +50959 МБ (всего 53968 МБ)
+strata-flash-iq3s-256k | строгая проверка (16K/53K):
+strata-flash-iq3s-256k |   short: finish=stop content='391' reasoning='Нужно ответить одним числом. Пользователь спрашивает 17*23. 17*20=340, 17*3=51, итого 391. Финал только число.\n' tg=63.6
+strata-flash-iq3s-256k |   prompt=16053 OK gen=942
+strata-flash-iq3s-256k |   prompt=52953 OK gen=1511
+strata-flash-iq3s-256k | скорость (без stream):
+strata-flash-iq3s-256k |   код (переписать 25 функций): prompt=1746 чтение 2.1s (~840 ток/с) | генерация 1799 ток за 13.8s = 130.0 ток/с | результат ok
+strata-flash-iq3s-256k |   чат (короткий вопрос): prompt=83 чтение 0.7s (~113 ток/с) | генерация 411 ток за 7.0s = 58.7 ток/с
+strata-flash-iq3s-256k |   длинный ~16K: prompt=16062 чтение 5.4s (~2958 ток/с) | генерация 247 ток за 3.7s = 66.3 ток/с | 69: да
+strata-flash-iq3s-256k |   длинный ~53K: prompt=52962 чтение 13.2s (~4003 ток/с) | генерация 156 ток за 3.1s = 49.8 ток/с | 69: да
+strata-flash-iq3s-256k |   длинный ~100K: prompt=102262 чтение 24.8s (~4126 ток/с) | генерация 474 ток за 7.0s = 68.1 ток/с | 69: да
+strata-flash-iq3s-256k | после скорости: VRAM 24158/23987 МБ | RAM +53839 МБ | junction 78°C
+strata-flash-iq3s-256k | иголка (items=8200):
+strata-flash-iq3s-256k |   needle 10%: OK | prompt=235702 pp=4002 tg=74.0 t=60s | '7413'
+strata-flash-iq3s-256k |   needle 50%: OK | prompt=235701 pp=2039 tg=62.6 t=5s | '«малахит»'
+strata-flash-iq3s-256k |   needle 90%: OK | prompt=235703 pp=1984 tg=56.8 t=4s | 'Аркадий Свиридов'
+strata-flash-iq3s-256k | needle: 3/3
+strata-flash-iq3s-256k | после иголки: VRAM 24160/23988 МБ | RAM +53653 МБ | junction 79°C
+strata-flash-iq3s-256k | инструменты (tooltest x2):
+strata-flash-iq3s-256k |   tools: 19/20 верно | tg ср 99.1 t/s | 51s
+strata-flash-iq3s-256k |      FAIL: Создай файл /tmp/hello.py с программой,  write_file {"path": "/tmp/hello.py", "content": "#!/usr/bin/env python3\n# -*- coding: utf-
+strata-flash-iq3s-256k | из лога движка:
+strata-flash-iq3s-256k |   strata serve: prompt 602 tokens = 0 reused + 602 read in 1072 ms (561.8 tok/s), 75 generated in 774 ms (96.9 tok/s), drafts accepted 52 of 82, 1 checkpoints
+strata-flash-iq3s-256k |   strata serve: decode expert cache hit rate: 97.3% (27447 hits / 28214 lookups); 136 more read by the GPU over PCIe or from another GPU (0.5% of all 28350 routed)
+strata-flash-iq3s-256k |   strata serve: conversation cache: parked 676 tokens in 20.9 ms; parked=4 bytes=992762384 evictions=23 snapshot_bytes=246489368 reused_kv_bytes=0
+strata-flash-iq3s-256k |   strata serve: prompt 613 tokens = 0 reused + 613 read in 1079 ms (568.0 tok/s), 328 generated in 3594 ms (91.3 tok/s), drafts accepted 217 of 366, 1 checkpoints
+strata-flash-iq3s-256k |   strata serve: decode expert cache hit rate: 98.5% (126542 hits / 128502 lookups); 288 more read by the GPU over PCIe or from another GPU (0.2% of all 128790 routed)
+strata-flash-iq3s-256k |   strata serve: conversation cache: parked 940 tokens in 21.6 ms; parked=4 bytes=996919904 evictions=24 snapshot_bytes=250242480 reused_kv_bytes=0
+strata-flash-iq3s-256k |   strata serve: prompt 589 tokens = 0 reused + 589 read in 1073 ms (549.0 tok/s), 72 generated in 734 ms (98.1 tok/s), drafts accepted 52 of 84, 1 checkpoints
+strata-flash-iq3s-256k |   strata serve: decode expert cache hit rate: 96.1% (26722 hits / 27813 lookups); 267 more read by the GPU over PCIe or from another GPU (1.0% of all 28080 routed)
+strata-flash-iq3s-256k | конец strata-flash-iq3s-256k | VRAM после стопа: 26/26 МБ
+################ strata-flash-ud-q4kxl
+strata-flash-ud-q4kxl | старт 2026-11-25 06:57:51 | до: VRAM 26/26 МБ, RAM 3045 МБ | args: --model-path /mnt/data/models/llms/qwen3.8-flash-next/UD-Q4_K_XL --model ud-q4_k_xl --family unsloth --context 128k
+strata-flash-ud-q4kxl | хвост launch.log:
+strata-flash-ud-q4kxl |       Writing this launch's settings…
+strata-flash-ud-q4kxl |       Settings are saved.
+strata-flash-ud-q4kxl |       Starting the engine and loading the model. The first start can take a few minutes.
+strata-flash-ud-q4kxl |       Loading the model… 15 s
+strata-flash-ud-q4kxl |       Loading the model… 30 s
+strata-flash-ud-q4kxl |       Loading the model… 45 s
+strata-flash-ud-q4kxl | поднялся за 150 с: model=qwen3.8-flash-next-unsloth-ud-q4_k_xl | VRAM 23956/24046 МБ | RAM +54607 МБ (всего 57653 МБ)
+strata-flash-ud-q4kxl | строгая проверка (16K/53K):
+strata-flash-ud-q4kxl |   short: finish=stop content='391' reasoning='We need answer in Russian? User: "Сколько будет 17*23? Ответь одним числом." Means "How much is 17*23? Answer with one n' tg=31.1
+strata-flash-ud-q4kxl |   prompt=16053 OK gen=698
+strata-flash-ud-q4kxl |   prompt=52953 OK gen=836
+strata-flash-ud-q4kxl | скорость (без stream):
+strata-flash-ud-q4kxl |   код (переписать 25 функций): ОШИБКА HTTP Error 503: Service Unavailable
+strata-flash-ud-q4kxl |   чат (короткий вопрос): prompt=83 чтение 38.9s (~2 ток/с) | генерация 441 ток за 15.7s = 28.1 ток/с
+strata-flash-ud-q4kxl |   длинный ~16K: prompt=16063 чтение 12.9s (~1247 ток/с) | генерация 169 ток за 7.9s = 21.3 ток/с | 69: да
+strata-flash-ud-q4kxl |   длинный ~53K: prompt=52962 чтение 42.9s (~1233 ток/с) | генерация 542 ток за 22.3s = 24.3 ток/с | 69: да
+strata-flash-ud-q4kxl |   длинный ~100K: prompt=102262 чтение 74.9s (~1365 ток/с) | генерация 166 ток за 6.7s = 24.9 ток/с | 69: да
+strata-flash-ud-q4kxl | после скорости: VRAM 124/24053 МБ | RAM +56582 МБ | junction 69°C
+strata-flash-ud-q4kxl | иголка (items=4300):
+strata-flash-ud-q4kxl |   needle 10%: OK | prompt=122602 pp=1406 tg=23.8 t=92s | '7413'
+strata-flash-ud-q4kxl |   needle 50%: OK | prompt=122601 pp=1078 tg=28.2 t=10s | 'малахит'
+strata-flash-ud-q4kxl |   needle 90%: OK | prompt=122603 pp=1077 tg=26.4 t=12s | 'Аркадий Свиридов'
+strata-flash-ud-q4kxl | needle: 3/3
+strata-flash-ud-q4kxl | после иголки: VRAM 124/24053 МБ | RAM +56606 МБ | junction 71°C
+strata-flash-ud-q4kxl | инструменты (tooltest x2):
+strata-flash-ud-q4kxl |   tools: 20/20 верно | tg ср 21.6 t/s | 222s
+strata-flash-ud-q4kxl | из лога движка:
+strata-flash-ud-q4kxl |   strata serve: prompt 613 tokens = 608 reused + 5 read in 416 ms (12.0 tok/s), 1190 generated in 49638 ms (24.0 tok/s), drafts accepted 68 of 110, 1 checkpoints
+strata-flash-ud-q4kxl |   strata serve: decode expert cache hit rate: 73.6% (434033 hits / 590024 lookups); 1336 more read by the GPU over PCIe or from another GPU (0.2% of all 591360 routed)
+strata-flash-ud-q4kxl |   strata serve: conversation cache: read 675 tokens back from the SSD tier in 141.9 ms (this prompt starts with 584 of them); on SSD 6, 1614 MiB
+strata-flash-ud-q4kxl |   strata serve: conversation cache: parked 1802 tokens in 109.4 ms; parked=4 bytes=1010790552 evictions=17 snapshot_bytes=263092624 reused_kv_bytes=8638464
+strata-flash-ud-q4kxl |   strata serve: conversation cache: restored 584 tokens (checkpoint) in 28.1 ms; parked=4 bytes=1020402180
+strata-flash-ud-q4kxl |   strata serve: conversation cache: spilled 646 tokens to the SSD tier (evicted from RAM, written in the background) in 200.5 ms; on SSD 7, 1848 MiB
+strata-flash-ud-q4kxl |   strata serve: prompt 589 tokens = 584 reused + 5 read in 466 ms (10.7 tok/s), 84 generated in 4028 ms (20.9 tok/s), drafts accepted 16 of 22, 1 checkpoints
+strata-flash-ud-q4kxl |   strata serve: decode expert cache hit rate: 63.0% (27062 hits / 42925 lookups); 275 more read by the GPU over PCIe or from another GPU (0.6% of all 43200 routed)
+strata-flash-ud-q4kxl | конец strata-flash-ud-q4kxl | VRAM после стопа: 26/26 МБ
+=== ОЧЕРЕДЬ STRATA hostA конец 2026-11-25 07:12:24 ===

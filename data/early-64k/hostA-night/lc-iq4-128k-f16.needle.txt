@@ -1,0 +1,4 @@
+  needle 10%: OK | prompt=122560 pp=1060 tg=147.8 t=119s | '7413'
+  needle 50%: OK | prompt=122559 pp=487 tg=139.2 t=7s | 'Малахит.'
+  needle 90%: OK | prompt=122561 pp=474 tg=144.0 t=3s | 'Аркадий Свиридов.'
+needle: 3/3

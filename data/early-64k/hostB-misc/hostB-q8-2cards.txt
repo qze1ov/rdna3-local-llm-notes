@@ -1,0 +1,12 @@
+=== hostB Q8_0 НА 2 КАРТАХ (Vulkan1,Vulkan2, 64K) старт 2026-11-25 14:53:46 ===
+################ vk2-mistral24b-q8
+vk2-mistral24b-q8 | НЕ ЗАГРУЗИЛАСЬ: 0.00.100.285 E llama_model_load: error loading model: llama_model_loader: failed to load model from ~/models/Mistral-Small-3.1-24B-
+################ vk2-qwq32b-q8
+vk2-qwq32b-q8 | НЕ ЗАГРУЗИЛАСЬ: 0.00.035.418 E llama_model_load: error loading model: llama_model_loader: failed to load model from ~/models/Qwen_QwQ-32B-Q8_0.gguf
+################ vk2-ds32b-q8
+vk2-ds32b-q8 | после загрузки: VRAM 24536/24081M
+vk2-ds32b-q8 | строгий (16K/53K): short: finish=stop content='**Решение:**\n\n\\( 17 \\times 23 = 391 \\)\n\n**Ответ:**\n\n\\(\\boxed{391}\\)' reasoning='\n17 умножить на 23 можно разложить для удобства вычисления.\n\nСначала умножим 
+vk2-ds32b-q8 | после 53K: VRAM 24550/24302M | junction 63°C
+vk2-ds32b-q8 | code tg: 18.7 t/s | draft: None acc: None | result ok | pp=91t/s tg=16.7t/s | tools: 0/20 верно | tg ср 19.8 t/s | 622s
+vk2-ds32b-q8 | конец vk2-ds32b-q8 | файл удалён | VRAM 26/26M
+=== hostB Q8_0 НА 2 КАРТАХ конец 2026-11-25 15:09:13 ===

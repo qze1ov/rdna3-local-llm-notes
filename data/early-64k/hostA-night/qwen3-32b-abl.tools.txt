@@ -1,0 +1,5 @@
+tools: 16/20 верно | tg ср 28.4 t/s | 588s
+   FAIL: Покажи первые 20 строк файла /etc/hosts terminal {"command": "head -n 20 /etc/hosts", "timeout": 10}
+   FAIL: Прочитай строки 100-150 файла /var/log/s terminal {"command": "sed -n '100,150p' /var/log/syslog", "timeout": 30}
+   FAIL: Запусти nvidia-smi... ой, у меня AMD. По нет вызова
+   FAIL: Запусти nvidia-smi... ой, у меня AMD. По web_search {"query": "AMD GPU load monitoring command with 30s timeout", "limit": 30}

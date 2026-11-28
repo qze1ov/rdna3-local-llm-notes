@@ -1,0 +1,5 @@
+tools: 16/20 верно | tg ср 129.4 t/s | 36s
+   FAIL: Прочитай строки 100-150 файла /var/log/s terminal {"command": "sed -n '100,150p' /var/log/syslog"}
+   FAIL: Запусти nvidia-smi... ой, у меня AMD. По terminal {"command": "rocm-smi"}
+   FAIL: Прочитай строки 100-150 файла /var/log/s terminal {"command": "sed -n '100,150p' /var/log/syslog"}
+   FAIL: Запусти nvidia-smi... ой, у меня AMD. По terminal {"command": "timeout 30s rocm-smi"}

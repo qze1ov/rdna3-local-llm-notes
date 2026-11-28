@@ -1,0 +1,4 @@
+tools: 17/20 верно | tg ср 112.3 t/s | 45s
+   FAIL: Прочитай строки 100-150 файла /var/log/s terminal {"command": "sed -n '100,150p' /var/log/syslog"}
+   FAIL: Запусти nvidia-smi... ой, у меня AMD. По web_search {"query": "AMD GPU usage command linux"}
+   FAIL: Запусти nvidia-smi... ой, у меня AMD. По terminal {"command": "radeontop", "timeout": 30}

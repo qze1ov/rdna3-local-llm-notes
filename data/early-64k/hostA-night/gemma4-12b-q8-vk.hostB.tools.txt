@@ -1,0 +1,3 @@
+tools: 18/20 верно | tg ср 54.0 t/s | 73s
+   FAIL: Поищи 5 результатов по запросу RX 7900 X web_search {"query": "RX 7900 XTX ROCm benchmark"}
+   FAIL: Прочитай строки 100-150 файла /var/log/s terminal {"command": "sed -n '100,150p' /var/log/syslog"}

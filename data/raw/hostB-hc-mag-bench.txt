@@ -1,0 +1,38 @@
+  Active model    Qwen3.6 35B A3B (IQ2_S)
+VRAM: card0 23792 card1 26
+22:00:03 c1 median 36.74 [34.98, 37.09, 36.39, 38.48, 35.85, 37.47]
+22:00:05 prefill ~4096 1270.0 tok/s over 2797 tokens
+22:00:21 prefill ~32768 1369.7 tok/s over 21531 tokens
+{
+ "name": "mag",
+ "time": "2026-11-27T21:58:35",
+ "ttft_short_ms": 387.6,
+ "c1_decode": 36.74,
+ "c1_all": [
+  34.98,
+  37.09,
+  36.39,
+  38.48,
+  35.85,
+  37.47
+ ],
+ "prefill_4096": 1270.0,
+ "prefill_4096_tokens": 2797,
+ "prefill_32768": 1369.7,
+ "prefill_32768_tokens": 21531,
+ "ok": true,
+ "flags": []
+}
+Stopped local:qwen3.6-35b-a3b-iq3_xxs:7dc1eaba2b52.
+VRAM после stop: 15729
+name                         c1_decode  prefill_4096 prefill_32768 ttft_short_ms     startup_s  mem_peak_gib  flags
+vk                              207.32        2847.0        2900.7         166.9           5.0             -  
+hip                             138.94        3427.9        3406.3         112.3           4.1             -  
+vk                              196.55        2875.4        2855.3         157.5           4.0             -  
+rdna                            205.94        3308.6        2979.4          99.5           4.0             -  
+vk                              203.14        2898.1        2849.1         154.4           8.0             -  
+rdna0                           160.56        3501.6        3221.3          94.9           3.0             -  
+vk                               196.4        2888.8        2846.1         156.4           7.0             -  
+mag                              36.74        1270.0        1369.7         387.6             -             -  
+vk                              203.36        2820.3        2864.4         156.6           7.0             -  
+MAG_DONE

@@ -1,0 +1,4 @@
+=== Q8 tensor, c=1048576, YaRN x4, ~1M
+./long1m.sh: line 16: mem: command not found
+prompt=1032648 OK pp=279 t/s tg=46.0 t/s wall=3702s | 'Список содержит данные о расположении серверов (от 0 до 34026) в стойках (от 0 до 6) и их температур'
+L1M_DONE

@@ -1,0 +1,11 @@
+=== 500K: c=524288, YaRN x2, 17000 пунктов
+  needle 10%: OK | prompt=504860 pp=554 tg=61.2 t=911s | '7413'
+  needle 50%: OK | prompt=504859 pp=289 tg=63.7 t=8s | 'малахит'
+  needle 90%: OK | prompt=504861 pp=288 tg=70.7 t=8s | 'Аркадий Свиридов'
+needle: 3/3
+=== 1M: c=1048576, YaRN x4, 34000 пунктов
+  needle 10%: OK | prompt=1031860 pp=281 tg=45.6 t=3678s | '7413'
+  needle 50%: OK | prompt=1031859 pp=143 tg=47.4 t=15s | 'малахит'
+  needle 90%: OK | prompt=1031861 pp=142 tg=52.2 t=15s | 'Аркадий Свиридов'
+needle: 3/3
+NEEDLE_DONE

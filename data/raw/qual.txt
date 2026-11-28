@@ -1,0 +1,19 @@
+-rw-rw-r-- 1 user user   44877 Nov 28 09:29 HumanEval.jsonl.gz
+-rw-rw-r-- 1 user user 1377240 Nov 28 09:29 code.txt
+-rw-rw---- 1 user user 1290590 Aug 15  2016 wiki.test.raw
+Q8 wiki: Final estimate: PPL = 6.5407 +/- 0.11270
+UD-IQ3_XXS wiki: Mean KLD: 0.087938 ± 0.001627;99.0% KLD: 0.956809;Same top p: 87.520 ± 0.231 %;
+UD-Q3_K_XL wiki: Mean KLD: 0.043187 ± 0.000848;99.0% KLD: 0.472175;Same top p: 91.069 ± 0.200 %;
+UD-IQ4_XS wiki: Mean KLD: 0.032564 ± 0.000563;99.0% KLD: 0.338853;Same top p: 91.892 ± 0.191 %;
+UD-Q4_K_XL wiki: Mean KLD: 0.012571 ± 0.000298;99.0% KLD: 0.140668;Same top p: 95.132 ± 0.151 %;
+Q8 code: Final estimate: PPL = 1.6889 +/- 0.01983
+UD-IQ3_XXS code: Mean KLD: 0.058711 ± 0.001843;99.0% KLD: 0.953754;Same top p: 95.676 ± 0.142 %;
+UD-Q3_K_XL code: Mean KLD: 0.027023 ± 0.000962;99.0% KLD: 0.437549;Same top p: 97.054 ± 0.118 %;
+UD-IQ4_XS code: Mean KLD: 0.022326 ± 0.000865;99.0% KLD: 0.355592;Same top p: 97.466 ± 0.110 %;
+UD-Q4_K_XL code: Mean KLD: 0.008999 ± 0.000506;99.0% KLD: 0.132497;Same top p: 98.319 ± 0.090 %;
+HE UD-IQ3_XXS: pass@1 157/164 = 95.7% | токенов 38670, 184 с
+HE UD-Q3_K_XL: pass@1 156/164 = 95.1% | токенов 39657, 191 с
+HE UD-IQ4_XS: pass@1 161/164 = 98.2% | токенов 38788, 188 с
+HE UD-Q4_K_XL: pass@1 158/164 = 96.3% | токенов 40140, 195 с
+HE Q8_0: pass@1 158/164 = 96.3% | токенов 39636, 174 с
+QUAL_DONE

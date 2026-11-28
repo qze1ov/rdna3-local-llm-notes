@@ -1,0 +1,52 @@
+=== STRATA старт 2026-11-24 23:30:34 — Flash-Next GSQ-RCO IQ3_S, 128K, --gpu 0,1 (обе карты), драфтинг auto ===
+до старта: VRAM 26/26 МБ, RAM занято 2094 МБ, лимит мощности 305/261 Вт
+хвост лога запуска:
+    Strata is serving.
+      This computer  http://127.0.0.1:8081/v1
+      Anthropic apps http://127.0.0.1:8081   (Claude Code: ANTHROPIC_BASE_URL, no /v1 at the end)
+      Engine log     ~/.local/state/strata/launch/iq3_s-128k.engine.log   (follow it: strata logs --follow)
+    [!] DFlash2 answers one request at a time, so Strata set this model to one request at a time.
+      Watch it:    strata monitor --url http://127.0.0.1:8081
+      Connect an app:  strata connect opencode      Stop:  strata launch --stop
+      To keep these settings for next time, add --save-preset NAME.
+сервер поднялся: model=qwen3.8-flash-next-iq3_s, ключ не нужен, загрузка 30 с
+после загрузки: VRAM 24057/23977 МБ, RAM +51493 МБ
+--- строгая проверка (16K/53K, без кэша):
+  short: finish=stop content='391' reasoning='We need answer user in Russian? User asks: "Сколько будет 17*23? Ответь одним числом." Need respond one number. Calculat' tg=76.4
+  prompt=16053 OK gen=1042
+  prompt=52953 OK gen=571
+--- скорость (stream):
+  код (переписать 25 функций): prompt=1748 чтение 1.9s (~910 ток/с) | генерация 1789 ток за 14.2s = 125.9 ток/с | результат ok
+  чат (короткий вопрос): prompt=81 чтение 0.6s (~126 ток/с) | генерация 351 ток за 7.5s = 46.5 ток/с
+  длинный ~16K: prompt=16061 чтение 4.5s (~3550 ток/с) | генерация 262 ток за 4.1s = 63.2 ток/с | 69: да
+  длинный ~53K: prompt=52963 чтение 11.9s (~4434 ток/с) | генерация 548 ток за 8.4s = 65.2 ток/с | 69: да
+  длинный ~100K: prompt=102260 чтение 22.1s (~4631 ток/с) | генерация 471 ток за 7.9s = 59.5 ток/с | 69: да
+  VRAM 24067/23986 МБ, RAM +53724 МБ, junction 69°C
+--- иголка ~122K (3 факта на 10/50/90%):
+    needle 10%: OK | prompt=122602 pp=4656 tg=77.2 t=27s | '7413'
+    needle 50%: OK | prompt=122601 pp=2007 tg=58.4 t=6s | 'малахит'
+    needle 90%: OK | prompt=122603 pp=2006 tg=57.4 t=5s | 'Аркадий Свиридов'
+  needle: 3/3
+  VRAM после 122K: 24069/23988 МБ, RAM +53988 МБ, junction 73°C
+--- инструменты (tooltest, 2 прогона):
+  tools: 20/20 верно | tg ср 95.9 t/s | 47s
+--- из лога движка (скорость/кэш экспертов):
+  strata serve: conversation cache: parked 645 tokens in 21.0 ms; parked=4 bytes=984004904 evictions=23 snapshot_bytes=246084960 reused_kv_bytes=0
+  strata serve: prompt 606 tokens = 0 reused + 606 read in 928 ms (653.4 tok/s), 323 generated in 4418 ms (73.1 tok/s), drafts accepted 195 of 359, 1 checkpoints
+  strata serve: decode expert cache hit rate: 99.4% (232140 hits / 233623 lookups); 137 more read by the GPU over PCIe or from another GPU (0.1% of all 233760 routed)
+  strata serve: conversation cache: parked 928 tokens in 21.5 ms; parked=4 bytes=987877992 evictions=24 snapshot_bytes=250071832 reused_kv_bytes=0
+  strata serve: prompt 589 tokens = 0 reused + 589 read in 928 ms (634.9 tok/s), 134 generated in 1332 ms (100.6 tok/s), drafts accepted 98 of 145, 1 checkpoints
+  strata serve: decode expert cache hit rate: 99.3% (86161 hits / 86788 lookups); 92 more read by the GPU over PCIe or from another GPU (0.1% of all 86880 routed)
+  strata serve: conversation cache: parked 722 tokens in 21.0 ms; parked=4 bytes=989129072 evictions=25 snapshot_bytes=247165472 reused_kv_bytes=0
+  strata serve: prompt 602 tokens = 0 reused + 602 read in 932 ms (646.0 tok/s), 119 generated in 1676 ms (71.0 tok/s), drafts accepted 70 of 132, 1 checkpoints
+  strata serve: decode expert cache hit rate: 99.4% (86291 hits / 86823 lookups); 57 more read by the GPU over PCIe or from another GPU (0.1% of all 86880 routed)
+  strata serve: conversation cache: parked 720 tokens in 21.0 ms; parked=4 bytes=990437136 evictions=26 snapshot_bytes=247114872 reused_kv_bytes=0
+  strata serve: prompt 613 tokens = 0 reused + 613 read in 936 ms (654.8 tok/s), 229 generated in 2563 ms (89.4 tok/s), drafts accepted 157 of 237, 1 checkpoints
+  strata serve: decode expert cache hit rate: 99.4% (147284 hits / 148225 lookups); 95 more read by the GPU over PCIe or from another GPU (0.1% of all 148320 routed)
+  strata serve: conversation cache: parked 841 tokens in 21.4 ms; parked=4 bytes=993223752 evictions=27 snapshot_bytes=248871576 reused_kv_bytes=0
+  strata serve: prompt 589 tokens = 0 reused + 589 read in 933 ms (631.3 tok/s), 89 generated in 837 ms (106.3 tok/s), drafts accepted 66 of 90, 1 checkpoints
+  strata serve: decode expert cache hit rate: 99.1% (53660 hits / 54163 lookups); 77 more read by the GPU over PCIe or from another GPU (0.1% of all 54240 routed)
+--- strata status:
+  iq3_s-128k: ready at http://127.0.0.1:8081
+VRAM после остановки: 26/26 МБ
+=== STRATA конец 2026-11-24 23:34:45 ===

@@ -1,0 +1,33 @@
+ggml_cuda_init: found 2 ROCm devices (Total VRAM: 49120 MiB):
+  Device 0: AMD Radeon RX 7900 XTX, gfx1100 (0x1100), VMM: no, Wave Size: 32, VRAM: 24560 MiB
+  Device 1: AMD Radeon RX 7900 XTX, gfx1100 (0x1100), VMM: no, Wave Size: 32, VRAM: 24560 MiB
+Available devices:
+  ROCm0: AMD Radeon RX 7900 XTX (24560 MiB, 24524 MiB free)
+  ROCm1: AMD Radeon RX 7900 XTX (24560 MiB, 24524 MiB free)
+ggml_cuda_init: found 2 ROCm devices (Total VRAM: 49120 MiB):
+  Device 0: AMD Radeon RX 7900 XTX, gfx1100 (0x1100), VMM: no, Wave Size: 32, VRAM: 24560 MiB
+  Device 1: AMD Radeon RX 7900 XTX, gfx1100 (0x1100), VMM: no, Wave Size: 32, VRAM: 24560 MiB
+| model                          |       size |     params | backend    | ngl | type_k | type_v |  fa | dev          |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -----: | -----: | --: | ------------ | --------------: | -------------------: |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 |   1 | ROCm0        |           pp512 |     3351.11 ± 188.92 |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 |   1 | ROCm0        |          pp4096 |      3665.76 ± 31.99 |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 |   1 | ROCm0        |           tg128 |        114.63 ± 0.03 |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 |   1 | ROCm0        |  pp512 @ d16384 |      2598.22 ± 23.09 |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 |   1 | ROCm0        | pp4096 @ d16384 |       2442.51 ± 6.01 |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 |   1 | ROCm0        |  tg128 @ d16384 |        108.40 ± 0.78 |
+
+build: 212c547fe (12652)
+ggml_cuda_init: found 2 ROCm devices (Total VRAM: 49120 MiB):
+  Device 0: AMD Radeon RX 7900 XTX, gfx1100 (0x1100), VMM: no, Wave Size: 32, VRAM: 24560 MiB
+  Device 1: AMD Radeon RX 7900 XTX, gfx1100 (0x1100), VMM: no, Wave Size: 32, VRAM: 24560 MiB
+| model                          |       size |     params | backend    | ngl | type_k | type_v |  fa | dev          |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -----: | -----: | --: | ------------ | --------------: | -------------------: |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 |   1 | ROCm0/ROCm1  |           pp512 |       3367.93 ± 3.86 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 |   1 | ROCm0/ROCm1  |          pp4096 |     6014.27 ± 144.54 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 |   1 | ROCm0/ROCm1  |           tg128 |         76.03 ± 0.26 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 |   1 | ROCm0/ROCm1  |  pp512 @ d16384 |       2510.86 ± 8.93 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 |   1 | ROCm0/ROCm1  | pp4096 @ d16384 |       4186.92 ± 6.91 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 |   1 | ROCm0/ROCm1  |  tg128 @ d16384 |         72.07 ± 0.17 |
+
+build: 212c547fe (12652)
+BASE_DONE

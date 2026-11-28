@@ -1,0 +1,13 @@
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |    4096 |     2048 |   q8_0 |   q8_0 |   1 | ROCm0        |          pp4096 |      4657.77 ± 34.68 |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |    4096 |     2048 |   q8_0 |   q8_0 |   1 | ROCm0        |           tg128 |        114.69 ± 0.05 |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |    4096 |     2048 |   q8_0 |   q8_0 |   1 | ROCm0        | pp4096 @ d16384 |       3054.00 ± 1.45 |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |    4096 |     2048 |   q8_0 |   q8_0 |   1 | ROCm0        |  tg128 @ d16384 |        108.67 ± 0.31 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |    4096 |     2048 |   q8_0 |   q8_0 |   1 | ROCm0/ROCm1  |          pp4096 |       5420.48 ± 5.41 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |    4096 |     2048 |   q8_0 |   q8_0 |   1 | ROCm0/ROCm1  |           tg128 |         76.26 ± 0.40 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |    4096 |     2048 |   q8_0 |   q8_0 |   1 | ROCm0/ROCm1  | pp4096 @ d16384 |       3674.55 ± 0.12 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |    4096 |     2048 |   q8_0 |   q8_0 |   1 | ROCm0/ROCm1  |  tg128 @ d16384 |         72.10 ± 0.23 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |    4096 |     2048 |   q8_0 |   q8_0 | tensor |   1 | ROCm0/ROCm1  |          pp4096 |       4804.83 ± 5.61 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |    4096 |     2048 |   q8_0 |   q8_0 | tensor |   1 | ROCm0/ROCm1  |           tg128 |         91.89 ± 0.53 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |    4096 |     2048 |   q8_0 |   q8_0 | tensor |   1 | ROCm0/ROCm1  | pp4096 @ d16384 |       3798.08 ± 0.10 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |    4096 |     2048 |   q8_0 |   q8_0 | tensor |   1 | ROCm0/ROCm1  |  tg128 @ d16384 |         88.25 ± 1.90 |
+STOCK_DONE

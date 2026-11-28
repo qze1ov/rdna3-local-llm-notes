@@ -1,0 +1,43 @@
+ggml_cuda_init: found 2 ROCm devices (Total VRAM: 49120 MiB):
+  Device 0: AMD Radeon RX 7900 XTX, gfx1100 (0x1100), VMM: yes, Wave Size: 32, VRAM: 24560 MiB
+  Device 1: AMD Radeon RX 7900 XTX, gfx1100 (0x1100), VMM: yes, Wave Size: 32, VRAM: 24560 MiB
+| model                          |       size |     params | backend    | ngl | type_k | type_v |  fa | dev          |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -----: | -----: | --: | ------------ | --------------: | -------------------: |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 |   1 | ROCm0        |           pp512 |     3261.99 ± 103.44 |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 |   1 | ROCm0        |          pp4096 |       2986.13 ± 6.88 |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 |   1 | ROCm0        |           tg128 |        161.79 ± 0.22 |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 |   1 | ROCm0        |  pp512 @ d16384 |       1879.32 ± 5.61 |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 |   1 | ROCm0        | pp4096 @ d16384 |       1783.01 ± 3.23 |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 |   1 | ROCm0        |  tg128 @ d16384 |        151.97 ± 0.88 |
+Warning: Resource leak detected by SharedSignalPool, 2 Signals leaked.
+
+build: af7a57ba8 (12616)
+ggml_cuda_init: found 2 ROCm devices (Total VRAM: 49120 MiB):
+  Device 0: AMD Radeon RX 7900 XTX, gfx1100 (0x1100), VMM: yes, Wave Size: 32, VRAM: 24560 MiB
+  Device 1: AMD Radeon RX 7900 XTX, gfx1100 (0x1100), VMM: yes, Wave Size: 32, VRAM: 24560 MiB
+| model                          |       size |     params | backend    | ngl | type_k | type_v |  fa | dev          |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -----: | -----: | --: | ------------ | --------------: | -------------------: |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 |   1 | ROCm0/ROCm1  |           pp512 |      3146.74 ± 15.81 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 |   1 | ROCm0/ROCm1  |          pp4096 |       2880.44 ± 6.24 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 |   1 | ROCm0/ROCm1  |           tg128 |        111.39 ± 0.17 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 |   1 | ROCm0/ROCm1  |  pp512 @ d16384 |       1873.14 ± 8.10 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 |   1 | ROCm0/ROCm1  | pp4096 @ d16384 |       1765.72 ± 2.46 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 |   1 | ROCm0/ROCm1  |  tg128 @ d16384 |        105.33 ± 0.21 |
+Warning: Resource leak detected by SharedSignalPool, 4 Signals leaked.
+
+build: af7a57ba8 (12616)
+ggml_cuda_init: found 2 ROCm devices (Total VRAM: 49120 MiB):
+  Device 0: AMD Radeon RX 7900 XTX, gfx1100 (0x1100), VMM: yes, Wave Size: 32, VRAM: 24560 MiB
+  Device 1: AMD Radeon RX 7900 XTX, gfx1100 (0x1100), VMM: yes, Wave Size: 32, VRAM: 24560 MiB
+| model                          |       size |     params | backend    | ngl | type_k | type_v |     sm |  fa | dev          |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | -----: | -----: | -----: | --: | ------------ | --------------: | -------------------: |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 | tensor |   1 | ROCm0/ROCm1  |           pp512 |     4271.72 ± 138.10 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 | tensor |   1 | ROCm0/ROCm1  |          pp4096 |      3908.39 ± 21.64 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 | tensor |   1 | ROCm0/ROCm1  |           tg128 |        148.79 ± 1.19 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 | tensor |   1 | ROCm0/ROCm1  |  pp512 @ d16384 |     2624.84 ± 166.30 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 | tensor |   1 | ROCm0/ROCm1  | pp4096 @ d16384 |      2607.79 ± 14.62 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |   q8_0 |   q8_0 | tensor |   1 | ROCm0/ROCm1  |  tg128 @ d16384 |        146.90 ± 3.15 |
+Warning: Resource leak detected by SharedSignalPool, 4 Signals leaked.
+
+build: af7a57ba8 (12616)
+RDNA_DONE

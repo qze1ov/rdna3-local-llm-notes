@@ -1,0 +1,22 @@
+total 99458000
+drwxrwxr-x 2 user user        4096 Nov 27 20:04 .
+drwxrwxr-x 3 user user        4096 Nov 27 20:03 ..
+-rw-rw-r-- 1 user user     9429984 Nov 27 20:03 GLM-5.3-Flash-UD-IQ2_XXS-00001-of-00004.gguf
+-rw-rw-r-- 1 user user 49896298080 Nov 27 22:04 GLM-5.3-Flash-UD-IQ2_XXS-00002-of-00004.gguf
+-rw-rw-r-- 1 user user 49248507840 Nov 27 22:35 GLM-5.3-Flash-UD-IQ2_XXS-00003-of-00004.gguf
+-rw-rw-r-- 1 user user  2690716000 Nov 27 20:17 GLM-5.3-Flash-UD-IQ2_XXS-00004-of-00004.gguf
+95G	~/models/llms/glm-5.3-flash/UD-IQ2_XXS
+=== отсев (r=1, грубо): 2 карты tensor + кэш экспертов 4 ГБ
+-- ncmoe 22
+awk: cmd. line:1: (FILENAME=- FNR=1) fatal: attempt to access field -1
+Mem:              60           2          48           0          10          58
+-- ncmoe 26
+          pp4096          344.61 ± 0.00 
+           tg128            9.96 ± 0.00 
+Mem:              60           2          57           0           1          58
+-- ncmoe 30
+awk: cmd. line:1: (FILENAME=- FNR=1) fatal: attempt to access field -1
+Mem:              60           1          58           0           0          58
+-- ncmoe 34
+Mem:              60           2          58           0           0          58
+SWEEP_DONE

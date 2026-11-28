@@ -1,0 +1,26 @@
+== MMB_RDNA3=0 ub=512 IQ3 1 карта
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |    4096 |   q8_0 |   q8_0 |   1 | ROCm0        |          pp4096 |       3734.55 ± 3.34 |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |    4096 |   q8_0 |   q8_0 |   1 | ROCm0        |           tg128 |        161.12 ± 0.33 |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |    4096 |   q8_0 |   q8_0 |   1 | ROCm0        | pp4096 @ d16384 |       2019.18 ± 3.33 |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |    4096 |   q8_0 |   q8_0 |   1 | ROCm0        |  tg128 @ d16384 |        151.93 ± 0.82 |
+== MMB_RDNA3=0 ub=2048 IQ3 1 карта
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |    4096 |     2048 |   q8_0 |   q8_0 |   1 | ROCm0        |          pp4096 |      4621.53 ± 19.99 |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |    4096 |     2048 |   q8_0 |   q8_0 |   1 | ROCm0        |           tg128 |        160.91 ± 0.55 |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |    4096 |     2048 |   q8_0 |   q8_0 |   1 | ROCm0        | pp4096 @ d16384 |       2493.24 ± 9.17 |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |    4096 |     2048 |   q8_0 |   q8_0 |   1 | ROCm0        |  tg128 @ d16384 |        151.72 ± 0.77 |
+== MMB_RDNA3=0 ub=4096 IQ3 1 карта
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |    4096 |     4096 |   q8_0 |   q8_0 |   1 | ROCm0        |          pp4096 |       4645.91 ± 7.92 |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |    4096 |     4096 |   q8_0 |   q8_0 |   1 | ROCm0        |           tg128 |        160.77 ± 0.54 |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |    4096 |     4096 |   q8_0 |   q8_0 |   1 | ROCm0        | pp4096 @ d16384 |      2544.81 ± 10.83 |
+| qwen35moe 35B.A3B IQ3_XXS - 3.0625 bpw |  12.29 GiB |    34.66 B | ROCm       | 999 |    4096 |     4096 |   q8_0 |   q8_0 |   1 | ROCm0        |  tg128 @ d16384 |        151.53 ± 0.68 |
+== Q8 tensor MMB_RDNA3=0 ub2048
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |    4096 |     2048 |   q8_0 |   q8_0 | tensor |   1 | ROCm0/ROCm1  |          pp4096 |       5561.63 ± 2.71 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |    4096 |     2048 |   q8_0 |   q8_0 | tensor |   1 | ROCm0/ROCm1  |           tg128 |        148.00 ± 3.04 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |    4096 |     2048 |   q8_0 |   q8_0 | tensor |   1 | ROCm0/ROCm1  | pp4096 @ d16384 |      3627.94 ± 22.28 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |    4096 |     2048 |   q8_0 |   q8_0 | tensor |   1 | ROCm0/ROCm1  |  tg128 @ d16384 |        146.28 ± 3.78 |
+== Q8 layer MMB_RDNA3=0 ub2048
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |    4096 |     2048 |   q8_0 |   q8_0 |   1 | ROCm0/ROCm1  |          pp4096 |       3720.65 ± 3.56 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |    4096 |     2048 |   q8_0 |   q8_0 |   1 | ROCm0/ROCm1  |           tg128 |        111.35 ± 0.04 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |    4096 |     2048 |   q8_0 |   q8_0 |   1 | ROCm0/ROCm1  | pp4096 @ d16384 |       2223.55 ± 3.63 |
+| qwen35moe 35B.A3B Q8_0         |  34.36 GiB |    34.66 B | ROCm       | 999 |    4096 |     2048 |   q8_0 |   q8_0 |   1 | ROCm0/ROCm1  |  tg128 @ d16384 |        105.07 ± 0.19 |
+COMBO_DONE

@@ -1,0 +1,55 @@
+Models on this computer
+MODEL                       QUANT             SIZE     SPEED       CONTEXT     SOURCE  STATUS    MODEL ID
+GLM 5.3 Flash               2-bit UD-IQ2_XXS  102 GB   ~14 tok/s   128K of 1M  folder  Unloaded  local:glm-5.3-flash-iq2_xxs:a62decd23992
+Assessment: Complete - 39 of 39 models assessed
+ID=local:glm-5.3-flash-iq2_xxs:a62decd23992
+Drafter for local:glm-5.3-flash-iq2_xxs:a62decd23992: Magnitude MTP for GLM-5.3 Flash.
+GLM 5.3 Flash (UD-IQ2_XXS)
+  Model ID                     local:glm-5.3-flash-iq2_xxs:a62decd23992
+  Quant                        2-bit UD-IQ2_XXS
+  Size                         102 GB
+  Source                       llms · ~/models/llms
+  Variant of                   GLM-5.3 Flash (glm-5.3-flash:gguf:iq2)
+  Drafter                      Magnitude MTP for GLM-5.3 Flash
+  License                      mit
+  Files                        On this computer, managed outside Magnitude
+  Runtime                      Unloaded
+  Memory                       39.6 GB
+  Speed                        ~11 tok/s
+  Experts this machine allows  5%, the rest in system memory as it allows (51.3 GB cached), else read from disk
+  Expert floor                 0%
+  Speed at the floor           ~11 tok/s
+  Breakdown                    Weights 20.8 GB · 256K context 5.5 GB · Overhead 13.3 GB (full 1M doesn’t fit)
+  Context                      256K of 1M
+
+Placement - Streams from RAM
+  GPU                6.9 GB
+  RAM                56.2 GB
+  Streamed from SSD  38.8 GB
+
+Estimated decode speed
+  25K context            ~11 tok/s
+  50K context            ~11 tok/s
+  75K context            ~11 tok/s
+  256K context (served)  ~11 tok/s
+
+DRAFTER                            SIZE              VERDICT      NOTE                                     USE
+* Magnitude MTP for GLM-5.3 Flash  0 B, no download  Works · MTP  Recommended · Trained for GLM-5.3 Flash  glm-5.3-flash:gguf:iq2
+  None                             —                 —            Run without a drafter                    none
+
+Change: magnitude models drafter local:glm-5.3-flash-iq2_xxs:a62decd23992 <auto | none | drafter>
+Load requested for local:glm-5.3-flash-iq2_xxs:a62decd23992.
+Check progress: magnitude models show local:glm-5.3-flash-iq2_xxs:a62decd23992
+  Active model    None
+VRAM: card0 26 card1 26
+Mem:              60           2          10           0          48          57
+ "error": "<HTTPError 409: 'Conflict'>",
+loop6             0.00         0.00         0.00         0.00          0          0          0
+nvme0n1         209.56        20.60         3.33         0.00    2771279     447321          0
+
+
+local:glm-5.3-flash-iq2_xxs:a62decd23992 wasn't running.
+name                         c1_decode  prefill_4096 prefill_32768 ttft_short_ms     startup_s  mem_peak_gib  flags
+glm-nc30                          5.12          None             -      113588.6          43.4             -  REQ_FAIL
+mag-glm                              -             -             -             -             -             -  REQ_FAIL
+MAGGLM_DONE

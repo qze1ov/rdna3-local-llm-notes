@@ -1,0 +1,11 @@
+[11:42:24] PR head 83d40be09 2026-11-11, база 4ed88da2e 2026-11-10
+[11:42:24] сборка pr 83d40be09
+[11:44:02] собрано
+[11:44:32] VRAM до старта: 26/26 МБ
+[11:51:10] SWEEP pr (83d40be09): 6K:ok 8K:BAD(no-stop,no69) 11K:ok 13K:ok 15K:BAD(no-stop,no69) 17K:ok 19K:ok 21K:ok 23K:ok 25K:ok 27K:ok 29K:ok 31K:ok 33K:ok 36K:ok 38K:ok 40K:BAD(no-stop,no69) 42K:ok 44K:ok 47K:ok 49K:ok 51K:ok 53K:ok 55K:ok 57K:ok 60K:ok 62K:ERR 62K:ok 64K:BAD(no-stop,no69) 
+[11:51:10] BAD: 4 из 29
+[11:51:10] скорость (1 карта, FA on):
+| qwen35moe 35B.A3B Q4_K - Medium |  20.81 GiB |    34.66 B | ROCm       |  99 |   1 | ROCm0        |          pp4096 |       3634.84 ± 5.33 |
+| qwen35moe 35B.A3B Q4_K - Medium |  20.81 GiB |    34.66 B | ROCm       |  99 |   1 | ROCm0        |         pp32768 |       2722.41 ± 5.79 |
+| qwen35moe 35B.A3B Q4_K - Medium |  20.81 GiB |    34.66 B | ROCm       |  99 |   1 | ROCm0        |           tg128 |        110.96 ± 0.04 |
+PR_DONE_pr

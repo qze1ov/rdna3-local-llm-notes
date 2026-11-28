@@ -1,0 +1,14 @@
+done strata: "2026-11-28T09:16:15",  "startup_s": 24.0,  "ttft_short_ms": 525.1,  "c1_decode": 74.72,  "c1_all": [   82.56,   70.51,   71.34,   78.49,   76.97,   72.46  ],  "prefill_4096": 1455.7,  "prefill_4096_t
+done fn-nc36:  "2026-11-28T09:17:33",  "startup_s": 48.1,  "ttft_short_ms": 296.0,  "c1_decode": 54.67,  "c1_all": [   53.4,   53.88,   56.09,   57.82,   52.59,   55.47  ],  "prefill_4096": 1054.7,  "prefill_4096_t
+done strata: "2026-11-28T09:19:41",  "startup_s": 26.0,  "ttft_short_ms": 528.7,  "c1_decode": 73.86,  "c1_all": [   81.07,   71.19,   72.15,   75.49,   78.45,   72.24  ],  "prefill_4096": 1455.2,  "prefill_4096_t
+done fn-nc36-amtp: : "2026-11-28T09:21:04",  "startup_s": 51.1,  "ttft_short_ms": 531.5,  "c1_decode": 64.36,  "c1_all": [   67.39,   63.93,   59.06,   64.8,   68.02,   62.22  ],  "prefill_4096": 863.1,  "prefill_4096_t
+done strata:  "2026-11-28T09:23:13",  "startup_s": 25.0,  "ttft_short_ms": 533.4,  "c1_decode": 73.2,  "c1_all": [   68.39,   70.78,   69.61,   77.35,   79.57,   75.62  ],  "prefill_4096": 1460.7,  "prefill_4096_t
+QUEUE_DONE strata fn-nc36 strata fn-nc36-amtp strata
+name                         c1_decode  prefill_4096 prefill_32768 ttft_short_ms     startup_s  mem_peak_gib  flags
+strata                           74.72        1455.7        3297.8         525.1          24.0             -  
+fn-nc36                          54.67        1054.7        1457.3         296.0          48.1             -  
+strata                           73.86        1455.2        3310.2         528.7          26.0             -  
+fn-nc36-amtp                     64.36         863.1        1248.3         531.5          51.1             -  
+strata                            73.2        1460.7        3349.2         533.4          25.0             -  
+макс. хотспот: 83 C
+FNM_DONE

@@ -1,0 +1,3 @@
+== pr (thinking off)
+gpu0 r1 7K:ok gpu0 r1 15K:ok gpu0 r1 41K:ok gpu0 r1 63K:ERR gpu0 r1 11K:ok gpu0 r1 30K:ok gpu0 r1 52K:ok gpu0 r2 7K:ok gpu0 r2 15K:ok gpu0 r2 41K:ok gpu0 r2 63K:ERR gpu0 r2 11K:ok gpu0 r2 30K:ok gpu0 r2 52K:ok gpu1 r1 7K:ok gpu1 r1 15K:ok gpu1 r1 41K:ok gpu1 r1 63K:ERR gpu1 r1 11K:ok gpu1 r1 30K:ok gpu1 r1 52K:ok gpu1 r2 7K:ok gpu1 r2 15K:ok gpu1 r2 41K:ok gpu1 r2 63K:ERR gpu1 r2 11K:ok gpu1 r2 30K:ok gpu1 r2 52K:ok 
+RR_DONE

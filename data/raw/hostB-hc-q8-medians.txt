@@ -1,0 +1,24 @@
+done q8-vk: "2026-11-28T09:16:15",  "startup_s": 17.0,  "ttft_short_ms": 155.6,  "c1_decode": 85.46,  "c1_all": [   85.45,   85.42,   85.47,   85.39,   85.54,   85.48  ],  "prefill_4096": 3256.4,  "prefill_4096_t
+done q8-hip-layer:  "2026-11-28T09:17:15",  "startup_s": 6.1,  "ttft_short_ms": 125.6,  "c1_decode": 74.02,  "c1_all": [   73.85,   73.91,   74.08,   73.99,   74.24,   74.04  ],  "prefill_4096": 3360.1,  "prefill_4096_t
+done q8-vk: : "2026-11-28T09:18:08",  "startup_s": 7.2,  "ttft_short_ms": 154.6,  "c1_decode": 85.06,  "c1_all": [   85.1,   84.99,   85.09,   85.01,   85.11,   85.04  ],  "prefill_4096": 3286.5,  "prefill_4096_t
+done q8-hip-tens: : "2026-11-28T09:18:59",  "startup_s": 7.2,  "ttft_short_ms": 253.1,  "c1_decode": 92.21,  "c1_all": [   92.23,   92.19,   91.87,   92.6,   92.98,   91.18  ],  "prefill_4096": 3302.3,  "prefill_4096_t
+done q8-vk: : "2026-11-28T09:19:47",  "startup_s": 7.2,  "ttft_short_ms": 153.9,  "c1_decode": 84.94,  "c1_all": [   85.05,   84.9,   84.95,   84.92,   85.11,   84.92  ],  "prefill_4096": 3303.1,  "prefill_4096_t
+done q8-rd-tens: 1-28T09:20:38",  "startup_s": 22.2,  "ttft_short_ms": 140.6,  "c1_decode": 151.65,  "c1_all": [   151.17,   150.97,   152.14,   149.59,   153.08,   152.83  ],  "prefill_4096": 3343.7,  "prefill_4096_t
+done q8-vk:  "2026-11-28T09:21:29",  "startup_s": 17.0,  "ttft_short_ms": 154.1,  "c1_decode": 84.78,  "c1_all": [   84.82,   84.75,   84.76,   84.77,   84.83,   84.8  ],  "prefill_4096": 3298.4,  "prefill_4096_t
+done q8-rd-tens-mtp: 1-28T09:22:30",  "startup_s": 23.2,  "ttft_short_ms": 142.0,  "c1_decode": 217.98,  "c1_all": [   268.85,   239.64,   187.16,   196.32,   252.97,   185.17  ],  "prefill_4096": 3083.8,  "prefill_4096_t
+done q8-vk-mtp: 11-28T09:23:16",  "startup_s": 19.0,  "ttft_short_ms": 179.3,  "c1_decode": 119.76,  "c1_all": [   149.75,   129.08,   99.36,   110.44,   160.97,   103.11  ],  "prefill_4096": 2836.8,  "prefill_4096_t
+done q8-vk:  "2026-11-28T09:24:10",  "startup_s": 7.3,  "ttft_short_ms": 152.5,  "c1_decode": 84.98,  "c1_all": [   85.03,   84.92,   84.96,   84.95,   85.07,   85.01  ],  "prefill_4096": 3295.1,  "prefill_4096_t
+QUEUE_DONE q8-vk q8-hip-layer q8-vk q8-hip-tens q8-vk q8-rd-tens q8-vk q8-rd-tens-mtp q8-vk-mtp q8-vk
+name                         c1_decode  prefill_4096 prefill_32768 ttft_short_ms     startup_s  mem_peak_gib  flags
+q8-vk                            85.46        3256.4        4200.1         155.6          17.0             -  
+q8-hip-layer                     74.02        3360.1        5211.6         125.6           6.1             -  
+q8-vk                            85.06        3286.5        4147.1         154.6           7.2             -  
+q8-hip-tens                      92.21        3302.3        4096.4         253.1           7.2             -  
+q8-vk                            84.94        3303.1        4164.7         153.9           7.2             -  
+q8-rd-tens                      151.65        3343.7        4110.1         140.6          22.2             -  
+q8-vk                            84.78        3298.4        4155.8         154.1          17.0             -  
+q8-rd-tens-mtp                  217.98        3083.8        3695.2         142.0          23.2             -  
+q8-vk-mtp                       119.76        2836.8        3274.3         179.3          19.0             -  
+q8-vk                            84.98        3295.1        4145.1         152.5           7.3             -  
+макс. хотспот: 87 C
+Q8M_DONE

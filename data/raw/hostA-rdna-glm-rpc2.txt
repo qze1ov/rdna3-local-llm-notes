@@ -1,0 +1,13 @@
+== fit-auto: -fit on
+VRAM Host A 23311/23636; Host B 23209/23437 МБ; ОЗУ Host A 21 ГБ
+0.00.538.217 W common_params_fit_impl:   ends in a clean refusal rather than an allocator abort.
+2.58.510.805 E ggml_backend_cuda_buffer_type_alloc_buffer_usage: device 0: the movable-boundary slab was armed for this host-expert model but could not be created (the estimated work buffer does not f
+2.58.510.807 E moe_cache_disable_streaming: disabling the MoE expert cache and STREAMING the experts from the host (stock -ncmoe behaviour): the movable-boundary slab was armed but could not be create
+2.58.515.010 E ggml_backend_cuda_buffer_type_alloc_buffer_usage: device 1: the movable-boundary slab was armed for this host-expert model but could not be created (the estimated work buffer does not f
+  код (переписать 25 функций): prompt=1450 чтение 8.4s (~172 ток/с) | генерация 2756 ток за 248.7s = 11.1 ток/с | результат НЕВЕРНО
+  чат (короткий вопрос): prompt=41 чтение 1.0s (~39 ток/с) | генерация 261 ток за 24.1s = 10.8 ток/с
+  длинный ~16K: prompt=13326 чтение 65.7s (~203 ток/с) | генерация 206 ток за 19.5s = 10.6 ток/с | 69: да
+  длинный ~53K: prompt=43198 чтение 299.5s (~144 ток/с) | генерация 211 ток за 21.5s = 9.8 ток/с | 69: да
+VRAM Host A 22990/23979; Host B 23579/23220 МБ; ОЗУ Host A 25 ГБ
+GLMRPC2_DONE
+Terminated                 LD_LIBRARY_PATH=. GGML_CUDA_MMB_RDNA3=0 nohup ./ggml-rpc-server --host HOST_B_USB4_IP --port 50052 -d ROCm0,ROCm1 -c > ~/bench/rdna/rpc-server.log 2>&1 < /dev/null

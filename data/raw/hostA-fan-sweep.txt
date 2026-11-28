@@ -1,0 +1,31 @@
+Warning: The unit file, source configuration file or drop-ins of coolercontrold.service changed on disk. Run 'systemctl daemon-reload' to reload units.
+chan pct pwm rpm jct
+pwm3 40 102 1154 62/51/
+pwm3 50 127 1350 60/51/
+pwm3 60 153 1576 59/50/
+pwm3 70 178 1779 57/50/
+pwm3 80 204 1993 57/50/
+pwm3 85 216 2094 56/49/
+pwm3 90 229 2203 54/49/
+pwm3 95 242 2319 53/48/
+pwm3 100 255 2425 52/48/
+pwm4 40 102 1159 51/47/
+pwm4 50 127 1357 50/47/
+pwm4 60 153 1578 50/47/
+pwm4 70 178 1782 49/46/
+pwm4 80 204 1995 49/46/
+pwm4 85 216 2096 49/46/
+pwm4 90 229 2216 49/45/
+pwm4 95 242 2325 48/45/
+pwm4 100 255 2423 48/44/
+pwm5 40 102 1149 48/44/
+pwm5 50 127 1364 47/44/
+pwm5 60 153 1587 47/43/
+pwm5 70 178 1788 47/43/
+pwm5 80 204 2009 47/43/
+pwm5 85 216 2104 46/43/
+pwm5 90 229 2214 46/42/
+pwm5 95 242 2317 46/42/
+pwm5 100 255 2425 45/42/
+Warning: The unit file, source configuration file or drop-ins of coolercontrold.service changed on disk. Run 'systemctl daemon-reload' to reload units.
+CoolerControl: active

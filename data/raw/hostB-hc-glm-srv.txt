@@ -1,0 +1,5 @@
+== glm-nc30: 22:41:54 healthy after 43.4 s 23:09:51 c1 median 5.12 [6.77, 5.15, 3.23, 7.13, 5.1, 4.67] 23:13:29 prefill ~4096 None tok/s over None tokens  "error": "URLError(ConnectionRefusedError(111, 'Connection refused'))", 
+0.29.460.164 W ggml_cuda_ar_pipeline_init: internal all-reduce is UNVERIFIED on gfx1100; GGML_CUDA_AR_ALLOW_NON_RDNA4 defaults to 1 -- proceeding (set =0 to fall back to the default path)
+0.29.460.166 W ggml_cuda_ar_pipeline_init: internal all-reduce is UNVERIFIED on gfx1100; GGML_CUDA_AR_ALLOW_NON_RDNA4 defaults to 1 -- proceeding (set =0 to fall back to the default path)
+0.42.832.280 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+Mem:              60          10          50           8           8          50

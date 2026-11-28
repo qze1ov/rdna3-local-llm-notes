@@ -1,0 +1,1 @@
+FULL base [] gpu1: 6K:ok 8K:ok 11K:ok 13K:ok 15K:ok 17K:ok 19K:ok 21K:ok 23K:ok 25K:ok 27K:ok 29K:ok 31K:ok 33K:ok 36K:ok 38K:ok 40K:ok 42K:ok 44K:ok 47K:ok 49K:ok 51K:ok 53K:ok 55K:ok 57K:ok 60K:ok 62K:ok 64K:ok 61K:ERR | BAD 0/29

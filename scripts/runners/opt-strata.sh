@@ -1,5 +1,5 @@
 #!/bin/bash
-# opt-strata.sh (ПК1): Strata Flash-Next IQ3_S 256K, 2 карты — флаги gfx1100 (rxr2) против контроля. bench.py, медианы.
+# opt-strata.sh (Host A): Strata Flash-Next IQ3_S 256K, 2 карты — флаги gfx1100 (rxr2) против контроля. bench.py, медианы.
 H=$HOME/bench/hc; cd $H
 SRC=$HOME/.local/state/strata/launch/iq3_s-256k.json
 python3 - <<'EOF'

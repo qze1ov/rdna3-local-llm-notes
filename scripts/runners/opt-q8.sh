@@ -1,5 +1,5 @@
 #!/bin/bash
-# opt-q8.sh (ПК2): Qwen3.6 Q8, 2 карты, rdna tensor, 128K — подбор MTP/ngram + новая rdna-boosts. bench.py + правка кода.
+# opt-q8.sh (Host B): Qwen3.6 Q8, 2 карты, rdna tensor, 128K — подбор MTP/ngram + новая rdna-boosts. bench.py + правка кода.
 H=$HOME/bench/hc; cd $H; L=$HOME/bench/opt
 for i in $(seq 1080); do [ -f $L/SFORK_BUILD_DONE ] && break; sleep 10; done   # ждём конца сборок (CPU)
 M=$HOME/models/llms/qwen3.6-35b-a3b

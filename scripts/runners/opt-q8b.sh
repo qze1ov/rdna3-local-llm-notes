@@ -1,7 +1,7 @@
 #!/bin/bash
-# opt-q8b.sh (ПК2): вторая волна — ngram-simple в комбинациях, повтор контроля; затем strictcheck лучшего.
+# opt-q8b.sh (Host B): вторая волна — ngram-simple в комбинациях, повтор контроля; затем strictcheck лучшего.
 H=$HOME/bench/hc; cd $H
-for P in $(pgrep -f opt-sfork.sh); do kill $P; done   # форк Strata собирается на ПК1
+for P in $(pgrep -f opt-sfork.sh); do kill $P; done   # форк Strata собирается на Host A
 for i in $(seq 1080); do grep -q OPT_Q8_DONE opt-q8.out && break; sleep 10; done
 M=$HOME/models/llms/qwen3.6-35b-a3b; OLD=$HOME/llama.cpp-rdna/bin
 mk(){ name=$1; shift

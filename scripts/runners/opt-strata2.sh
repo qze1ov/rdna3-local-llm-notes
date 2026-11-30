@@ -1,5 +1,5 @@
 #!/bin/bash
-# opt-strata2.sh (ПК1): Strata — декодные флаги по одному (+ правка кода). Контроль = рабочий профиль.
+# opt-strata2.sh (Host A): Strata — декодные флаги по одному (+ правка кода). Контроль = рабочий профиль.
 H=$HOME/bench/hc; cd $H
 python3 - <<'EOF'
 import json, copy

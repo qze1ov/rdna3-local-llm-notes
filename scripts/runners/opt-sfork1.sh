@@ -1,5 +1,5 @@
 #!/bin/bash
-# opt-sfork1.sh (ПК1): форк Strata на ОДНОЙ карте (как у автора) против Strata 0.1.68 на одной карте, 128K
+# opt-sfork1.sh (Host A): форк Strata на ОДНОЙ карте (как у автора) против Strata 0.1.68 на одной карте, 128K
 H=$HOME/bench/hc; cd $H
 for P in $(pgrep -f "opt-sfork-test.sh"); do kill $P; done; bash stop.sh
 python3 - <<'EOF'

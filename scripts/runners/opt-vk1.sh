@@ -1,5 +1,5 @@
 #!/bin/bash
-# opt-vk1.sh (ПК2): 1 карта Vulkan, Qwen3.6 UD-IQ4_XS + MTP n3 — с ngram-simple и без (пока качается Avalon)
+# opt-vk1.sh (Host B): 1 карта Vulkan, Qwen3.6 UD-IQ4_XS + MTP n3 — с ngram-simple и без (пока качается Avalon)
 H=$HOME/bench/hc; cd $H; M=$HOME/models/llms/qwen3.6-35b-a3b; V=$HOME/llama.cpp-vulkan/bin
 mk(){ name=$1; shift
 cat > launch-$name.sh <<EOF

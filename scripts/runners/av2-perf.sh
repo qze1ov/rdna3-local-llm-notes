@@ -1,5 +1,5 @@
 #!/bin/bash
-# av2-perf.sh (ПК2): Avalon на 2 картах — варианты режима двух карт, bench.py + правка кода, чередуя с контролем.
+# av2-perf.sh (Host B): Avalon на 2 картах — варианты режима двух карт, bench.py + правка кода, чередуя с контролем.
 H=$HOME/bench/hc; cd $H
 D=$HOME/models/llms/avalon; B=$HOME/Avalon/build/bin
 mk(){ name=$1; pre=$2; shift 2

@@ -1,0 +1,55 @@
+=== GGML_CUDA_MOE_SERVER_TEAM_ACTIVE=0  07:20:19 VRAM0 before=26
+health after 18s, idle busy=0
+[07:20:34] before short gen1024: busy=0 P=33W
+  done 13s prompt_n=63 gen=1024 tg=86.5
+  after 5..20s: [(0, 16), (0, 16), (0, 16), (0, 16)]
+[07:21:07] before prompt~4K: busy=0 P=16W
+  done 3s prompt_n=5304 gen=6 tg=29.8
+  after 5..20s: [(100, 110), (100, 110), (100, 111), (100, 111)]
+  >>> STUCK: card busy with no request
+END
+0.50.855.924 I [mem] gpu ROCm0: free 525 MiB, kv 3454 MiB, pool 8458/9173 experts (18212 MiB), arena 0/0 MiB, hit 94.6% of 815490 probes, fill 8211 avg 160 max 9799 us, wait avg 8501 max 132262 us, qu
+=== GGML_CUDA_MOE_GROUPED=0  07:21:37 VRAM0 before=26
+health after 18s, idle busy=0
+[07:21:52] before short gen1024: busy=0 P=40W
+  done 13s prompt_n=63 gen=1024 tg=82.5
+  after 5..20s: [(0, 7), (0, 7), (0, 7), (0, 7)]
+[07:22:26] before prompt~4K: busy=0 P=7W
+  done 3s prompt_n=5304 gen=6 tg=33.4
+  after 5..20s: [(100, 113), (100, 113), (100, 113), (100, 114)]
+  >>> STUCK: card busy with no request
+END
+0.51.479.130 I [mem] gpu ROCm0: free 525 MiB, kv 3454 MiB, pool 8463/9175 experts (18216 MiB), arena 0/0 MiB, hit 94.2% of 812520 probes, fill 8569 avg 160 max 10815 us, wait avg 8268 max 134177 us, q
+=== GGML_CUDA_MOE_RING_PREFILL=0  07:22:56 VRAM0 before=26
+health after 18s, idle busy=0
+[07:23:11] before short gen1024: busy=0 P=43W
+  done 13s prompt_n=63 gen=990 tg=85.5
+  after 5..20s: [(0, 15), (0, 15), (0, 15), (0, 15)]
+[07:23:44] before prompt~4K: busy=0 P=15W
+  done 3s prompt_n=5304 gen=6 tg=28.6
+  after 5..20s: [(100, 115), (100, 115), (100, 115), (100, 115)]
+  >>> STUCK: card busy with no request
+END
+0.51.177.139 I [mem] gpu ROCm0: free 569 MiB, kv 3454 MiB, pool 8383/9173 experts (18212 MiB), arena 0/0 MiB, hit 94.1% of 793360 probes, fill 8671 avg 160 max 10046 us, wait avg 8437 max 136314 us, q
+=== GGML_MOE_HOSTED_MAX_ROWS=0  07:24:14 VRAM0 before=26
+health after 18s, idle busy=0
+[07:24:29] before short gen1024: busy=0 P=44W
+  done 22s prompt_n=63 gen=444 tg=22.4
+  after 5..20s: [(0, 16), (0, 16), (0, 16), (0, 16)]
+[07:25:11] before prompt~4K: busy=0 P=16W
+  done 3s prompt_n=5304 gen=5 tg=28.3
+  after 5..20s: [(100, 112), (100, 112), (100, 112), (100, 113)]
+  >>> STUCK: card busy with no request
+END
+=== GGML_CUDA_MOE_PREFILL_INPLACE=0  07:25:41 VRAM0 before=26
+health after 18s, idle busy=0
+[07:25:57] before short gen1024: busy=0 P=40W
+  done 13s prompt_n=63 gen=1024 tg=86.3
+  after 5..20s: [(0, 16), (0, 16), (0, 16), (0, 16)]
+[07:26:30] before prompt~4K: busy=0 P=16W
+  done 3s prompt_n=5304 gen=8 tg=40.0
+  after 5..20s: [(100, 116), (100, 116), (100, 116), (100, 116)]
+  >>> STUCK: card busy with no request
+END
+0.50.974.354 I [mem] gpu ROCm0: free 559 MiB, kv 3454 MiB, pool 8539/9173 experts (18212 MiB), arena 0/0 MiB, hit 94.5% of 812010 probes, fill 8241 avg 160 max 9412 us, wait avg 8656 max 133206 us, qu
+ALLDONE 07:27:00

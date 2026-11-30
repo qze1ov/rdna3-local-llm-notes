@@ -1,0 +1,69 @@
+=== env[GGML_CUDA_DRAFT_HEAD_SCREEN=0] flags[] spec[on] 07:59:05 VRAM0=26
+health 6x3s idle busy=0
+[07:59:20] before short gen1024: busy=0 P=39W
+  done 13s prompt_n=63 gen=1024 tg=87.3
+  after 5..20s: [(0, 6), (0, 6), (0, 6), (0, 6)]
+[07:59:53] before prompt~4K: busy=0 P=6W
+  done 3s prompt_n=5304 gen=15 tg=56.5
+  after 5..20s: [(0, 13), (0, 13), (0, 13), (0, 13)]
+[08:00:16] before prompt~16K: busy=0 P=13W
+  done 6s prompt_n=21620 gen=47 tg=79.7
+  after 5..20s: [(0, 16), (0, 16), (0, 7), (0, 7)]
+[08:00:42] before prompt~40K: busy=0 P=7W
+  done 14s prompt_n=55220 gen=36 tg=74.4
+  after 5..20s: [(0, 7), (0, 7), (0, 7), (0, 6)]
+[08:01:16] before short gen1024 #2: busy=0 P=6W
+  done 13s prompt_n=23 gen=1024 tg=81.8
+  after 5..20s: [(0, 18), (0, 17), (0, 17), (0, 17)]
+=== env[BASE=1] flags[-ubd 512] spec[on] 08:01:56 VRAM0=26
+health 5x3s idle busy=6
+[08:02:08] before short gen1024: busy=0 P=72W
+  done 13s prompt_n=63 gen=1024 tg=87.6
+  after 5..20s: [(0, 7), (0, 7), (0, 7), (0, 7)]
+[08:02:41] before prompt~4K: busy=0 P=7W
+  done 10s prompt_n=5304 gen=6 tg=42.9
+  after 5..20s: [(0, 7), (0, 7), (0, 7), (0, 7)]
+[08:03:11] before prompt~16K: busy=0 P=7W
+  done 32s prompt_n=16801 gen=42 tg=69.1
+  after 5..20s: [(0, 17), (0, 17), (0, 16), (0, 16)]
+[08:04:02] before prompt~40K: busy=0 P=16W
+  done 63s prompt_n=34113 gen=37 tg=69.3
+  after 5..20s: [(0, 20), (0, 20), (0, 20), (0, 20)]
+[08:05:25] before short gen1024 #2: busy=0 P=20W
+  done 12s prompt_n=23 gen=1024 tg=87.3
+  after 5..20s: [(0, 14), (0, 14), (0, 14), (0, 14)]
+=== env[GGML_CUDA_DRAFT_HEAD_SCREEN=0] flags[] spec[on] 08:06:04 VRAM0=26
+health 6x3s idle busy=0
+[08:06:20] before short gen1024: busy=0 P=40W
+  done 13s prompt_n=63 gen=1024 tg=85.2
+  after 5..20s: [(0, 17), (0, 17), (0, 17), (0, 17)]
+[08:06:53] before prompt~4K: busy=0 P=17W
+  done 3s prompt_n=5304 gen=7 tg=32.8
+  after 5..20s: [(0, 11), (0, 11), (0, 11), (0, 10)]
+[08:07:16] before prompt~16K: busy=0 P=10W
+  done 7s prompt_n=21620 gen=93 tg=48.1
+  after 5..20s: [(0, 15), (0, 15), (0, 15), (0, 15)]
+[08:07:43] before prompt~40K: busy=0 P=15W
+  done 15s prompt_n=55220 gen=33 tg=73.2
+  after 5..20s: [(0, 15), (0, 15), (0, 15), (0, 15)]
+[08:08:18] before short gen1024 #2: busy=0 P=15W
+  done 12s prompt_n=23 gen=1024 tg=87.9
+  after 5..20s: [(0, 11), (0, 11), (0, 11), (0, 11)]
+=== env[BASE=1] flags[-ubd 512] spec[on] 08:08:57 VRAM0=26
+health 5x3s idle busy=27
+[08:09:09] before short gen1024: busy=0 P=65W
+  done 12s prompt_n=63 gen=956 tg=84.8
+  after 5..20s: [(0, 19), (0, 19), (0, 19), (0, 19)]
+[08:09:42] before prompt~4K: busy=0 P=19W
+  done 10s prompt_n=5304 gen=5 tg=49.4
+  after 5..20s: [(0, 13), (0, 13), (0, 13), (0, 13)]
+[08:10:11] before prompt~16K: busy=0 P=13W
+  done 31s prompt_n=16801 gen=30 tg=75.8
+  after 5..20s: [(0, 7), (0, 7), (0, 7), (0, 7)]
+[08:11:03] before prompt~40K: busy=0 P=7W
+  done 63s prompt_n=34113 gen=83 tg=72.6
+  after 5..20s: [(0, 22), (0, 21), (0, 21), (0, 21)]
+[08:12:26] before short gen1024 #2: busy=0 P=21W
+  done 11s prompt_n=23 gen=1024 tg=96.6
+  after 5..20s: [(0, 10), (0, 9), (0, 10), (0, 9)]
+ALLDONE 08:13:03

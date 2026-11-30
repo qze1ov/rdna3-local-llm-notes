@@ -1,0 +1,10 @@
+=== BASE=1 | after load+20s: compute_q=8 busy=0 P=15W
+    after gen1024 +20s: compute_q=8 busy=0 P=8W
+    after 5K prompt +20s: compute_q=9 busy=100 P=110W
+=== GGML_CUDA_DRAFT_HEAD_SCREEN=0 | after load+20s: compute_q=7 busy=0 P=11W
+    after gen1024 +20s: compute_q=7 busy=0 P=10W
+    after 5K prompt +20s: compute_q=8 busy=0 P=15W
+=== GPU_MAX_HW_QUEUES=5 | after load+20s: compute_q=6 busy=0 P=13W
+    after gen1024 +20s: compute_q=6 busy=0 P=14W
+    after 5K prompt +20s: compute_q=6 busy=0 P=11W
+ALLDONE 08:28:09

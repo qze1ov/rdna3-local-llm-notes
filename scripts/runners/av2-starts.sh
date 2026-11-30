@@ -1,5 +1,5 @@
 #!/bin/bash
-# av2-starts.sh (ПК1): копия Avalon с ПК2 по USB4, затем 10 холодных стартов на 2 картах (-lv 4) — ловим зависание.
+# av2-starts.sh (Host A): копия Avalon с Host B по USB4, затем 10 холодных стартов на 2 картах (-lv 4) — ловим зависание.
 L=$HOME/bench/av2s; mkdir -p $L; cd $L
 D=$DATA/models/llms/avalon
 mkdir -p $D ~/Avalon

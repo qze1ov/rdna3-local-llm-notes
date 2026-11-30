@@ -1,6 +1,6 @@
 #!/bin/bash
-# opt-avalon.sh (ПК2): Avalon (форк llama.cpp под Flash-Next) — 2 карты (pipeline по умолчанию) и 1 карта, 256K.
-# Сравнение — с Strata на ПК1 (то же железо): чат 71–78, правка кода 140–150, промпт 32K ~3300.
+# opt-avalon.sh (Host B): Avalon (форк llama.cpp под Flash-Next) — 2 карты (pipeline по умолчанию) и 1 карта, 256K.
+# Сравнение — с Strata на Host A (то же железо): чат 71–78, правка кода 140–150, промпт 32K ~3300.
 H=$HOME/bench/hc; cd $H; L=$HOME/bench/opt
 for i in $(seq 1440); do [ -f $L/AVALON_MODEL_DONE ] && break; sleep 20; done
 [ -f $L/AVALON_MODEL_DONE ] || { echo "модель не докачалась"; exit 1; }

@@ -48,3 +48,4 @@ At 85 °C junction this gives ≈ 2100 / 2300 / 2430 RPM (gaps ~200 / ~130). Fan
 - `duty_maximum` on a Mix profile does not cap pwm; put the cap into the curve points instead.
 - A 3-fan splitter on one CHA header is ~1.05 A at 100% against a 1 A header rating.
 - `pwmN_enable` returns to 5 (BIOS Smart Fan) until CoolerControl assigns a curve.
+- **Loud fans at idle are not always a curve problem.** Check the GPUs first (`gpu_busy_percent`, power, junction). In our case an idle Avalon server kept card 0 at 100 % / 126 W and junction 77 °C, so the front fans correctly sat at 66 % (~1750 RPM). After the workaround the card idles at 7–14 W, junction ~52 °C, front fans ~800 RPM. See Known issues in the [README](../README.md).

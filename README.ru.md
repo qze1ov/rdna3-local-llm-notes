@@ -1,7 +1,7 @@
 # rdna3-local-llm-notes
 
 Замеры и рабочие конфигурации для локальных LLM на **2× AMD Radeon RX 7900 XTX (RDNA3, gfx1100)** в каждом из двух одинаковых ПК, соединённых по USB4.
-Движки: обычная llama.cpp (HIP и Vulkan), патченый форк [stew675/llama-cpp-rdna-boosts](https://github.com/stew675/llama-cpp-rdna-boosts), Strata и Magnitude.
+Движки: обычная llama.cpp (HIP и Vulkan), патченый форк [stew675/llama-cpp-rdna-boosts](https://github.com/stew675/llama-cpp-rdna-boosts), форк [freriadoc/Avalon](https://github.com/freriadoc/Avalon) (Qwen3.8-Flash-Next 80B на одной карте, эксперты в ОЗУ), Strata и Magnitude.
 В фокусе: скорость генерации, обработка промпта, **длинный контекст (256K → 1M)**, качество квантов и пропускная способность при нескольких пользователях.
 
 English version: [README.md](README.md)

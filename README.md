@@ -1,7 +1,7 @@
 # rdna3-local-llm-notes
 
 Benchmarks and working configs for running local LLMs on **2× AMD Radeon RX 7900 XTX (RDNA3, gfx1100)** per host, two identical hosts linked over USB4.
-Engines: stock llama.cpp (HIP and Vulkan), the patched [stew675/llama-cpp-rdna-boosts](https://github.com/stew675/llama-cpp-rdna-boosts) fork, Strata and Magnitude.
+Engines: stock llama.cpp (HIP and Vulkan), the patched [stew675/llama-cpp-rdna-boosts](https://github.com/stew675/llama-cpp-rdna-boosts) fork, the [freriadoc/Avalon](https://github.com/freriadoc/Avalon) fork (Qwen3.8-Flash-Next 80B on one card, experts in RAM), Strata and Magnitude.
 Focus: decode speed, prompt processing, **long context (256K → 1M)**, quant quality and multi-user throughput.
 
 Русская версия: [README.ru.md](README.ru.md)

@@ -13,7 +13,7 @@ Focus: decode speed, prompt processing, **long context (256K → 1M)**, quant qu
 | Use case | Config | Speed (decode) | Context | Checked |
 |---|---|---|---|---|
 | One user, best quality | Qwen3.6-35B-A3B **Q8_0**, 2 GPUs, rdna-boosts `-sm tensor` + `--spec-type ngram-simple,draft-mtp` n=3 | **218 tok/s** (short), 172 @ 98K, 123 @ 243K; **640 on code edits** | 256K native | needle 3/3 @ 239K, reasoning 6/6 @ 238K, 22.0 GB/GPU |
-| Strongest model up to 256K, one GPU | Qwen3.8-Flash-Next **Avalon IQ3KS** (90 GiB), Avalon fork, 1 GPU, experts in RAM, ngram + MTP, `GGML_CUDA_DRAFT_HEAD_SCREEN=0` (see Known issues) | 116–122 (chat) / 281 (code edit) | 256K | needle 3/3 @ 238K, strict 238K OK |
+| Strongest model up to 256K, one GPU | Qwen3.8-Flash-Next **Avalon IQ3KS** (90 GiB), Avalon fork, 1 GPU, experts in RAM, ngram + MTP, build `e58be908d` (idle-spin fix, see Known issues) | 116–122 (chat) / 281 (code edit) | 256K | needle 3/3 @ 238K, strict 238K OK |
 | Several agents in parallel | 2 instances of Qwen3.6 **UD-IQ4_XS**, one per GPU, Vulkan + MTP n=3 | ~170 per instance; **289 aggregate @ 2 streams, 376 @ 4** | 256K each | needle 3/3 @ 239K, 22.5 GB |
 | Strongest model up to 256K | Qwen3.8-Flash-Next GSQ-RCO **IQ3_S** (83.6 GB) in **Strata**, 2 GPUs, experts in RAM | 74 (prose) / 126 (code) | 256K | needle 3/3 @ 236K, reasoning 6/6 @ 229K |
 | 512K | Flash-Next IQ3_S, rdna-boosts, 2 GPUs, `-ncmoe 40`, YaRN ×2, no MTP | 22–47 | 512K | needle 3/3 @ 489K, reasoning **6/6** @ 475K |
@@ -189,13 +189,14 @@ ngram-simple + MTP n3 on Q8: strict long-prompt check at 50K and 98K OK, needle 
 |---|---|---|---|---|---|---|
 | **Avalon**, ngram + MTP, KV q8/q4 | **1 / 256K** | **116–122** | 281 | 996–1028 | **3765–3772** | strict 98K/238K OK, needle 238K 3/3 |
 | Avalon, 2 GPUs, `LLAMA_STAGES=0` | 2 / 256K | 98–99 | **314** | **1930–1987** | 3170–3244 | — |
-| Avalon, 2 GPUs, default pipeline | 2 / 256K | 89–105 | 310 | 1406–1788 | 2742–3127 | hangs at startup in ~10 % of starts |
+| Avalon, 2 GPUs, default pipeline | 2 / 256K | 89–105 | 310 | 1406–1788 | 2742–3127 | hangs at startup in 10–40 % of starts |
 | Strata 0.1.68 (control) | 2 / 256K | 71–78 | 140–150 | 1437–1462 | 3267–3346 | needle 236K 3/3 |
 | Strata 0.1.68 | 1 / 128K | 85–88 | 167–169 | 1491–1501 | 2684–2755 | — |
 | Strata-7900xtx fork, ROCm 10.2 | 1 / 128K | 68 | 105–114 | 500–518 | 657–737 | — |
 
 - Avalon on one card: chat ×1.6 and code edit ×1.9 against our Strata on two cards. Short prompts are ~30 % slower. It keeps the experts in RAM (up to 54 GB of 60), and the card 0 hotspot reached 95 °C.
 - Avalon on two cards (PCIe 4.0 x8/x8): the default pipeline is not faster than a plain layer split, and it hangs at startup now and then (5 of 38 starts; 2 of 40 with `GGML_CUDA_MOE_PIN=0`). Reported in [freriadoc/Avalon#55](https://github.com/freriadoc/Avalon/issues/55#issuecomment-7244204755) with the logs in [data/avalon/](data/avalon/).
+  - **2026-12-02 rerun on hostB** (`HIP_VISIBLE_DEVICES=0,1`, 120 s timeout, interleaved): `e58be908d` default 1/4 hung, with `GPU_MAX_HW_QUEUES=8` 2/4, `dd02d7d97` 1/4; earlier the same day `e58be908d` 2/4, `dd02d7d97` 0/1. Small samples, so the builds can't be ranked. Stuck process: main thread at 100 % CPU in `common_init_result::warmup → llama_context::decode → ggml_backend_tensor_copy_async → ggml_backend_cuda_synchronize → ggml_cuda_moe_hosted_wait`, card 0 at 100 % / ~125 W, card 1 idle, queues 7 / 8. Reported as [freriadoc/Avalon#86](https://github.com/freriadoc/Avalon/issues/86) (likely the same bug as #55). Data: [loads-2gpu-*](data/avalon/loads-2gpu-e58be908d-vs-dd02d7d97.log), [gdb stack](data/avalon/hang-2gpu-e58be908d-gdb.txt), [server log](data/avalon/hang-2gpu-e58be908d-server.log), script [scripts/runners/avalon-2gpu-loads.sh](scripts/runners/avalon-2gpu-loads.sh).
 - The Strata env flags suggested for the 7900 XTX (`STRATA_HIP_WMMA`, `STRATA_PF_FUSED`, `STRATA_EXP_MODE=8`, `--spec 6 --spec-min-p 0.85`, `STRATA_HIPBLASLT_TABLE=on`) all stayed within noise on 0.1.68. `--prefill auto:24576` cost 12 % at 32K. `--kv-resident 32768` gave +7–9 % prefill but −4.5 % code-edit decode.
 - The [Strata-7900xtx](https://github.com/android-imdad/Strata-7900xtx) fork was 1.5–4× slower here on the same pack. Our guess is that it expects its own pack format, but we haven't checked.
 - **PCIe:** the GPU endpoint reports x16, but that link only goes to the card's internal switch. The real link to the CPU is x8 per card. Check `current_link_width` on the upstream port, not on the GPU.
@@ -207,9 +208,22 @@ ngram-simple + MTP n3 on Q8: strict long-prompt check at 50K and 98K OK, needle 
   - rdna-boosts r368 is clean in our tests: 8K–114K, 260K, 539K, 1.03M.
   - Upstream issue: [ggml-org/llama.cpp#30884](https://github.com/ggml-org/llama.cpp/issues/30884).
   - **Bisected:** the first bad commit is `278a89cb7` "CUDA/HIP: Refactor the use of _sync warp primitives" (#31617, 2026-11-15). Its parent `dd099a6bf` gives 0/58 bad lengths (29 lengths × 2 GPUs), `278a89cb7` gives 36/58 and `212c547fe` gives 28/58. A plain revert on `212c547fe` conflicts.
-- **Avalon: GPU stuck at 100 % / 110–126 W while idle** (build `dd02d7d97`, ROCm 10.2, 1 card, MTP draft). After the first prompt of ~5K+ tokens the card stays at 100 % busy, ~3 GHz, memory activity 0 %, with no request in flight. It never clears on its own; only a restart helps. The case fans follow the junction temperature, so it shows up as "loud fans at idle". Cause: the AMD MES firmware issue with too many compute queues per process. The spin starts when the process gets its **9th** compute queue (count files with `type == 0` in `/sys/class/kfd/kfd/proc/<pid>/queues/*/type`).
+- **Avalon: GPU stuck at 100 % / 110–126 W while idle — fixed in `e58be908d`** (2026-12-01, [#67](https://github.com/freriadoc/Avalon/issues/67#issuecomment-7324044492): the default `GPU_MAX_HW_QUEUES` is now 7; the 9th queue came from the prefill ring's copy stream `moe_cache_ring_zone`, which runs at low priority and was outside the cap). Our check on hostB, default environment, queues / busy / power 20 s after each step ([data](data/avalon/queues-e58be908d-vs-dd02d7d97.jsonl), [script](scripts/avalon_queue_check.py)):
+
+  | Setup | Build | After load | After 5.6K prompt | After 19.7K prompt |
+  |---|---|---|---|---|
+  | 1 card | `dd02d7d97` | 8, 0 % | **9, 100 %, 108 W** | **9, 100 %, 111 W** |
+  | 1 card | `e58be908d` | 8, 0 % | 8, 0 %, 13 W | 8, 0 %, 5 W |
+  | 1 card + `--mmproj` + image | `dd02d7d97` | 8, 0 % | **9, 100 %, 110 W** | **9, 100 %**; after image 115 W |
+  | 1 card + `--mmproj` + image | `e58be908d` | 8, 0 % | 8, 0 % | 8, 0 %; after image 0 % |
+  | 2 cards (card 0 / card 1) | `dd02d7d97` | 8 / **9**, card 1 **100 %, 96 W** | **9 / 9**, both 100 % | **9 / 9**, both 100 % |
+  | 2 cards | `e58be908d` | 8 / 8, idle (4 loads) | — (warmup hang, see above) | — |
+
+  Prefill unchanged (1 card: 1928 vs 1912 t/s at 5.6K, 3936 vs 3956 at 19.7K). An explicit `GPU_MAX_HW_QUEUES=8` brings back 8 / 9 on two cards. We now run `e58be908d` without workarounds. Build recipe for the TheRock ROCm tarball: [scripts/runners/build-avalon-therock.sh](scripts/runners/build-avalon-therock.sh). Our results comment: [#67](https://github.com/freriadoc/Avalon/issues/67#issuecomment-7342933469).
+
+  Original report (build `dd02d7d97`, ROCm 10.2, 1 card, MTP draft). After the first prompt of ~5K+ tokens the card stays at 100 % busy, ~3 GHz, memory activity 0 %, with no request in flight. It never clears on its own; only a restart helps. The case fans follow the junction temperature, so it shows up as "loud fans at idle". Cause: the AMD MES firmware issue with too many compute queues per process. The spin starts when the process gets its **9th** compute queue (count files with `type == 0` in `/sys/class/kfd/kfd/proc/<pid>/queues/*/type`).
   - Default: 8 queues after load, 9 after a 5.3K prompt → spins 5/5. `ngram-simple` only, or no speculative decoding: clean.
-  - **Workaround we run:** `GGML_CUDA_DRAFT_HEAD_SCREEN=0` → 7 → 8 queues, 0/11 spins (prompts 5K–55K), decode unchanged (84–88 tok/s, a few runs, not medians). `GPU_MAX_HW_QUEUES=5` keeps 6 queues (more margin; decode cost not measured here). `-ubd 512` also avoids it but makes long-prompt prefill 3–4× slower.
+  - **Workaround for builds before `e58be908d`:** `GGML_CUDA_DRAFT_HEAD_SCREEN=0` → 7 → 8 queues, 0/11 spins (prompts 5K–55K), decode unchanged (84–88 tok/s, a few runs, not medians). `GPU_MAX_HW_QUEUES=5` keeps 6 queues (more margin; decode cost not measured here). `-ubd 512` also avoids it but makes long-prompt prefill 3–4× slower.
   - Did not help: `GGML_CUDA_MOE_HOSTED_SERVER=0`, `GGML_CUDA_MOE_REWARM_NONE=1`, `GGML_CUDA_MOE_CACHE_QUEUE=0`, `GGML_CUDA_MOE_GROUPED=0`, `GGML_CUDA_MOE_RING_PREFILL=0`, `LLAMA_MTP_ROWS_ASYNC=0`, `-b/-ub 2048` and others.
   - Reported in [freriadoc/Avalon#67](https://github.com/freriadoc/Avalon/issues/67#issuecomment-7273270678) (see also #13, #45). Logs: [data/avalon/idle-spin-*](data/avalon/), scripts: [scripts/runners/avalon-idle-spin.sh](scripts/runners/avalon-idle-spin.sh), [scripts/runners/avalon-queue-count.sh](scripts/runners/avalon-queue-count.sh), [scripts/idle_spin_check.py](scripts/idle_spin_check.py).
 - **1M on rdna-boosts:** a 25 MiB allocation can fail because the movable-boundary slab holds the VRAM. Fix: `GGML_CUDA_SLAB_RESERVE_MIB=1536` plus more `-ncmoe`.

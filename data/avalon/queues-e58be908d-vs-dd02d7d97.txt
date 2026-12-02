@@ -1,0 +1,2 @@
+Reconstructed 2026-12-02 from the run output (the raw .jsonl/server logs on the host were deleted).
+HostB, 1 card unless tag says 2gpu; kfd gpuid 4672 = card 0, 50750 = card 1. tags: new = e58be908d, old = dd02d7d97.

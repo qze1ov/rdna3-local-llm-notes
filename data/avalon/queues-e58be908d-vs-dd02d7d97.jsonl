@@ -1,0 +1,22 @@
+{"tag": "new-e58be908d", "step": "after_load", "queues": 8, "busy_avg": 0, "busy_min": 0, "power_avg": 12.0, "load_s": 16}
+{"tag": "new-e58be908d", "step": "after_1024_gen", "queues": 8, "busy_avg": 0, "busy_min": 0, "power_avg": 14.0, "tg": 106.7}
+{"tag": "new-e58be908d", "step": "after_prompt_5k", "queues": 8, "busy_avg": 0, "busy_min": 0, "power_avg": 13.0, "n_prompt": 5576, "pp": 1928, "tg": 70.6}
+{"tag": "new-e58be908d", "step": "after_prompt_19k", "queues": 8, "busy_avg": 0, "busy_min": 0, "power_avg": 5.0, "n_prompt": 19722, "pp": 3936, "tg": 107.7}
+{"tag": "old-dd02d7d97", "step": "after_load", "queues": 8, "busy_avg": 0, "busy_min": 0, "power_avg": 10.0, "load_s": 14}
+{"tag": "old-dd02d7d97", "step": "after_1024_gen", "queues": 8, "busy_avg": 0, "busy_min": 0, "power_avg": 10.0, "tg": 101.6}
+{"tag": "old-dd02d7d97", "step": "after_prompt_5k", "queues": 9, "busy_avg": 100, "busy_min": 100, "power_avg": 108.0, "n_prompt": 5576, "pp": 1912, "tg": 78.5}
+{"tag": "old-dd02d7d97", "step": "after_prompt_19k", "queues": 9, "busy_avg": 100, "busy_min": 100, "power_avg": 111.0, "n_prompt": 19722, "pp": 3956, "tg": 92.8}
+{"tag": "new-1gpu-mmproj", "step": "after_load", "queues": {"4672": 8}, "gpu0_busy": 0, "gpu0_W": 5.0, "gpu1_busy": 0, "gpu1_W": 8.0, "load_s": 14}
+{"tag": "new-1gpu-mmproj", "step": "after_1024_gen", "queues": {"4672": 8}, "gpu0_busy": 0, "gpu0_W": 13.0, "gpu1_busy": 0, "gpu1_W": 8.0, "tg": 104.3}
+{"tag": "new-1gpu-mmproj", "step": "after_prompt_5k", "queues": {"4672": 8}, "gpu0_busy": 0, "gpu0_W": 15.0, "gpu1_busy": 0, "gpu1_W": 7.8, "n_prompt": 5576, "pp": 1873, "tg": 74.6}
+{"tag": "new-1gpu-mmproj", "step": "after_prompt_19k", "queues": {"4672": 8}, "gpu0_busy": 0, "gpu0_W": 6.0, "gpu1_busy": 0, "gpu1_W": 8.0, "n_prompt": 19722, "pp": 3924, "tg": 116.1}
+{"tag": "new-1gpu-mmproj", "step": "after_image", "queues": {"4672": 8}, "gpu0_busy": 0, "gpu0_W": 11.8, "gpu1_busy": 0, "gpu1_W": 8.0, "answer": "This is a simple digital drawing depicting a house with a brown square base and a red triangular roof sitting on a green", "n_prompt": 211}
+{"tag": "old-1gpu-mmproj", "step": "after_load", "queues": {"4672": 8}, "gpu0_busy": 0, "gpu0_W": 13.0, "gpu1_busy": 0, "gpu1_W": 7.2, "load_s": 14}
+{"tag": "old-1gpu-mmproj", "step": "after_1024_gen", "queues": {"4672": 8}, "gpu0_busy": 0, "gpu0_W": 9.0, "gpu1_busy": 0, "gpu1_W": 7.0, "tg": 101.9}
+{"tag": "old-1gpu-mmproj", "step": "after_prompt_5k", "queues": {"4672": 9}, "gpu0_busy": 100, "gpu0_W": 110.0, "gpu1_busy": 0, "gpu1_W": 7.0, "n_prompt": 5576, "pp": 1857, "tg": 83.8}
+{"tag": "old-1gpu-mmproj", "step": "after_prompt_19k", "queues": {"4672": 9}, "gpu0_busy": 100, "gpu0_W": 112.0, "gpu1_busy": 0, "gpu1_W": 7.2, "n_prompt": 19722, "pp": 3944, "tg": 85.7}
+{"tag": "old-1gpu-mmproj", "step": "after_image", "queues": {"4672": 9}, "gpu0_busy": 100, "gpu0_W": 115.0, "gpu1_busy": 0, "gpu1_W": 7.2, "answer": "A simple, block-style graphic depicts a house with a red triangular roof and a maroon square body, set on a strip of gre", "n_prompt": 211}
+{"tag": "old-2gpu", "step": "after_load", "queues": {"50750": 9, "4672": 8}, "gpu0_busy": 0, "gpu0_W": 11.0, "gpu1_busy": 100, "gpu1_W": 95.8, "load_s": 23}
+{"tag": "old-2gpu", "step": "after_1024_gen", "queues": {"50750": 9, "4672": 8}, "gpu0_busy": 0, "gpu0_W": 10.0, "gpu1_busy": 100, "gpu1_W": 100.6, "tg": 85.0}
+{"tag": "old-2gpu", "step": "after_prompt_5k", "queues": {"50750": 9, "4672": 9}, "gpu0_busy": 100, "gpu0_W": 115.0, "gpu1_busy": 100, "gpu1_W": 101.0, "n_prompt": 5576, "pp": 2200, "tg": 72.5}
+{"tag": "old-2gpu", "step": "after_prompt_19k", "queues": {"50750": 9, "4672": 9}, "gpu0_busy": 100, "gpu0_W": 118.4, "gpu1_busy": 100, "gpu1_W": 102.0, "n_prompt": 19722, "pp": 3125, "tg": 87.7}

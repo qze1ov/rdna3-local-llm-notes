@@ -1,0 +1,1047 @@
+[New LWP 57653]
+[New LWP 57652]
+[New LWP 57651]
+[New LWP 57650]
+[New LWP 57649]
+[New LWP 57648]
+[New LWP 57647]
+[New LWP 57646]
+[New LWP 57645]
+[New LWP 57644]
+[New LWP 57643]
+[New LWP 57642]
+[New LWP 57641]
+[New LWP 57640]
+[New LWP 57639]
+[New LWP 57638]
+[New LWP 57637]
+[New LWP 57636]
+[New LWP 57635]
+[New LWP 57634]
+[New LWP 57633]
+[New LWP 57632]
+[New LWP 57631]
+[New LWP 57630]
+[New LWP 57629]
+[New LWP 57628]
+[New LWP 57627]
+[New LWP 57626]
+[New LWP 57625]
+[New LWP 57624]
+[New LWP 57623]
+[New LWP 57622]
+[New LWP 57621]
+[New LWP 57620]
+[New LWP 57619]
+[New LWP 57618]
+[New LWP 57617]
+[New LWP 57616]
+[New LWP 57615]
+[New LWP 57614]
+[New LWP 57613]
+[New LWP 57612]
+[New LWP 57611]
+[New LWP 57610]
+[New LWP 57609]
+[New LWP 57608]
+[New LWP 57607]
+[New LWP 57606]
+[New LWP 57605]
+[New LWP 57604]
+[New LWP 57603]
+[New LWP 57602]
+[New LWP 57601]
+[New LWP 57600]
+[New LWP 57599]
+[New LWP 57598]
+[New LWP 57597]
+[New LWP 57596]
+[New LWP 57595]
+[New LWP 57594]
+[New LWP 57593]
+[New LWP 57592]
+[New LWP 57591]
+[New LWP 57590]
+[New LWP 57589]
+[New LWP 57588]
+[New LWP 57586]
+[New LWP 57585]
+[New LWP 57584]
+[New LWP 57583]
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/x86_64-linux-gnu/libthread_db.so.1".
+0x000071617f1677bd in ggml_cuda_moe_hosted_wait(void*, void*, int) () from ~/build-tmp/Avalon/build/bin/libggml-hip.so.0
+
+Thread 71 (Thread 0x71615e9ff6c0 (LWP 57583) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722723483072, a2=<optimized out>, a3=a3@entry=0, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4169dc0, expected=0, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4169dc0, expected=0, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4169dc0, expected=expected@entry=8, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4169d70, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4169d70) at ./nptl/pthread_cond_wait.c:453
+#7  0x0000716180da3eab in common_log::resume()::{lambda()#1}::operator()() const () from ~/build-tmp/Avalon/build/bin/libllama-common.so.0
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 70 (Thread 0x71615e1fe6c0 (LWP 57584) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=124663593794216, a2=<optimized out>, a3=a3@entry=0, a4=a4@entry=124663004863568, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x716181397aa8 <g_stream_sessions+200>, expected=0, op=137, abstime=0x71615e1f1c50, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x716181397aa8 <g_stream_sessions+200>, expected=0, clockid=1, abstime=0x71615e1f1c50, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x716181397aa8 <g_stream_sessions+200>, expected=expected@entry=0, clockid=clockid@entry=1, abstime=abstime@entry=0x71615e1f1c50, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3649 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x716181397a60 <g_stream_sessions+128>, clockid=1, abstime=<optimized out>) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_clockwait64 (cond=<optimized out>, mutex=0x716181397a60 <g_stream_sessions+128>, clockid=1, abstime=<optimized out>) at ./nptl/pthread_cond_wait.c:517
+#7  ___pthread_cond_clockwait64 (cond=<optimized out>, mutex=0x716181397a60 <g_stream_sessions+128>, clockid=1, abstime=<optimized out>) at ./nptl/pthread_cond_wait.c:505
+#8  0x00007161812835d2 in stream_session_manager::gc_loop() () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#9  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#10 0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#11 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 69 (Thread 0x71615d5ff6c0 (LWP 57585) "llama-server"):
+#0  __GI___ioctl (fd=3, request=3222817548) at ../sysdeps/unix/sysv/linux/ioctl.c:36
+#1  0x00007161681e7d7d in hsakmt_ioctl () from ~/runtimes/rocm-10.2/lib/libhsa-runtime64.so.1
+#2  0x00007161681dd203 in hsaKmtWaitOnMultipleEvents_ExtCtx () from ~/runtimes/rocm-10.2/lib/libhsa-runtime64.so.1
+#3  0x0000716168121bcd in rocr::core::Runtime::AsyncEventsLoop(void*) () from ~/runtimes/rocm-10.2/lib/libhsa-runtime64.so.1
+#4  0x000071616819103a in rocr::os::ThreadTrampoline(void*) () from ~/runtimes/rocm-10.2/lib/libhsa-runtime64.so.1
+#5  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#6  0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 68 (Thread 0x71615cdfe6c0 (LWP 57586) "llama-server"):
+#0  __GI___ioctl (fd=3, request=3222817548) at ../sysdeps/unix/sysv/linux/ioctl.c:36
+#1  0x00007161681e7d7d in hsakmt_ioctl () from ~/runtimes/rocm-10.2/lib/libhsa-runtime64.so.1
+#2  0x00007161681dd203 in hsaKmtWaitOnMultipleEvents_ExtCtx () from ~/runtimes/rocm-10.2/lib/libhsa-runtime64.so.1
+#3  0x0000716168151c47 in rocr::core::Signal::WaitAnyExceptions(unsigned int, hsa_signal_s const*, hsa_signal_condition_t const*, long const*, long*) () from ~/runtimes/rocm-10.2/lib/libhsa-runtime64.so.1
+#4  0x0000716168120bf9 in rocr::core::Runtime::AsyncEventsLoop(void*) () from ~/runtimes/rocm-10.2/lib/libhsa-runtime64.so.1
+#5  0x000071616819103a in rocr::os::ThreadTrampoline(void*) () from ~/runtimes/rocm-10.2/lib/libhsa-runtime64.so.1
+#6  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#7  0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 67 (Thread 0x7161577fe6c0 (LWP 57588) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144744, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94ce8, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94ce8, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94ce8, expected=expected@entry=248, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 66 (Thread 0x716156ffd6c0 (LWP 57589) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144744, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94ce8, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94ce8, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94ce8, expected=expected@entry=248, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 65 (Thread 0x7161567fc6c0 (LWP 57590) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144744, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94ce8, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94ce8, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94ce8, expected=expected@entry=248, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 64 (Thread 0x716155ffb6c0 (LWP 57591) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144744, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94ce8, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94ce8, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94ce8, expected=expected@entry=248, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 63 (Thread 0x7161557fa6c0 (LWP 57592) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144744, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94ce8, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94ce8, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94ce8, expected=expected@entry=248, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 62 (Thread 0x716154ff96c0 (LWP 57593) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144744, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94ce8, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94ce8, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94ce8, expected=expected@entry=248, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 61 (Thread 0x715f0f9ff6c0 (LWP 57594) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144744, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94ce8, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94ce8, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94ce8, expected=expected@entry=248, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 60 (Thread 0x715f0f1fe6c0 (LWP 57595) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144744, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94ce8, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94ce8, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94ce8, expected=expected@entry=248, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 59 (Thread 0x715f0e9fd6c0 (LWP 57596) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144744, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94ce8, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94ce8, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94ce8, expected=expected@entry=248, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 58 (Thread 0x715f0e1fc6c0 (LWP 57597) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144744, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94ce8, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94ce8, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94ce8, expected=expected@entry=248, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 57 (Thread 0x715f0d9fb6c0 (LWP 57598) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144744, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94ce8, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94ce8, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94ce8, expected=expected@entry=248, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 56 (Thread 0x715f0d1fa6c0 (LWP 57599) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144744, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94ce8, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94ce8, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94ce8, expected=expected@entry=248, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 55 (Thread 0x715f0c9f96c0 (LWP 57600) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144744, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94ce8, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94ce8, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94ce8, expected=expected@entry=248, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 54 (Thread 0x715f0c1f86c0 (LWP 57601) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144744, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94ce8, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94ce8, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94ce8, expected=expected@entry=248, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 53 (Thread 0x715f0b9f76c0 (LWP 57602) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144744, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94ce8, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94ce8, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94ce8, expected=expected@entry=248, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 52 (Thread 0x715f0b1f66c0 (LWP 57603) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144744, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94ce8, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94ce8, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94ce8, expected=expected@entry=248, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 51 (Thread 0x715f0a9f56c0 (LWP 57604) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144744, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94ce8, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94ce8, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94ce8, expected=expected@entry=248, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 50 (Thread 0x715f0a1f46c0 (LWP 57605) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144744, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94ce8, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94ce8, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94ce8, expected=expected@entry=248, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 49 (Thread 0x715f099f36c0 (LWP 57606) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144744, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94ce8, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94ce8, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94ce8, expected=expected@entry=248, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 48 (Thread 0x715f091f26c0 (LWP 57607) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144744, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94ce8, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94ce8, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94ce8, expected=expected@entry=248, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 47 (Thread 0x715f089f16c0 (LWP 57608) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144744, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94ce8, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94ce8, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94ce8, expected=expected@entry=248, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 46 (Thread 0x715f081f06c0 (LWP 57609) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144744, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94ce8, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94ce8, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94ce8, expected=expected@entry=248, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 45 (Thread 0x715f079ef6c0 (LWP 57610) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144744, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94ce8, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94ce8, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94ce8, expected=expected@entry=248, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 44 (Thread 0x715f071ee6c0 (LWP 57611) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144744, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94ce8, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94ce8, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94ce8, expected=expected@entry=248, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 43 (Thread 0x715f069ed6c0 (LWP 57612) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144744, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94ce8, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94ce8, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94ce8, expected=expected@entry=248, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 42 (Thread 0x715f061ec6c0 (LWP 57613) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144744, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94ce8, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94ce8, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94ce8, expected=expected@entry=248, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 41 (Thread 0x715f059eb6c0 (LWP 57614) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144748, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94cec, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94cec, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94cec, expected=expected@entry=217, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 40 (Thread 0x715f051ea6c0 (LWP 57615) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144748, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94cec, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94cec, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94cec, expected=expected@entry=217, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 39 (Thread 0x715f049e96c0 (LWP 57616) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144748, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94cec, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94cec, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94cec, expected=expected@entry=217, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 38 (Thread 0x715f041e86c0 (LWP 57617) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144748, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94cec, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94cec, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94cec, expected=expected@entry=217, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 37 (Thread 0x715f039e76c0 (LWP 57618) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722734144748, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4b94cec, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4b94cec, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4b94cec, expected=expected@entry=217, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4b94cf8, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4b94cf8) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071618132611c in httplib::ThreadPool::worker(bool) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 36 (Thread 0x715f031e66c0 (LWP 57619) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca035c in __internal_syscall_cancel (a1=<optimized out>, a2=<optimized out>, a3=<optimized out>, a4=<optimized out>, a5=0, a6=0, nr=288) at ./nptl/cancellation.c:49
+#2  __syscall_cancel (a1=<optimized out>, a2=<optimized out>, a3=<optimized out>, a4=<optimized out>, a5=a5@entry=0, a6=a6@entry=0, nr=288) at ./nptl/cancellation.c:75
+#3  0x0000716178d38f02 in accept4 (fd=<optimized out>, addr=..., addr_len=<optimized out>, flags=<optimized out>) at ../sysdeps/unix/sysv/linux/accept4.c:31
+#4  0x000071618132e8d5 in httplib::Server::listen_internal() () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#5  0x000071618113648d in std::thread::_State_impl<std::thread::_Invoker<std::tuple<server_http_context::start()::$_0> > >::_M_run() () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#6  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#7  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#8  0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 35 (Thread 0x7155455ff6c0 (LWP 57620) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722997473500, a2=<optimized out>, a3=a3@entry=2026854861, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55e46b60dc, expected=2026854861, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55e46b60dc, expected=2026854861, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55e46b60dc, expected=expected@entry=376, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55e46b6090, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55e46b6090) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071617f1c9bbb in moe_arena_readers::moe_arena_readers(int)::{lambda()#1}::operator()() const () from ~/build-tmp/Avalon/build/bin/libggml-hip.so.0
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 34 (Thread 0x715544dfe6c0 (LWP 57621) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722997473500, a2=<optimized out>, a3=a3@entry=2026854861, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55e46b60dc, expected=2026854861, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55e46b60dc, expected=2026854861, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55e46b60dc, expected=expected@entry=376, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55e46b6090, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55e46b6090) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071617f1c9bbb in moe_arena_readers::moe_arena_readers(int)::{lambda()#1}::operator()() const () from ~/build-tmp/Avalon/build/bin/libggml-hip.so.0
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 33 (Thread 0x715462e546c0 (LWP 57622) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722997473500, a2=<optimized out>, a3=a3@entry=2026854861, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55e46b60dc, expected=2026854861, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55e46b60dc, expected=2026854861, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55e46b60dc, expected=expected@entry=376, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55e46b6090, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55e46b6090) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071617f1c9bbb in moe_arena_readers::moe_arena_readers(int)::{lambda()#1}::operator()() const () from ~/build-tmp/Avalon/build/bin/libggml-hip.so.0
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 32 (Thread 0x7153e27ff6c0 (LWP 57623) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722997473500, a2=<optimized out>, a3=a3@entry=2026854861, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55e46b60dc, expected=2026854861, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55e46b60dc, expected=2026854861, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55e46b60dc, expected=expected@entry=376, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55e46b6090, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55e46b6090) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071617f1c9bbb in moe_arena_readers::moe_arena_readers(int)::{lambda()#1}::operator()() const () from ~/build-tmp/Avalon/build/bin/libggml-hip.so.0
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 31 (Thread 0x7153e1ffe6c0 (LWP 57624) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722997473500, a2=<optimized out>, a3=a3@entry=2026854861, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55e46b60dc, expected=2026854861, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55e46b60dc, expected=2026854861, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55e46b60dc, expected=expected@entry=376, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55e46b6090, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55e46b6090) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071617f1c9bbb in moe_arena_readers::moe_arena_readers(int)::{lambda()#1}::operator()() const () from ~/build-tmp/Avalon/build/bin/libggml-hip.so.0
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 30 (Thread 0x7153e17fd6c0 (LWP 57625) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722997473500, a2=<optimized out>, a3=a3@entry=2026854861, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55e46b60dc, expected=2026854861, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55e46b60dc, expected=2026854861, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55e46b60dc, expected=expected@entry=376, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55e46b6090, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55e46b6090) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071617f1c9bbb in moe_arena_readers::moe_arena_readers(int)::{lambda()#1}::operator()() const () from ~/build-tmp/Avalon/build/bin/libggml-hip.so.0
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 29 (Thread 0x7153de1ff6c0 (LWP 57626) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722997473500, a2=<optimized out>, a3=a3@entry=2026854861, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55e46b60dc, expected=2026854861, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55e46b60dc, expected=2026854861, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55e46b60dc, expected=expected@entry=376, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55e46b6090, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55e46b6090) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071617f1c9bbb in moe_arena_readers::moe_arena_readers(int)::{lambda()#1}::operator()() const () from ~/build-tmp/Avalon/build/bin/libggml-hip.so.0
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 28 (Thread 0x7153dd9fe6c0 (LWP 57627) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722997473500, a2=<optimized out>, a3=a3@entry=2026854861, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55e46b60dc, expected=2026854861, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55e46b60dc, expected=2026854861, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55e46b60dc, expected=expected@entry=376, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55e46b6090, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55e46b6090) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071617f1c9bbb in moe_arena_readers::moe_arena_readers(int)::{lambda()#1}::operator()() const () from ~/build-tmp/Avalon/build/bin/libggml-hip.so.0
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 27 (Thread 0x7153dd1fd6c0 (LWP 57628) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722827742600, a2=<optimized out>, a3=a3@entry=0, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55da4d7d88, expected=0, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55da4d7d88, expected=0, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55da4d7d88, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55da4d7d18, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55da4d7d18) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071617f1b3a8b in moe_cache_worker(moe_cache_session*, moe_cache_device*) () from ~/build-tmp/Avalon/build/bin/libggml-hip.so.0
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 26 (Thread 0x7152ae9ff6c0 (LWP 57629) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103723165757512, a2=<optimized out>, a3=a3@entry=2026854861, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55ee733048, expected=2026854861, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55ee733048, expected=2026854861, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55ee733048, expected=expected@entry=320, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55ee733000, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55ee733000) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071617f1c9bbb in moe_arena_readers::moe_arena_readers(int)::{lambda()#1}::operator()() const () from ~/build-tmp/Avalon/build/bin/libggml-hip.so.0
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 25 (Thread 0x7152ab3ff6c0 (LWP 57630) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103723165757512, a2=<optimized out>, a3=a3@entry=2026854861, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55ee733048, expected=2026854861, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55ee733048, expected=2026854861, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55ee733048, expected=expected@entry=320, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55ee733000, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55ee733000) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071617f1c9bbb in moe_arena_readers::moe_arena_readers(int)::{lambda()#1}::operator()() const () from ~/build-tmp/Avalon/build/bin/libggml-hip.so.0
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 24 (Thread 0x7152aabfe6c0 (LWP 57631) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103723165757512, a2=<optimized out>, a3=a3@entry=2026854861, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55ee733048, expected=2026854861, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55ee733048, expected=2026854861, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55ee733048, expected=expected@entry=320, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55ee733000, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55ee733000) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071617f1c9bbb in moe_arena_readers::moe_arena_readers(int)::{lambda()#1}::operator()() const () from ~/build-tmp/Avalon/build/bin/libggml-hip.so.0
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 23 (Thread 0x7151fe0536c0 (LWP 57632) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103723165757512, a2=<optimized out>, a3=a3@entry=2026854861, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55ee733048, expected=2026854861, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55ee733048, expected=2026854861, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55ee733048, expected=expected@entry=320, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55ee733000, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55ee733000) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071617f1c9bbb in moe_arena_readers::moe_arena_readers(int)::{lambda()#1}::operator()() const () from ~/build-tmp/Avalon/build/bin/libggml-hip.so.0
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 22 (Thread 0x7151747ff6c0 (LWP 57633) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103723165757512, a2=<optimized out>, a3=a3@entry=2026854861, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55ee733048, expected=2026854861, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55ee733048, expected=2026854861, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55ee733048, expected=expected@entry=320, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55ee733000, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55ee733000) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071617f1c9bbb in moe_arena_readers::moe_arena_readers(int)::{lambda()#1}::operator()() const () from ~/build-tmp/Avalon/build/bin/libggml-hip.so.0
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 21 (Thread 0x715173ffe6c0 (LWP 57634) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103723165757512, a2=<optimized out>, a3=a3@entry=2026854861, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55ee733048, expected=2026854861, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55ee733048, expected=2026854861, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55ee733048, expected=expected@entry=320, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55ee733000, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55ee733000) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071617f1c9bbb in moe_arena_readers::moe_arena_readers(int)::{lambda()#1}::operator()() const () from ~/build-tmp/Avalon/build/bin/libggml-hip.so.0
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 20 (Thread 0x7151737fd6c0 (LWP 57635) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103723165757512, a2=<optimized out>, a3=a3@entry=2026854861, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55ee733048, expected=2026854861, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55ee733048, expected=2026854861, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55ee733048, expected=expected@entry=320, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55ee733000, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55ee733000) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071617f1c9bbb in moe_arena_readers::moe_arena_readers(int)::{lambda()#1}::operator()() const () from ~/build-tmp/Avalon/build/bin/libggml-hip.so.0
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 19 (Thread 0x715172ffc6c0 (LWP 57636) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103723165757512, a2=<optimized out>, a3=a3@entry=2026854861, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55ee733048, expected=2026854861, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55ee733048, expected=2026854861, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55ee733048, expected=expected@entry=320, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55ee733000, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55ee733000) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071617f1c9bbb in moe_arena_readers::moe_arena_readers(int)::{lambda()#1}::operator()() const () from ~/build-tmp/Avalon/build/bin/libggml-hip.so.0
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 18 (Thread 0x71516f3ff6c0 (LWP 57637) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=103722736749224, a2=<optimized out>, a3=a3@entry=0, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x5e55d4e10aa8, expected=0, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x5e55d4e10aa8, expected=0, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5e55d4e10aa8, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x5e55d4e10a38, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x5e55d4e10a38) at ./nptl/pthread_cond_wait.c:453
+#7  0x000071617f1b3a8b in moe_cache_worker(moe_cache_session*, moe_cache_device*) () from ~/build-tmp/Avalon/build/bin/libggml-hip.so.0
+#8  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#10 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 17 (Thread 0x715124bff6c0 (LWP 57638) "llama-server"):
+#0  futex_wait (futex_word=0x5e55fc7e7f48, expected=2, private=0) at ../sysdeps/nptl/futex-internal.h:126
+#1  __GI___lll_lock_wait (futex=futex@entry=0x5e55fc7e7f48, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000716178ca7714 in lll_mutex_lock_optimized (mutex=0x5e55fc7e7f48) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x5e55fc7e7f48) at ./nptl/pthread_mutex_lock.c:87
+#4  0x000071617f19c67a in moe_hosted_server(moe_hosted_state*) () from ~/build-tmp/Avalon/build/bin/libggml-hip.so.0
+#5  0x00007161790f5ef9 in ?? () from /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+#6  0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#7  0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 16 (Thread 0x715092e52740 (LWP 57639) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=124453254257956, a2=<optimized out>, a3=a3@entry=1, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x71308802dd24, expected=1, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x71308802dd24, expected=1, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x71308802dd24, expected=expected@entry=1, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x71308802dd40, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x71308802dd40) at ./nptl/pthread_cond_wait.c:453
+#7  0x0000716179bcbe52 in void __kmp_suspend_64<false, true>(int, kmp_flag_64<false, true>*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#8  0x0000716179b983ae in kmp_flag_64<false, true>::wait(kmp_info*, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#9  0x0000716179b92e67 in __kmp_hyper_barrier_release(barrier_type, kmp_info*, int, int, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#10 0x0000716179b96f66 in __kmp_fork_barrier(int, int) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#11 0x0000716179b64b3c in __kmp_launch_thread () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#12 0x0000716179bcaa5f in __kmp_launch_worker(void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#13 0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#14 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 15 (Thread 0x7150197fe7c0 (LWP 57640) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=124453254270500, a2=<optimized out>, a3=a3@entry=0, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x713088030e24, expected=0, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x713088030e24, expected=0, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x713088030e24, expected=expected@entry=1, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x713088030e40, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x713088030e40) at ./nptl/pthread_cond_wait.c:453
+#7  0x0000716179bcbe52 in void __kmp_suspend_64<false, true>(int, kmp_flag_64<false, true>*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#8  0x0000716179b983ae in kmp_flag_64<false, true>::wait(kmp_info*, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#9  0x0000716179b92e67 in __kmp_hyper_barrier_release(barrier_type, kmp_info*, int, int, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#10 0x0000716179b96f66 in __kmp_fork_barrier(int, int) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#11 0x0000716179b64b3c in __kmp_launch_thread () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#12 0x0000716179bcaa5f in __kmp_launch_worker(void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#13 0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#14 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 14 (Thread 0x715018ffc840 (LWP 57641) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=124453254283108, a2=<optimized out>, a3=a3@entry=3, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x713088033f64, expected=3, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x713088033f64, expected=3, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x713088033f64, expected=expected@entry=1, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x713088033f80, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x713088033f80) at ./nptl/pthread_cond_wait.c:453
+#7  0x0000716179bcbe52 in void __kmp_suspend_64<false, true>(int, kmp_flag_64<false, true>*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#8  0x0000716179b983ae in kmp_flag_64<false, true>::wait(kmp_info*, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#9  0x0000716179b92e67 in __kmp_hyper_barrier_release(barrier_type, kmp_info*, int, int, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#10 0x0000716179b96f66 in __kmp_fork_barrier(int, int) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#11 0x0000716179b64b3c in __kmp_launch_thread () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#12 0x0000716179bcaa5f in __kmp_launch_worker(void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#13 0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#14 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 13 (Thread 0x7150187fa8c0 (LWP 57642) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=124453254295648, a2=<optimized out>, a3=a3@entry=2281926720, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x713088037060, expected=2281926720, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x713088037060, expected=2281926720, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x713088037060, expected=expected@entry=4, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x713088037080, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x713088037080) at ./nptl/pthread_cond_wait.c:453
+#7  0x0000716179bcbe52 in void __kmp_suspend_64<false, true>(int, kmp_flag_64<false, true>*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#8  0x0000716179b983ae in kmp_flag_64<false, true>::wait(kmp_info*, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#9  0x0000716179b92e67 in __kmp_hyper_barrier_release(barrier_type, kmp_info*, int, int, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#10 0x0000716179b96f66 in __kmp_fork_barrier(int, int) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#11 0x0000716179b64b3c in __kmp_launch_thread () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#12 0x0000716179bcaa5f in __kmp_launch_worker(void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#13 0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#14 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 12 (Thread 0x715017ff8940 (LWP 57643) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=124453254308196, a2=<optimized out>, a3=a3@entry=5, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x71308803a164, expected=5, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x71308803a164, expected=5, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x71308803a164, expected=expected@entry=1, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x71308803a180, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x71308803a180) at ./nptl/pthread_cond_wait.c:453
+#7  0x0000716179bcbe52 in void __kmp_suspend_64<false, true>(int, kmp_flag_64<false, true>*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#8  0x0000716179b983ae in kmp_flag_64<false, true>::wait(kmp_info*, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#9  0x0000716179b92e67 in __kmp_hyper_barrier_release(barrier_type, kmp_info*, int, int, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#10 0x0000716179b96f66 in __kmp_fork_barrier(int, int) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#11 0x0000716179b64b3c in __kmp_launch_thread () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#12 0x0000716179bcaa5f in __kmp_launch_worker(void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#13 0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#14 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 11 (Thread 0x7150177f69c0 (LWP 57644) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=124453254320740, a2=<optimized out>, a3=a3@entry=0, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x71308803d264, expected=0, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x71308803d264, expected=0, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x71308803d264, expected=expected@entry=1, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x71308803d280, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x71308803d280) at ./nptl/pthread_cond_wait.c:453
+#7  0x0000716179bcbe52 in void __kmp_suspend_64<false, true>(int, kmp_flag_64<false, true>*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#8  0x0000716179b983ae in kmp_flag_64<false, true>::wait(kmp_info*, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#9  0x0000716179b92e67 in __kmp_hyper_barrier_release(barrier_type, kmp_info*, int, int, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#10 0x0000716179b96f66 in __kmp_fork_barrier(int, int) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#11 0x0000716179b64b3c in __kmp_launch_thread () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#12 0x0000716179bcaa5f in __kmp_launch_worker(void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#13 0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#14 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 10 (Thread 0x715016ff4a40 (LWP 57645) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=124453254333348, a2=<optimized out>, a3=a3@entry=7, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x7130880403a4, expected=7, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x7130880403a4, expected=7, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x7130880403a4, expected=expected@entry=1, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x7130880403c0, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x7130880403c0) at ./nptl/pthread_cond_wait.c:453
+#7  0x0000716179bcbe52 in void __kmp_suspend_64<false, true>(int, kmp_flag_64<false, true>*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#8  0x0000716179b983ae in kmp_flag_64<false, true>::wait(kmp_info*, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#9  0x0000716179b92e67 in __kmp_hyper_barrier_release(barrier_type, kmp_info*, int, int, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#10 0x0000716179b96f66 in __kmp_fork_barrier(int, int) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#11 0x0000716179b64b3c in __kmp_launch_thread () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#12 0x0000716179bcaa5f in __kmp_launch_worker(void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#13 0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#14 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 9 (Thread 0x7150167f2ac0 (LWP 57646) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=124453254345888, a2=<optimized out>, a3=a3@entry=2281976960, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x7130880434a0, expected=2281976960, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x7130880434a0, expected=2281976960, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x7130880434a0, expected=expected@entry=4, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x7130880434c0, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x7130880434c0) at ./nptl/pthread_cond_wait.c:453
+#7  0x0000716179bcbe52 in void __kmp_suspend_64<false, true>(int, kmp_flag_64<false, true>*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#8  0x0000716179b983ae in kmp_flag_64<false, true>::wait(kmp_info*, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#9  0x0000716179b92e67 in __kmp_hyper_barrier_release(barrier_type, kmp_info*, int, int, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#10 0x0000716179b96f66 in __kmp_fork_barrier(int, int) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#11 0x0000716179b64b3c in __kmp_launch_thread () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#12 0x0000716179bcaa5f in __kmp_launch_worker(void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#13 0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#14 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 8 (Thread 0x715015d83b40 (LWP 57647) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=124453254358436, a2=<optimized out>, a3=a3@entry=9, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x7130880465a4, expected=9, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x7130880465a4, expected=9, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x7130880465a4, expected=expected@entry=1, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x7130880465c0, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x7130880465c0) at ./nptl/pthread_cond_wait.c:453
+#7  0x0000716179bcbe52 in void __kmp_suspend_64<false, true>(int, kmp_flag_64<false, true>*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#8  0x0000716179b983ae in kmp_flag_64<false, true>::wait(kmp_info*, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#9  0x0000716179b92e67 in __kmp_hyper_barrier_release(barrier_type, kmp_info*, int, int, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#10 0x0000716179b96f66 in __kmp_fork_barrier(int, int) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#11 0x0000716179b64b3c in __kmp_launch_thread () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#12 0x0000716179bcaa5f in __kmp_launch_worker(void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#13 0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#14 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 7 (Thread 0x715015581bc0 (LWP 57648) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=124453254370980, a2=<optimized out>, a3=a3@entry=0, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x7130880496a4, expected=0, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x7130880496a4, expected=0, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x7130880496a4, expected=expected@entry=1, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x7130880496c0, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x7130880496c0) at ./nptl/pthread_cond_wait.c:453
+#7  0x0000716179bcbe52 in void __kmp_suspend_64<false, true>(int, kmp_flag_64<false, true>*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#8  0x0000716179b983ae in kmp_flag_64<false, true>::wait(kmp_info*, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#9  0x0000716179b92e67 in __kmp_hyper_barrier_release(barrier_type, kmp_info*, int, int, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#10 0x0000716179b96f66 in __kmp_fork_barrier(int, int) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#11 0x0000716179b64b3c in __kmp_launch_thread () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#12 0x0000716179bcaa5f in __kmp_launch_worker(void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#13 0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#14 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 6 (Thread 0x715014d7fc40 (LWP 57649) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=124453254383588, a2=<optimized out>, a3=a3@entry=11, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x71308804c7e4, expected=11, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x71308804c7e4, expected=11, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x71308804c7e4, expected=expected@entry=1, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x71308804c800, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x71308804c800) at ./nptl/pthread_cond_wait.c:453
+#7  0x0000716179bcbe52 in void __kmp_suspend_64<false, true>(int, kmp_flag_64<false, true>*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#8  0x0000716179b983ae in kmp_flag_64<false, true>::wait(kmp_info*, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#9  0x0000716179b92e67 in __kmp_hyper_barrier_release(barrier_type, kmp_info*, int, int, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#10 0x0000716179b96f66 in __kmp_fork_barrier(int, int) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#11 0x0000716179b64b3c in __kmp_launch_thread () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#12 0x0000716179bcaa5f in __kmp_launch_worker(void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#13 0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#14 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 5 (Thread 0x71501457dcc0 (LWP 57650) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=124453254396132, a2=<optimized out>, a3=a3@entry=2282027200, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x71308804f8e4, expected=2282027200, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x71308804f8e4, expected=2282027200, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x71308804f8e4, expected=expected@entry=5, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x71308804f900, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x71308804f900) at ./nptl/pthread_cond_wait.c:453
+#7  0x0000716179bcbe52 in void __kmp_suspend_64<false, true>(int, kmp_flag_64<false, true>*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#8  0x0000716179b983ae in kmp_flag_64<false, true>::wait(kmp_info*, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#9  0x0000716179b92e67 in __kmp_hyper_barrier_release(barrier_type, kmp_info*, int, int, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#10 0x0000716179b96f66 in __kmp_fork_barrier(int, int) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#11 0x0000716179b64b3c in __kmp_launch_thread () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#12 0x0000716179bcaa5f in __kmp_launch_worker(void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#13 0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#14 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 4 (Thread 0x715013d7bd40 (LWP 57651) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=124453254408676, a2=<optimized out>, a3=a3@entry=13, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x7130880529e4, expected=13, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x7130880529e4, expected=13, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x7130880529e4, expected=expected@entry=1, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x713088052a00, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x713088052a00) at ./nptl/pthread_cond_wait.c:453
+#7  0x0000716179bcbe52 in void __kmp_suspend_64<false, true>(int, kmp_flag_64<false, true>*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#8  0x0000716179b983ae in kmp_flag_64<false, true>::wait(kmp_info*, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#9  0x0000716179b92e67 in __kmp_hyper_barrier_release(barrier_type, kmp_info*, int, int, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#10 0x0000716179b96f66 in __kmp_fork_barrier(int, int) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#11 0x0000716179b64b3c in __kmp_launch_thread () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#12 0x0000716179bcaa5f in __kmp_launch_worker(void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#13 0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#14 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 3 (Thread 0x715013579dc0 (LWP 57652) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=124453254421220, a2=<optimized out>, a3=a3@entry=0, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x713088055ae4, expected=0, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x713088055ae4, expected=0, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x713088055ae4, expected=expected@entry=1, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x713088055b00, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x713088055b00) at ./nptl/pthread_cond_wait.c:453
+#7  0x0000716179bcbe52 in void __kmp_suspend_64<false, true>(int, kmp_flag_64<false, true>*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#8  0x0000716179b983ae in kmp_flag_64<false, true>::wait(kmp_info*, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#9  0x0000716179b92e67 in __kmp_hyper_barrier_release(barrier_type, kmp_info*, int, int, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#10 0x0000716179b96f66 in __kmp_fork_barrier(int, int) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#11 0x0000716179b64b3c in __kmp_launch_thread () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#12 0x0000716179bcaa5f in __kmp_launch_worker(void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#13 0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#14 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 2 (Thread 0x715012d77e40 (LWP 57653) "llama-server"):
+#0  __syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+#1  0x0000716178ca02cc in __internal_syscall_cancel (a1=a1@entry=124453254433828, a2=<optimized out>, a3=a3@entry=15, a4=a4@entry=0, a5=a5@entry=0, a6=a6@entry=4294967295, nr=202) at ./nptl/cancellation.c:49
+#2  0x0000716178ca06a7 in __futex_abstimed_wait_common64 (private=0, futex_word=0x713088058c24, expected=15, op=393, abstime=0x0, cancel=true) at ./nptl/futex-internal.c:57
+#3  __futex_abstimed_wait_common (futex_word=0x713088058c24, expected=15, clockid=0, abstime=0x0, private=0, cancel=true) at ./nptl/futex-internal.c:87
+#4  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x713088058c24, expected=expected@entry=1, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#5  0x0000716178ca3087 in __pthread_cond_wait_common (cond=<optimized out>, mutex=0x713088058c40, clockid=0, abstime=0x0) at ./nptl/pthread_cond_wait.c:421
+#6  ___pthread_cond_wait (cond=<optimized out>, mutex=0x713088058c40) at ./nptl/pthread_cond_wait.c:453
+#7  0x0000716179bcbe52 in void __kmp_suspend_64<false, true>(int, kmp_flag_64<false, true>*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#8  0x0000716179b983ae in kmp_flag_64<false, true>::wait(kmp_info*, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#9  0x0000716179b92e67 in __kmp_hyper_barrier_release(barrier_type, kmp_info*, int, int, int, void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#10 0x0000716179b96f66 in __kmp_fork_barrier(int, int) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#11 0x0000716179b64b3c in __kmp_launch_thread () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#12 0x0000716179bcaa5f in __kmp_launch_worker(void*) () from ~/runtimes/rocm-10.2/lib/llvm/lib/x86_64-unknown-linux-gnu/libomp.so
+#13 0x0000716178ca3dba in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:454
+#14 0x0000716178d3758c in __GI___clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 1 (Thread 0x716179a43900 (LWP 57581) "llama-server"):
+#0  0x000071617f1677bd in ggml_cuda_moe_hosted_wait(void*, void*, int) () from ~/build-tmp/Avalon/build/bin/libggml-hip.so.0
+#1  0x000071617eee9c88 in ggml_backend_cuda_synchronize(ggml_backend*) () from ~/build-tmp/Avalon/build/bin/libggml-hip.so.0
+#2  0x000071618142579e in ggml_backend_tensor_copy_async () from ~/build-tmp/Avalon/build/bin/libggml-base.so.0
+#3  0x0000716180688a50 in llama_context::decode(llama_batch_ext const&)::$_0::operator()(long) const () from ~/build-tmp/Avalon/build/bin/libllama.so.0
+#4  0x0000716180686625 in llama_context::decode(llama_batch_ext const&) () from ~/build-tmp/Avalon/build/bin/libllama.so.0
+#5  0x0000716180d18364 in common_init_result::warmup(common_params const&) () from ~/build-tmp/Avalon/build/bin/libllama-common.so.0
+#6  0x000071618124155e in server_context_impl::load_model(common_params&) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#7  0x000071618111c583 in llama_server(common_params&, int, char**, server_child&) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#8  0x000071618111374c in llama_server(int, char**) () from ~/build-tmp/Avalon/build/bin/libllama-server-impl.so
+#9  0x0000716178c2a601 in __libc_start_call_main (main=main@entry=0x5e55b15e98f0 <main>, argc=argc@entry=34, argv=argv@entry=0x7ffda22d8998) at ../sysdeps/nptl/libc_start_call_main.h:59
+#10 0x0000716178c2a718 in __libc_start_main_impl (main=0x5e55b15e98f0 <main>, argc=34, argv=0x7ffda22d8998, init=<optimized out>, fini=<optimized out>, rtld_fini=<optimized out>, stack_end=0x7ffda22d8988) at ../csu/libc-start.c:360
+#11 0x00005e55b15e9855 in _start ()
+[Inferior 1 (process 57581) detached]

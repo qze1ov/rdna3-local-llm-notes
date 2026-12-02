@@ -1,0 +1,15 @@
+# Reconstructed 2026-12-02 from the run output. HostB, HIP_VISIBLE_DEVICES=0,1, 120 s timeout per load.
+# queues = count gpuid:type (type 0 = compute, 1 = SDMA); gpuid 4672 = card 0, 50750 = card 1. new = e58be908d, old = dd02d7d97.
+# Earlier the same day: e58be908d default 2 more hangs of 4 loads (q67 runs), dd02d7d97 0 of 1.
+new-def-1 ok=1 t=34s queues=[ 8 4672:0 2 4672:1 8 50750:0 2 50750:1 ]
+new-q8-1 ok=1 t=24s queues=[ 8 4672:0 2 4672:1 9 50750:0 2 50750:1 ]
+old-def-1 ok=0 t=120s queues=[ 7 4672:0 2 4672:1 8 50750:0 1 50750:1 ]
+new-def-2 ok=0 t=120s queues=[ 7 4672:0 2 4672:1 8 50750:0 1 50750:1 ]
+new-q8-2 ok=1 t=24s queues=[ 8 4672:0 2 4672:1 9 50750:0 2 50750:1 ]
+old-def-2 ok=1 t=24s queues=[ 8 4672:0 2 4672:1 9 50750:0 2 50750:1 ]
+new-def-3 ok=1 t=24s queues=[ 8 4672:0 2 4672:1 8 50750:0 2 50750:1 ]
+new-q8-3 ok=0 t=120s queues=[ 7 4672:0 2 4672:1 8 50750:0 1 50750:1 ]
+old-def-3 ok=1 t=24s queues=[ 8 4672:0 2 4672:1 9 50750:0 2 50750:1 ]
+new-def-4 ok=1 t=24s queues=[ 8 4672:0 2 4672:1 8 50750:0 2 50750:1 ]
+new-q8-4 ok=0 t=120s queues=[ 7 4672:0 2 4672:1 8 50750:0 1 50750:1 ]
+old-def-4 ok=1 t=24s queues=[ 8 4672:0 2 4672:1 9 50750:0 2 50750:1 ]

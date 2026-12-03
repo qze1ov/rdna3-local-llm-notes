@@ -1,0 +1,66 @@
+INFO:     Started server process [81414]
+INFO:     Waiting for application startup.
+INFO:     MODEL_LOAD: loading model=~/models/llms/qwen3.6-35b-a3b-paro size=0.00 GiB backend=hip_gfx1100 quant=auto
+INFO:     MODEL_LOAD: engine created elapsed=0.0s; preparing weights, KV pool, and runtime workspace
+INFO:     SURFACES: model=qwen-paro surfaces=text
+INFO:     MODEL_LOAD: [############################] 100.0% approx 0.96 GiB/0.00 GiB VRAM 1.00 GiB/23.98 GiB
+INFO:     MODEL_LOAD: [############################] 100.0% approx 5.14 GiB/0.00 GiB VRAM 5.17 GiB/23.98 GiB
+INFO:     MODEL_LOAD: [############################] 100.0% approx 9.22 GiB/0.00 GiB VRAM 9.26 GiB/23.98 GiB
+INFO:     MODEL_LOAD: [############################] 100.0% approx 12.09 GiB/0.00 GiB VRAM 12.12 GiB/23.98 GiB
+INFO:     MODEL_LOAD: [############################] 100.0% approx 15.77 GiB/0.00 GiB VRAM 15.80 GiB/23.98 GiB
+INFO:     MODEL_LOAD: [############################] 100.0% approx 0.96 GiB/0.00 GiB VRAM 1.00 GiB/23.98 GiB
+INFO:     MODEL_LOAD: [############################] 100.0% approx 6.77 GiB/0.00 GiB VRAM 6.81 GiB/23.98 GiB
+INFO:     MODEL_LOAD: [############################] 100.0% approx 11.68 GiB/0.00 GiB VRAM 11.71 GiB/23.98 GiB
+INFO:     MODEL_LOAD: [############################] 100.0% approx 15.75 GiB/0.00 GiB VRAM 15.79 GiB/23.98 GiB
+INFO:     LOAD_TIMING: phase=startup resident_prepare_s=94.616 max_context_tokens=65536
+INFO:     KVCache: storage=int8_per_token_head scale=fp32 slots=2 max_context_tokens=65536 model_max_context_tokens=262144 allocatable_context_tokens=291072 requested_kv=1.27 GiB metadata=0.00 GiB total=1.27 GiB bytes_per_token=20800 usable=5.66 GiB reserve=0.50 GiB
+INFO:     EFFECTIVE_MTP: serving=off engine_supported=True default_enabled=False policy=off thinking=hint candidate_budget=requested:None resolved:None source:unresolved mtp2_context_window=env:none resolved:target_capacity
+INFO:     Config: model=~/models/llms/qwen3.6-35b-a3b-paro served_model=qwen-paro max_context_tokens=65536 chat_default_max_tokens=4096 kv_storage=int8_per_token_head kv_scale_dtype=fp32 kv_scale_granularity=per_token_head eager_load=True
+INFO:     KVCache: storage=int8_per_token_head scale=fp32 slots=2 max_context_tokens=65536 model_max_context_tokens=262144 allocatable_context_tokens=291072 requested_kv=1.27 GiB metadata=0.00 GiB total=1.27 GiB bytes_per_token=20800 usable=5.66 GiB reserve=0.50 GiB
+INFO:     WARMUP: prompt_tokens<=65536 max_tokens=1
+INFO:     STARTUP_SCRATCH_PROBE: max_prompt_tokens=65535 probe_prompt_tokens=65535 max_new_tokens=0 max_batch_size=2 release_after_probe=True
+INFO:     WARMUP_CHAT: prompt_tokens=9 max_tokens=1
+INFO:     STARTUP_MEMORY: final_stage=guard final_free=4.58 GiB final_used=19.41 GiB peak_stage=scratch_probe:full_prefill_scratch_live peak_used=19.93 GiB min_free_stage=scratch_probe:full_prefill_scratch_live min_free=4.06 GiB total=23.98 GiB samples=7
+INFO:     LOAD_TIMING: model=qwen-paro engine_create_s=0.001 resident_prepare_s=94.622 warmup_s=0.807 scratch_probe_s=0.062 chat_smoke_s=1.468 mtp_smoke_s=skipped startup_total_s=97.540
+INFO:     
+hipEngine ready
+  Model        ~/models/llms/qwen3.6-35b-a3b-paro
+  Context      65,536 / 262,144 tokens
+  KV cache     int8_per_token_head (fp32 scales)
+  Prefix cache radix (256-token blocks)
+  Speculation  MTP unavailable (policy off)
+  Concurrency  automatic requests in flight
+  KV budget    5.66 GiB
+  GPU memory   19.41 GiB / 23.98 GiB used
+  Ready for requests
+INFO:     hipEngine is ready.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8012 (Press CTRL+C to quit)
+INFO:     127.0.0.1:37006 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37022 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37036 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37038 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51456 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38358 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47184 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50218 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50222 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53994 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54004 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54020 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54034 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42860 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40164 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for background tasks to complete. (CTRL+C to force quit)
+GenerationCancelled exception in shielded future
+future: <Task finished name='Task-6812' coro=<<async_generator_asend without __name__>()> exception=GenerationCancelled('request cancelled')>
+Traceback (most recent call last):
+  File "~/runtimes/hipengine-venv/lib/python3.14/site-packages/hipengine/server/api.py", line 4109, in stream
+    raise event
+  File "~/runtimes/hipengine-venv/lib/python3.14/site-packages/hipengine/server/api.py", line 4723, in _stream_single
+    raise GenerationCancelled(_queued_generation_finish_details(item))
+hipengine.generation.deadline.GenerationCancelled: request cancelled
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [81414]

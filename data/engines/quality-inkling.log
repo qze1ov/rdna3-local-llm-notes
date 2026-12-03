@@ -1,0 +1,21 @@
+=== inkling 10:57:59 needle 3000 items
+  needle 10%: OK | prompt=73092 pp=2170 tg=66.9 t=36s | '7413'
+  needle 50%: OK | prompt=73091 pp=2167 tg=72.5 t=39s | '«малахит»'
+  needle 90%: OK | prompt=73091 pp=2162 tg=74.5 t=35s | 'Аркадий Свиридов.'
+needle: 3/3
+=== inkling 10:59:49 needle 7000 items
+  needle 10%: OK | prompt=173092 pp=1487 tg=52.1 t=118s | '7413'
+  needle 50%: OK | prompt=173091 pp=1487 tg=53.5 t=118s | 'малахит'
+  needle 90%: OK | prompt=173091 pp=1487 tg=51.1 t=120s | 'Аркадий Свиридов.'
+needle: 3/3
+=== inkling 11:05:46 lc_reason 7000 items
+  OK   [Тверь] -> 'Тверь' | prompt=173820 pp=1485 tg=61.3 t=123s
+  OK   [Калуга] -> 'Калуга' | prompt=173822 pp=1485 tg=58.2 t=123s
+  OK   [Вологда] -> 'Вологда' | prompt=173820 pp=1485 tg=60.2 t=126s
+  MISS [11] -> '' | prompt=173820 pp=1485 tg=74.4 t=133s
+  OK   [обсидиан] -> 'обсидиан' | prompt=173813 pp=1484 tg=59.2 t=122s
+  MISS [нет данных] -> '' | prompt=173812 pp=1485 tg=70.7 t=134s
+reason: 4/6
+=== inkling 11:18:28 code edit x3
+EDIT inkling: tg_med=190.6 runs=[190.8, 190.6, 190.6] ok=True tokens=4910 accept=-
+=== inkling 11:20:17 DONE

@@ -1,0 +1,21 @@
+=== iq4 10:44:46 needle 3000 items
+  needle 10%: OK | prompt=84860 pp=1372 tg=83.1 t=62s | '7413'
+  needle 50%: OK | prompt=84859 pp=654 tg=113.1 t=1s | 'малахит'
+  needle 90%: OK | prompt=84861 pp=660 tg=94.5 t=1s | 'Аркадий Свиридов.'
+needle: 3/3
+=== iq4 10:45:50 needle 7000 items
+  needle 10%: OK | prompt=200860 pp=661 tg=86.4 t=304s | 'Код доступа к складу «Альфа»: 7413.'
+  needle 50%: OK | prompt=200859 pp=308 tg=72.9 t=2s | 'малахит'
+  needle 90%: OK | prompt=200861 pp=303 tg=94.3 t=2s | 'Аркадий Свиридов'
+needle: 3/3
+=== iq4 10:50:58 lc_reason 7000 items
+  OK   [Тверь] -> 'Тверь' | prompt=201527 pp=658 tg=60.5 t=309s
+  OK   [Калуга] -> 'Калуга' | prompt=201529 pp=303 tg=75.4 t=5s
+  OK   [Вологда] -> 'Вологда' | prompt=201528 pp=304 tg=66.0 t=4s
+  OK   [11] -> '11' | prompt=201534 pp=298 tg=74.5 t=9s
+  OK   [обсидиан] -> 'обсидиан' | prompt=201522 pp=299 tg=52.0 t=5s
+  OK   [нет данных] -> 'нет данных' | prompt=201522 pp=299 tg=72.1 t=2s
+reason: 6/6
+=== iq4 10:56:32 code edit x3
+EDIT iq4: tg_med=432.7 runs=[432.7, 433.1, 432.7] ok=True tokens=4373 accept=0.921
+=== iq4 10:57:19 DONE

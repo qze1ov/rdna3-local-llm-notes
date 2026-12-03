@@ -201,6 +201,38 @@ ngram-simple + MTP n3 on Q8: strict long-prompt check at 50K and 98K OK, needle 
 - The [Strata-7900xtx](https://github.com/android-imdad/Strata-7900xtx) fork was 1.5–4× slower here on the same pack. Our guess is that it expects its own pack format, but we haven't checked.
 - **PCIe:** the GPU endpoint reports x16, but that link only goes to the card's internal switch. The real link to the CPU is x8 per card. Check `current_link_width` on the upstream port, not on the GPU.
 
+### 10. Other engines on one RX 7900 XTX (2026-12-03)
+
+Same card (hostB, card 1), same prompts, against our production Qwen3.6-35B-A3B **UD-IQ4_XS** on llama.cpp Vulkan + ngram-simple + MTP n3 (`--parallel 1`). Speed: [scripts/engine_compare.py](scripts/engine_compare.py) (3 code-task runs, 2/4 parallel requests, three long prompts of the same text). Quality: needle and long-context reasoning on the same text, and the code edit test. Single runs, not medians. Data: [data/engines/](data/engines/).
+
+**Speed (tok/s; long prompts: prompt tokens, prefill, decode, time to first token)**
+
+| Test | IQ4_XS, llama.cpp Vulkan | [hipEngine](https://github.com/shisa-ai/hipEngine) 0.8.3, Qwen3.6-35B-A3B ParoQuant W4 | [Tintero](https://github.com/GodGMN/tintero) 0.3.0, Inkling-2-Mini IQ4_NL + MTP | Tintero, no MTP |
+|---|---|---|---|---|
+| Code task, 1 request | **177–200** | 37–38 | 128–167 | 110–111 |
+| 2 parallel, aggregate | **198** | 36 | 146 | 109 |
+| 4 parallel, aggregate | **196** | 36 | 129 | 109 |
+| ~3K words | 11.9K tok, 2869, **156**, 4.1 s | 11.8K tok, 128, 37, 93 s | 6.7K tok, **3199**, 103, **2.1 s** | 6.7K tok, 3168, 106, 2.1 s |
+| ~12K words | 47.4K tok, 2001, **134**, 23.7 s | — | 26.8K tok, **2927**, 91, **9.1 s** | 26.8K tok, 2911, 89, 9.2 s |
+| ~24K words | 94.8K tok, 1309, **100**, 72 s | — | 53.4K tok, **2522**, 80, **21 s** | 53.4K tok, 2555, 79, 21 s |
+
+**Quality (same text for both models)**
+
+| Test | IQ4_XS | Inkling-2-Mini (Tintero + MTP) |
+|---|---|---|
+| Needle, 3 facts, 3000 items (85K / 73K tok) | 3/3 | 3/3 |
+| Needle, 3 facts, 7000 items (201K / 173K tok) | 3/3 | 3/3 |
+| Long-context reasoning, 6 questions (202K / 174K tok) | **6/6** | 4/6 |
+| Code edit, decode tok/s | **433** (draft acceptance 0.92) | 191 |
+| First question on the 7000-item text | 304 s | **118 s** |
+| Each next question on the same text | **2–9 s** | 118–134 s |
+
+- **hipEngine** on a 24 GB card ran 5× slower in decode and 22× slower in prefill than our IQ4. It started only after workarounds: without `amdgpu-arch` on `PATH` it fell back to `cpu_reference` (we used `/usr/lib/llvm-21/bin`, plus `--backend hip_gfx1100`); 128K bf16 KV did not fit (10 GiB needed, 5.7 GiB left), 4 slots failed the scratch probe with OOM, so we ran int8 KV, 64K, 2 slots; MTP failed at startup (`PARO MTP2 prompt capture has no staged adapter`) and was turned off. The author's W7900 48 GB numbers (2852 pp / 116 tg) use bf16 KV and MTP, so ours is not that path. Launch log: [data/engines/hipengine-startup.log](data/engines/hipengine-startup.log), script: [scripts/runners/hipengine-run.sh](scripts/runners/hipengine-run.sh).
+- **Tintero / Inkling-2-Mini** (a different 26B MoE model, preset `ik2-mini-gfx1100-mtp.json`, 262K, FP8 KV): its tokenizer needs ~44 % fewer tokens for the same Russian text, so long prompts answer 2–3.4× sooner. But it missed 2 of 6 reasoning questions (the count and the "not in the text" question: it reasoned up to the 1200-token cap without an answer), the code edit is 2.3× slower, and every repeated question on the same long text was prefilled again (118–134 s), while llama.cpp reuses the cached prefix. For agents that resend a long history every turn, that outweighs the faster first read. Scripts: [scripts/runners/tintero-run.sh](scripts/runners/tintero-run.sh), [scripts/runners/quality.sh](scripts/runners/quality.sh), [scripts/runners/quality-run.sh](scripts/runners/quality-run.sh).
+- **NariQ** (Nari Labs, trellis-coded Qwen3.8-27B at 2–3 bpw, claimed BF16-level on agent benchmarks) needs [nari-llama.cpp](https://github.com/nari-labs/nari-llama.cpp); its experimental gfx1100 branch reports 350–386 tok/s prefill and **6.3–7.6 tok/s decode** on a 7900 XTX. We did not run it.
+
+Verdict: none of the three replaces our llama.cpp setup on this card.
+
 ## Known issues (gfx1100)
 
 - **Garbage output with FA on the HIP WMMA path** at some prompt lengths: `//////`, `??????` or `3333…` from the first token. The failing lengths form non-monotone bands and move between commits and runs.
@@ -267,6 +299,7 @@ scripts/runners/  exact launch scripts used for the tables
 data/raw/         raw logs per host (hostA-*, hostB-*)
 data/bench/       bench.py ledgers (JSONL)
 data/early-64k/   raw logs of the earlier 64K round
+data/engines/     engine comparison (2026-12-03): speed JSONL, quality logs
 docs/             full 64K tables, cooling notes
 ```
 

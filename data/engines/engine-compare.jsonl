@@ -1,0 +1,34 @@
+{"tag": "iq4-vulkan-np1", "test": "code_single", "run": 0, "prompt_tokens": 43, "out_tokens": 1024, "ttft_s": 0.24, "decode_tps": 176.6, "wall_s": 6.04}
+{"tag": "iq4-vulkan-np1", "test": "code_single", "run": 1, "prompt_tokens": 43, "out_tokens": 920, "ttft_s": 0.13, "decode_tps": 200.3, "wall_s": 4.72}
+{"tag": "iq4-vulkan-np1", "test": "code_single", "run": 2, "prompt_tokens": 43, "out_tokens": 879, "ttft_s": 0.11, "decode_tps": 191.0, "wall_s": 4.72}
+{"tag": "iq4-vulkan-np1", "test": "concurrency", "conc": 1, "aggregate_tps": 201.3, "per_req_decode": [215.9], "wall_s": 2.5}
+{"tag": "iq4-vulkan-np1", "test": "concurrency", "conc": 2, "aggregate_tps": 198.1, "per_req_decode": [200.7, 219.0], "wall_s": 5.2}
+{"tag": "iq4-vulkan-np1", "test": "concurrency", "conc": 4, "aggregate_tps": 195.9, "per_req_decode": [218.9, 208.0, 204.1, 209.4], "wall_s": 10.5}
+{"tag": "iq4-vulkan-np1", "test": "long_prompt", "words": 3000, "prefill_tps": 2869, "prompt_tokens": 11850, "out_tokens": 97, "ttft_s": 4.13, "decode_tps": 156.2, "wall_s": 4.75}
+{"tag": "iq4-vulkan-np1", "test": "long_prompt", "words": 12000, "prefill_tps": 2001, "prompt_tokens": 47435, "out_tokens": 83, "ttft_s": 23.71, "decode_tps": 133.8, "wall_s": 24.33}
+{"tag": "iq4-vulkan-np1", "test": "long_prompt", "words": 24000, "prefill_tps": 1309, "prompt_tokens": 94762, "out_tokens": 86, "ttft_s": 72.42, "decode_tps": 99.5, "wall_s": 73.28}
+{"tag": "hipengine-paro-np2", "test": "code_single", "run": 0, "prompt_tokens": 41, "out_tokens": 1024, "ttft_s": 0.56, "decode_tps": 36.9, "wall_s": 28.31}
+{"tag": "hipengine-paro-np2", "test": "code_single", "run": 1, "prompt_tokens": 41, "out_tokens": 1024, "ttft_s": 0.54, "decode_tps": 37.7, "wall_s": 27.67}
+{"tag": "hipengine-paro-np2", "test": "code_single", "run": 2, "prompt_tokens": 41, "out_tokens": 1024, "ttft_s": 0.54, "decode_tps": 37.6, "wall_s": 27.74}
+{"tag": "hipengine-paro-np2", "test": "concurrency", "conc": 1, "aggregate_tps": 36.3, "per_req_decode": [37.8], "wall_s": 14.1}
+{"tag": "hipengine-paro-np2", "test": "concurrency", "conc": 2, "aggregate_tps": 36.3, "per_req_decode": [38.1, 38.0], "wall_s": 26.2}
+{"tag": "hipengine-paro-np2", "test": "concurrency", "conc": 4, "aggregate_tps": 36.0, "per_req_decode": [38.0, 38.1, 36.8, 37.8], "wall_s": 54.8}
+{"tag": "hipengine-paro-np2", "test": "long_prompt", "words": 3000, "prefill_tps": 128, "prompt_tokens": 11848, "out_tokens": 200, "ttft_s": 92.64, "decode_tps": 36.7, "wall_s": 98.1}
+{"tag": "tintero-ink2-nomtp", "test": "code_single", "run": 0, "prompt_tokens": 53, "out_tokens": 1024, "ttft_s": 0.22, "decode_tps": 110.5, "wall_s": 9.49}
+{"tag": "tintero-ink2-nomtp", "test": "code_single", "run": 1, "prompt_tokens": 53, "out_tokens": 1024, "ttft_s": 0.11, "decode_tps": 110.6, "wall_s": 9.37}
+{"tag": "tintero-ink2-nomtp", "test": "code_single", "run": 2, "prompt_tokens": 53, "out_tokens": 1024, "ttft_s": 0.11, "decode_tps": 111.2, "wall_s": 9.33}
+{"tag": "tintero-ink2-nomtp", "test": "concurrency", "conc": 1, "aggregate_tps": 109.8, "per_req_decode": [112.6], "wall_s": 4.7}
+{"tag": "tintero-ink2-nomtp", "test": "concurrency", "conc": 2, "aggregate_tps": 109.0, "per_req_decode": [111.0, 112.4], "wall_s": 9.4}
+{"tag": "tintero-ink2-nomtp", "test": "concurrency", "conc": 4, "aggregate_tps": 109.3, "per_req_decode": [112.4, 112.4, 107.0, 112.2], "wall_s": 18.7}
+{"tag": "tintero-ink2-nomtp", "test": "long_prompt", "words": 3000, "prefill_tps": 3168, "prompt_tokens": 6685, "out_tokens": 200, "ttft_s": 2.11, "decode_tps": 105.8, "wall_s": 4.0}
+{"tag": "tintero-ink2-nomtp", "test": "long_prompt", "words": 12000, "prefill_tps": 2911, "prompt_tokens": 26752, "out_tokens": 200, "ttft_s": 9.19, "decode_tps": 89.0, "wall_s": 11.43}
+{"tag": "tintero-ink2-nomtp", "test": "long_prompt", "words": 24000, "prefill_tps": 2555, "prompt_tokens": 53409, "out_tokens": 200, "ttft_s": 20.9, "decode_tps": 78.8, "wall_s": 23.44}
+{"tag": "tintero-ink2-mtp", "test": "code_single", "run": 0, "prompt_tokens": 53, "out_tokens": 1024, "ttft_s": 0.21, "decode_tps": 128.4, "wall_s": 8.19}
+{"tag": "tintero-ink2-mtp", "test": "code_single", "run": 1, "prompt_tokens": 53, "out_tokens": 1024, "ttft_s": 0.12, "decode_tps": 158.4, "wall_s": 6.59}
+{"tag": "tintero-ink2-mtp", "test": "code_single", "run": 2, "prompt_tokens": 53, "out_tokens": 1024, "ttft_s": 0.12, "decode_tps": 167.2, "wall_s": 6.25}
+{"tag": "tintero-ink2-mtp", "test": "concurrency", "conc": 1, "aggregate_tps": 107.0, "per_req_decode": [110.1], "wall_s": 4.8}
+{"tag": "tintero-ink2-mtp", "test": "concurrency", "conc": 2, "aggregate_tps": 145.9, "per_req_decode": [137.2, 168.3], "wall_s": 7.0}
+{"tag": "tintero-ink2-mtp", "test": "concurrency", "conc": 4, "aggregate_tps": 128.6, "per_req_decode": [134.0, 142.7, 123.4, 132.0], "wall_s": 15.9}
+{"tag": "tintero-ink2-mtp", "test": "long_prompt", "words": 3000, "prefill_tps": 3199, "prompt_tokens": 6685, "out_tokens": 200, "ttft_s": 2.09, "decode_tps": 103.1, "wall_s": 4.04}
+{"tag": "tintero-ink2-mtp", "test": "long_prompt", "words": 12000, "prefill_tps": 2927, "prompt_tokens": 26752, "out_tokens": 200, "ttft_s": 9.14, "decode_tps": 90.8, "wall_s": 11.34}
+{"tag": "tintero-ink2-mtp", "test": "long_prompt", "words": 24000, "prefill_tps": 2522, "prompt_tokens": 53409, "out_tokens": 200, "ttft_s": 21.18, "decode_tps": 80.1, "wall_s": 23.68}

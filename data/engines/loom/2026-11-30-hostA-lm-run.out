@@ -1,0 +1,98 @@
+[02:19:15] start vram0=26M
+[02:19:27] loom up PID 1913164 memlock=unlimited vram0=1225M
+[02:19:52] loomR1: "ttft_short_ms": 52.0 "c1_decode": 174.82 "prefill_4096": 6469.5 "prefill_32768": 5975.8  "flags": []
+EDIT loomR1: tg_med=255.3 runs=[256.1, 255.3, 254.6] ok=True tokens=3749 ttft=0.61s
+ANS loom: 'Сколько будет 17*23? Ответь то' -> '391'
+ANS loom: 'Столица Австралии? Одно слово.' -> 'Канберра'
+ANS loom: 'Сколько дней в високосном году' -> '366'
+ANS loom: 'Переведи на английский: «кошка' -> 'The cat sleeps on the sofa.'
+ANS loom: 'Напиши на Python выражение, во' -> 'sum(i**2 for i in range(1, 11))'
+[02:20:41] needle loom ~128K
+  loom     result = func(*args)
+  loom   File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
+  loom     raise HTTPError(req.full_url, code, msg, hdrs, fp)
+  loom urllib.error.HTTPError: HTTP Error 400: Bad Request
+[02:20:45] loom stopped vram0=26M
+[02:20:51] llama.cpp up= vram0=26M
+0.04.268.040 E common_speculative_init_result: failed to load draft model, '~/models/llms/inkling-2-mini-loom/Inkling-2-Mini/parameter/dspark-Inkling-2-Mini-Q8_0.gguf'
+0.04.268.047 E srv    load_model: failed to load draft model, '~/models/llms/inkling-2-mini-loom/Inkling-2-Mini/parameter/dspark-Inkling-2-Mini-Q8_0.gguf'
+0.04.269.017 E srv  server_run_i: exiting due to model loading error
+[02:20:51] lcppR1:  
+urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/urllib/request.py", line 1321, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              encode_chunked=req.has_header('Transfer-encoding'))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1367, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1413, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1362, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1122, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1066, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 1032, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socket.py", line 870, in create_connection
+    raise exceptions[0]
+  File "/usr/lib/python3.14/socket.py", line 855, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+  File "/usr/lib/python3.14/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 487, in open
+    response = self._open(req, data)
+  File "/usr/lib/python3.14/urllib/request.py", line 504, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 1350, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 1324, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+[02:20:51] needle lcpp ~128K
+  lcpp            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  lcpp   File "/usr/lib/python3.14/urllib/request.py", line 1324, in do_open
+  lcpp     raise URLError(err)
+  lcpp urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+[02:20:54] llama.cpp stopped vram0=26M
+[02:21:06] loom up PID 1913427 memlock=unlimited vram0=1225M
+[02:21:31] loomR2: "ttft_short_ms": 51.9 "c1_decode": 172.9 "prefill_4096": 6453.3 "prefill_32768": 5889.1  "flags": []
+EDIT loomR2: tg_med=253.0 runs=[253.6, 253.0, 252.8] ok=True tokens=3749 ttft=0.63s
+[02:22:21] loom stopped vram0=26M
+[02:22:27] llama.cpp up= vram0=26M
+0.04.042.818 E common_speculative_init_result: failed to load draft model, '~/models/llms/inkling-2-mini-loom/Inkling-2-Mini/parameter/dspark-Inkling-2-Mini-Q8_0.gguf'
+0.04.042.825 E srv    load_model: failed to load draft model, '~/models/llms/inkling-2-mini-loom/Inkling-2-Mini/parameter/dspark-Inkling-2-Mini-Q8_0.gguf'
+0.04.043.562 E srv  server_run_i: exiting due to model loading error
+[02:22:27] lcppR2:  
+urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+[02:22:30] llama.cpp stopped vram0=26M
+name                         c1_decode  prefill_4096 prefill_32768 ttft_short_ms     startup_s  mem_peak_gib  flags
+loomR1                          174.82        6469.5        5975.8          52.0             -             -  
+loomR2                           172.9        6453.3        5889.1          51.9             -             -  
+[02:22:30] restore Q8
+ГОТОВО: порт 8000
+{"status":"ok"}
+[02:23:16] LM_DONE

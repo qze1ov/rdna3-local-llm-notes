@@ -1,0 +1,25 @@
+{"event":"ready","address":"127.0.0.1:8090","models":1}
+IREE HAL device event: type=driver_failure severity=error sequence=0
+  driver_failure: status=RESOURCE_EXHAUSTED(8) backend_result=0x0000000000000000 message="RESOURCE_EXHAUSTED"
+  device: driver=amd device=n/a physical_device=n/a queue=n/a executable=0x0000000000000000 export=n/a
+
+IREE HAL device event: type=driver_failure severity=error sequence=0
+  driver_failure: status=RESOURCE_EXHAUSTED(8) backend_result=0x0000000000000000 message="RESOURCE_EXHAUSTED; additional failure: RESOURCE_EXHAUSTED; additional failure: RESOURCE_EXHAUSTED; additional failure: RESOURCE_EXHAUSTED"
+  device: driver=amd device=n/a physical_device=n/a queue=n/a executable=0x0000000000000000 export=n/a
+
+IREE HAL device event: type=driver_failure severity=error sequence=0
+  driver_failure: status=RESOURCE_EXHAUSTED(8) backend_result=0x0000000000000000 message="RESOURCE_EXHAUSTED"
+  device: driver=amd device=n/a physical_device=n/a queue=n/a executable=0x0000000000000000 export=n/a
+
+IREE HAL device event: type=driver_failure severity=error sequence=0
+  driver_failure: status=RESOURCE_EXHAUSTED(8) backend_result=0x0000000000000000 message="RESOURCE_EXHAUSTED"
+  device: driver=amd device=n/a physical_device=n/a queue=n/a executable=0x0000000000000000 export=n/a
+
+IREE HAL device event: type=driver_failure severity=error sequence=0
+  driver_failure: status=RESOURCE_EXHAUSTED(8) backend_result=0x0000000000000000 message="RESOURCE_EXHAUSTED"
+  device: driver=amd device=n/a physical_device=n/a queue=n/a executable=0x0000000000000000 export=n/a
+
+IREE HAL device event: type=driver_failure severity=error sequence=0
+  driver_failure: status=RESOURCE_EXHAUSTED(8) backend_result=0x0000000000000000 message="RESOURCE_EXHAUSTED"
+  device: driver=amd device=n/a physical_device=n/a queue=n/a executable=0x0000000000000000 export=n/a
+

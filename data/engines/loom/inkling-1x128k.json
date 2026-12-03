@@ -1,0 +1,5 @@
+{
+ "name": "inkling-2-mini-loom",
+ "model": { "path": "~/models/llms/inkling-2-mini-loom/Inkling-2-Mini/model.json" },
+ "definition": { "kind": "text", "rows": 1, "context_capacity": 131072 }
+}

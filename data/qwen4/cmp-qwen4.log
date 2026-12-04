@@ -1,0 +1,31 @@
+=== qwen4 10:03:41 speed
+{"tag": "qwen4", "test": "code_single", "run": 0, "prompt_tokens": 55, "out_tokens": 599, "ttft_s": 0.22, "decode_tps": 96.3, "wall_s": 6.44}
+{"tag": "qwen4", "test": "code_single", "run": 1, "prompt_tokens": 55, "out_tokens": 1024, "ttft_s": 0.15, "decode_tps": 99.0, "wall_s": 10.5}
+{"tag": "qwen4", "test": "code_single", "run": 2, "prompt_tokens": 55, "out_tokens": 602, "ttft_s": 0.12, "decode_tps": 97.4, "wall_s": 6.3}
+{"tag": "qwen4", "test": "concurrency", "conc": 1, "aggregate_tps": 98.0, "per_req_decode": [102.0], "wall_s": 5.2}
+{"tag": "qwen4", "test": "concurrency", "conc": 2, "aggregate_tps": 98.6, "per_req_decode": [102.3, 101.1], "wall_s": 10.4}
+{"tag": "qwen4", "test": "concurrency", "conc": 4, "aggregate_tps": 97.7, "per_req_decode": [100.7, 101.1, 102.3, 102.1], "wall_s": 21.0}
+{"tag": "qwen4", "test": "long_prompt", "words": 3000, "prefill_tps": 2642, "prompt_tokens": 11862, "out_tokens": 155, "ttft_s": 4.49, "decode_tps": 96.9, "wall_s": 6.09}
+{"tag": "qwen4", "test": "long_prompt", "words": 12000, "prefill_tps": 2035, "prompt_tokens": 47447, "out_tokens": 165, "ttft_s": 23.32, "decode_tps": 94.9, "wall_s": 25.06}
+{"tag": "qwen4", "test": "long_prompt", "words": 24000, "prefill_tps": 1461, "prompt_tokens": 94774, "out_tokens": 197, "ttft_s": 64.86, "decode_tps": 88.0, "wall_s": 67.09}
+=== qwen4 10:06:19 needle 3000 items
+  needle 10%: OK | prompt=84872 pp=1609 tg=60.7 t=53s | '7413'
+  needle 50%: OK | prompt=84871 pp=859 tg=78.5 t=1s | 'Пароль от стойки «Бета» — «малахит».'
+  needle 90%: OK | prompt=84873 pp=843 tg=69.0 t=1s | 'Аркадий Свиридов.'
+needle: 3/3
+=== qwen4 10:07:14 needle 7000 items
+  needle 10%: OK | prompt=200872 pp=1104 tg=64.1 t=182s | '7413'
+  needle 50%: OK | prompt=200871 pp=625 tg=68.7 t=1s | 'Пароль от стойки «Бета» — «малахит».'
+  needle 90%: OK | prompt=200873 pp=619 tg=61.9 t=1s | 'Аркадий Свиридов.'
+needle: 3/3
+=== qwen4 10:10:18 lc_reason 7000 items
+  OK   [Тверь] -> 'Тверь' | prompt=201539 pp=1092 tg=69.4 t=187s
+  OK   [Калуга] -> 'Калуга' | prompt=201541 pp=602 tg=71.0 t=3s
+  OK   [Вологда] -> 'Вологда' | prompt=201540 pp=605 tg=68.8 t=3s
+  OK   [11] -> '11' | prompt=201546 pp=605 tg=75.6 t=3s
+  OK   [обсидиан] -> 'обсидиан' | prompt=201534 pp=608 tg=74.5 t=2s
+  OK   [нет данных] -> 'нет данных.' | prompt=201534 pp=596 tg=66.5 t=1s
+reason: 6/6
+=== qwen4 10:13:37 code edit x3
+EDIT qwen4: tg_med=490.0 runs=[490.0, 491.0, 487.1] ok=True tokens=4373 accept=0.921
+=== qwen4 10:14:20 DONE

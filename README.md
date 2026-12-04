@@ -235,6 +235,50 @@ Same card (hostB, card 1), same prompts, against our production Qwen3.6-35B-A3B 
 
 Verdict: none of the four replaces our llama.cpp setup on this card. Loom is worth rechecking when a release handles 100K+ prompts on 24 GB.
 
+
+### 11. Qwen4-35B-A3B vs Qwen3.8-Flash-Next (2026-12-04)
+
+Qwen4-35B-A3B came out on 2026-12-03 (35B total / 3B active, plus 20B n-gram embeddings and a 2B MTP head). llama.cpp supports it since [#33626](https://github.com/ggml-org/llama.cpp/pull/33626) (`74e7f4465`); we used master `1579b02`, Vulkan. Quant: unsloth UD-IQ4_XS (2 parts, 20.5 + 11.5 GB).
+
+The n-gram embedding table stays in host memory. The model fits one 24 GB card with a 256K window: 23.3 GB VRAM, 2.7 GB RSS.
+
+**Setup.** Same scripts and the same prompts for every model.
+- **Qwen4:** hostA card 0, Vulkan, `-c 262144 -fa on -ctk q8_0 -ctv q8_0 --spec-type ngram-simple --parallel 1 --reasoning-budget 0`.
+- **Qwen3.8-Flash-Next (Avalon):** the production `e58be908d` build on two cards, IQ3KS + shared MTP draft.
+- **Qwen3.6-35B-A3B IQ4_XS:** the production single-card Vulkan server; its numbers are from 2026-12-03, same scripts.
+
+| | Qwen4-35B-A3B UD-IQ4_XS | Qwen3.8-Flash-Next Avalon IQ3KS | Qwen3.6-35B-A3B UD-IQ4_XS |
+|---|---|---|---|
+| Hardware | **1 card**, 23.3 GB VRAM, 2.7 GB RAM | 2 cards + ~53 GB RAM | 1 card |
+| Decode, 1 request | 96–102 tok/s | 97–150 | 177–200 |
+| 2 / 4 concurrent, aggregate | 99 / 98 | 116 / 123 | 198 / 196 |
+| Prefill 11.9K | 2642 tok/s | **3560** | 2869 |
+| Prefill 47K | 2035 | **3873** | 2001 |
+| Prefill 95K (TTFT) | 1461 (65 s) | **3873 (24 s)** | 1309 (72 s) |
+| First question on a ~200K text | 182–187 s | **53–56 s** | ~300 s |
+| Follow-up questions on the same text | **1–3 s** | 8–14 s | 2–9 s |
+| Needle 85K / 200K | 3/3, 3/3 | 3/3, 3/3 | 3/3, 3/3 |
+| Reasoning over ~200K (6 questions) | 6/6 | 6/6 | 6/6 |
+| Code edit (mostly copied text) | **490 tok/s** | 274 | 433 |
+
+**MTP draft for Qwen4 is slower than no draft** on this Vulkan build. Measurements are for a 400-word story / a code prompt; the code prompt has higher draft acceptance:
+
+| spec | story | code | acceptance (story / code) |
+|---|---|---|---|
+| none | 102 tok/s | – | – |
+| `ngram-simple` | 103 | 100 | – / 27 % |
+| MTP Q8_0, n-max 1 | 40 | 47 | 63 % / 91 % |
+| MTP Q8_0, n-max 2 | 35 | 48 | 42 % / 76 % |
+| MTP Q8_0, n-max 3 | 29 | 43 | 28 % / 58 % |
+
+So the Qwen4 column runs without MTP; Avalon and Qwen3.6 run with their MTP drafts.
+
+**Verdict.** On these tests the three models are tied on quality.
+- **Qwen3.8:** reads long prompts 1.5–2.6× faster, but needs two cards and ~53 GB of RAM.
+- **Qwen4:** one card. Edits code fastest of the three, and answers follow-up questions in 1–3 s. Generates about half as fast as Qwen3.6 on the same card while its MTP draft is unusable.
+
+Data: [data/qwen4/](data/qwen4/) (full logs + [MTP sweep summary](data/qwen4/mtp-sweep.md)), scripts: [scripts/runners/q4cmp.sh](scripts/runners/q4cmp.sh), [scripts/runners/q4-nospec.sh](scripts/runners/q4-nospec.sh).
+
 ## Known issues (gfx1100)
 
 - **Garbage output with FA on the HIP WMMA path** at some prompt lengths: `//////`, `??????` or `3333…` from the first token. The failing lengths form non-monotone bands and move between commits and runs.

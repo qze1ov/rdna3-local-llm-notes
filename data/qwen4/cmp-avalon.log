@@ -1,0 +1,31 @@
+=== avalon 09:58:08 speed
+{"tag": "avalon", "test": "code_single", "run": 0, "prompt_tokens": 85, "out_tokens": 870, "ttft_s": 0.41, "decode_tps": 101.8, "wall_s": 8.96}
+{"tag": "avalon", "test": "code_single", "run": 1, "prompt_tokens": 85, "out_tokens": 986, "ttft_s": 0.13, "decode_tps": 123.5, "wall_s": 8.11}
+{"tag": "avalon", "test": "code_single", "run": 2, "prompt_tokens": 85, "out_tokens": 921, "ttft_s": 0.12, "decode_tps": 97.3, "wall_s": 9.59}
+{"tag": "avalon", "test": "concurrency", "conc": 1, "aggregate_tps": 130.9, "per_req_decode": [149.5], "wall_s": 3.9}
+{"tag": "avalon", "test": "concurrency", "conc": 2, "aggregate_tps": 115.9, "per_req_decode": [138.9, 118.5], "wall_s": 8.8}
+{"tag": "avalon", "test": "concurrency", "conc": 4, "aggregate_tps": 123.1, "per_req_decode": [148.5, 138.2, 125.5, 137.1], "wall_s": 16.6}
+{"tag": "avalon", "test": "long_prompt", "words": 3000, "prefill_tps": 3560, "prompt_tokens": 11892, "out_tokens": 103, "ttft_s": 3.34, "decode_tps": 95.3, "wall_s": 4.42}
+{"tag": "avalon", "test": "long_prompt", "words": 12000, "prefill_tps": 3873, "prompt_tokens": 47477, "out_tokens": 92, "ttft_s": 12.26, "decode_tps": 117.8, "wall_s": 13.04}
+{"tag": "avalon", "test": "long_prompt", "words": 24000, "prefill_tps": 3873, "prompt_tokens": 94804, "out_tokens": 86, "ttft_s": 24.48, "decode_tps": 106.5, "wall_s": 25.28}
+=== avalon 09:59:49 needle 3000 items
+  needle 10%: OK | prompt=84902 pp=3882 tg=58.0 t=22s | '7413'
+  needle 50%: OK | prompt=84901 pp=3748 tg=45.2 t=8s | 'малахит'
+  needle 90%: OK | prompt=84903 pp=3766 tg=28.4 t=8s | 'Дежурный инженер в ночь на пятницу — Аркадий Свиридов.'
+needle: 3/3
+=== avalon 10:00:27 needle 7000 items
+  needle 10%: OK | prompt=200902 pp=3794 tg=74.4 t=53s | '7413'
+  needle 50%: OK | prompt=200901 pp=3609 tg=59.4 t=8s | 'малахит'
+  needle 90%: OK | prompt=200903 pp=3614 tg=53.6 t=8s | 'Аркадий Свиридов'
+needle: 3/3
+=== avalon 10:01:37 lc_reason 7000 items
+  OK   [Тверь] -> 'Тверь' | prompt=201569 pp=3780 tg=70.9 t=56s
+  OK   [Калуга] -> 'Калуга' | prompt=201571 pp=3595 tg=81.7 t=11s
+  OK   [Вологда] -> 'Вологда' | prompt=201570 pp=3610 tg=78.4 t=10s
+  OK   [11] -> '11' | prompt=201576 pp=3590 tg=86.7 t=14s
+  OK   [обсидиан] -> 'обсидиан' | prompt=201564 pp=3509 tg=60.1 t=11s
+  OK   [нет данных] -> 'нет данных' | prompt=201564 pp=3513 tg=59.1 t=9s
+reason: 6/6
+=== avalon 10:03:28 code edit x3
+EDIT avalon: tg_med=274.4 runs=[274.4, 274.5, 274.0] ok=True tokens=4373 accept=0.92
+=== avalon 10:04:43 DONE

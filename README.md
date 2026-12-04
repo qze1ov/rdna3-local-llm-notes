@@ -244,12 +244,12 @@ The n-gram embedding table stays in host memory. The model fits one 24 GB card w
 
 **Setup.** Same scripts and the same prompts for every model.
 - **Qwen4:** hostA card 0, Vulkan, `-c 262144 -fa on -ctk q8_0 -ctv q8_0 --spec-type ngram-simple --parallel 1 --reasoning-budget 0`.
-- **Qwen3.8-Flash-Next (Avalon):** the production `e58be908d` build on two cards, IQ3KS + shared MTP draft.
+- **Qwen3.8-Flash-Next (Avalon):** the production `e58be908d` build on one card with the experts in RAM (~53 GB), IQ3KS + shared MTP draft.
 - **Qwen3.6-35B-A3B IQ4_XS:** the production single-card Vulkan server; its numbers are from 2026-12-03, same scripts.
 
 | | Qwen4-35B-A3B UD-IQ4_XS | Qwen3.8-Flash-Next Avalon IQ3KS | Qwen3.6-35B-A3B UD-IQ4_XS |
 |---|---|---|---|
-| Hardware | **1 card**, 23.3 GB VRAM, 2.7 GB RAM | 2 cards + ~53 GB RAM | 1 card |
+| Hardware | 1 card, 23.3 GB VRAM, **2.7 GB RAM** | 1 card + ~53 GB RAM | 1 card |
 | Decode, 1 request | 96–102 tok/s | 97–150 | 177–200 |
 | 2 / 4 concurrent, aggregate | 99 / 98 | 116 / 123 | 198 / 196 |
 | Prefill 11.9K | 2642 tok/s | **3560** | 2869 |
@@ -274,8 +274,8 @@ The n-gram embedding table stays in host memory. The model fits one 24 GB card w
 So the Qwen4 column runs without MTP; Avalon and Qwen3.6 run with their MTP drafts.
 
 **Verdict.** On these tests the three models are tied on quality.
-- **Qwen3.8:** reads long prompts 1.5–2.6× faster, but needs two cards and ~53 GB of RAM.
-- **Qwen4:** one card. Edits code fastest of the three, and answers follow-up questions in 1–3 s. Generates about half as fast as Qwen3.6 on the same card while its MTP draft is unusable.
+- **Qwen3.8:** reads long prompts 1.5–2.6× faster, but keeps its experts in ~53 GB of host RAM, so it takes the whole machine's memory.
+- **Qwen4:** fits entirely on one card (2.7 GB RAM). Edits code fastest of the three, and answers follow-up questions in 1–3 s. Generates about half as fast as Qwen3.6 on the same card while its MTP draft is unusable.
 
 Data: [data/qwen4/](data/qwen4/) (full logs + [MTP sweep summary](data/qwen4/mtp-sweep.md)), scripts: [scripts/runners/q4cmp.sh](scripts/runners/q4cmp.sh), [scripts/runners/q4-nospec.sh](scripts/runners/q4-nospec.sh).
 

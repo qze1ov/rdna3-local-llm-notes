@@ -236,7 +236,7 @@ Same card (hostB, card 1), same prompts, against our production Qwen3.6-35B-A3B 
 Verdict: none of the four replaces our llama.cpp setup on this card. Loom is worth rechecking when a release handles 100K+ prompts on 24 GB.
 
 
-### 11. Qwen4-35B-A3B vs Qwen3.8-Flash-Next (2026-12-04)
+### 11. Qwen4-35B-A3B vs Qwen3.8-Flash-Next (2026-12-04; MTP re-check 2026-12-07)
 
 Qwen4-35B-A3B came out on 2026-12-03 (35B total / 3B active, plus 20B n-gram embeddings and a 2B MTP head). llama.cpp supports it since [#33626](https://github.com/ggml-org/llama.cpp/pull/33626) (`74e7f4465`); we used master `1579b02`, Vulkan. Quant: unsloth UD-IQ4_XS (2 parts, 20.5 + 11.5 GB).
 
@@ -261,9 +261,18 @@ The n-gram embedding table stays in host memory. The model fits one 24 GB card w
 | Reasoning over ~200K (6 questions) | 6/6 | 6/6 | 6/6 |
 | Code edit (mostly copied text) | **490 tok/s** | 274 | 433 |
 
-**MTP draft for Qwen4 is slower than no draft** on this Vulkan build. Measurements are for a 400-word story / a code prompt; the code prompt has higher draft acceptance:
+**Important: the Qwen4 MTP draft is NOT slow on Vulkan.** Our first sweep on 2026-12-04 measured 29–48 tok/s with MTP vs ~102 without — but that was the "MTP + ctx 262144" combination: on 24 GB the model plus the draft does not fit, KV and part of the buffers spill into GTT/system RAM, and everything slows down by an order of magnitude (prefill dropped from ~1500 to ~180–235 tok/s — those numbers are what the table caught). The spill indicator is `mem_info_gtt_used` > ~1.9 GB. At ctx 131072 (everything in VRAM, gtt 16 MB) the same master `05446fd8b` (2026-12-07, Vulkan, hostB card 1, `--cache-ram 1024`):
 
-| spec | story | code | acceptance (story / code) |
+| spec, ctx 131072 | decode tok/s | code edit | draft acceptance |
+|---|---|---|---|
+| none | 103–104 | 101 | – |
+| MTP Q8_0, n-max 1 | 134 | 137 | ~1.0 (short prompt) |
+| **MTP Q8_0, n-max 2** | **152** | 165 | 0.92 |
+| MTP Q8_0, n-max 3 | 142 | 167 | 0.76 |
+
+MTP n-max 2 adds +46 % decode. The original 2026-12-04 sweep (below) is kept as an example of VRAM pressure masquerading as a "slow draft":
+
+| spec, ctx 262144 (spilling) | story | code | acceptance (story / code) |
 |---|---|---|---|
 | none | 102 tok/s | – | – |
 | `ngram-simple` | 103 | 100 | – / 27 % |
@@ -271,13 +280,13 @@ The n-gram embedding table stays in host memory. The model fits one 24 GB card w
 | MTP Q8_0, n-max 2 | 35 | 48 | 42 % / 76 % |
 | MTP Q8_0, n-max 3 | 29 | 43 | 28 % / 58 % |
 
-So the Qwen4 column runs without MTP; Avalon and Qwen3.6 run with their MTP drafts.
+On 2026-12-07 we also compared the [stbraune/llama.cpp-qwen4-gfx1100](https://github.com/stbraune/llama.cpp-qwen4-gfx1100) fork `06695dbf0` (built against system ROCm 7.1; does not build against TheRock 10.2 due to a `/usr/include/hip` clash; speculative FA for top-k masks on RDNA, f16 conversion of selected K/V rows, fusions). Without MTP at ctx 262144 it beats mainline on long prompts: prefill 95K **2576 vs 1500 tok/s**, first question on ~200K **88 s vs 174 s**, reasoning 6/6, but decode 85 vs 103 tok/s. With MTP at 128K it crashes (`CUBLAS_STATUS_ALLOC_FAILED` — 128K is already too much for it on a 24 GB card).
 
-**Verdict.** On these tests the three models are tied on quality.
+**Verdict.** On the 2026-12-04 tests the three models are tied on quality; on agent-style tasks on 2026-12-07 (parsing dirty org cards, field mapping across two export schemas, SQL over a big table, a UI fragment following project conventions) Qwen4 did at least as well as Qwen3.6, with one systematic failure: it fills missing values with 0 instead of null (fixable by an explicit instruction in the task).
 - **Qwen3.8:** reads long prompts 1.5–2.6× faster, but keeps its experts in ~53 GB of host RAM, so it takes the whole machine's memory.
-- **Qwen4:** fits entirely on one card (2.7 GB RAM). Edits code fastest of the three, and answers follow-up questions in 1–3 s. Generates about half as fast as Qwen3.6 on the same card while its MTP draft is unusable.
+- **Qwen4:** fits entirely on one card (2.7 GB RAM). With MTP n-max 2 at ctx 128K: 152 tok/s decode, 165 tok/s code edits; long prompts (100–200K) go through the no-MTP fork. This is exactly the combination we have been running in production since 2026-12-07.
 
-Data: [data/qwen4/](data/qwen4/) (full logs + [MTP sweep summary](data/qwen4/mtp-sweep.md)), scripts: [scripts/runners/q4cmp.sh](scripts/runners/q4cmp.sh), [scripts/runners/q4-nospec.sh](scripts/runners/q4-nospec.sh).
+Data: [data/qwen4/](data/qwen4/) (full logs + the [2026-12-04 MTP sweep summary](data/qwen4/mtp-sweep.md)), scripts: [scripts/runners/q4cmp.sh](scripts/runners/q4cmp.sh), [scripts/runners/q4-nospec.sh](scripts/runners/q4-nospec.sh).
 
 ## Known issues (gfx1100)
 
